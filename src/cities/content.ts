@@ -16,6 +16,8 @@ export const lines = (c: string) => read<Line[]>(c, "lines.json");
 export const timeline = (c: string) => read<Milestone[]>(c, "timeline.json");
 export const future = (c: string) => read<Future[]>(c, "future.json");
 export const notices = (c: string) => read<Notice[]>(c, "notices.json");
+/** Notices for a station: its own, those for the whole network, and any about the hours of its lines. */
+export const noticesAt = (c: string, s: Station) => notices(c).filter((n) => n.stations.includes(s.id) || ((n.hours || !n.stations.length) && n.lines.some((l) => s.stops.some((x) => x.line === l))));
 export const facts = (c: string) => read<Fact[]>(c, "facts.json");
 export function stories(c: string): Story[] {
   return readdirSync(join(process.cwd(), "src/cities", c, "stories")).filter((f) => f.endsWith(".json")).flatMap((f) => { try { return read<Story[]>(c, `stories/${f}`); } catch { return []; } });

@@ -62,7 +62,7 @@ export function ahead(path: Path, i: number, then?: Path): string[] {
   return back < 0 ? all : all.slice(0, back + 1);
 }
 
-export type Departure = { line: string; at: number; path: string[]; sign?: string };
+export type Departure = { line: string; at: number; path: string[]; sign?: string; trip: Trip; /** which stop of the trip this is */ stop: number };
 const lists = new WeakMap<Trip[], Map<string, Departure[]>>();
 /** Every train that leaves a station on a service day, in order. */
 export function departures(n: Network, id: string, kind: DayKind, iso: string): Departure[] {
@@ -73,9 +73,19 @@ export function departures(n: Network, id: string, kind: DayKind, iso: string): 
     const found: Departure[] = [];
     for (const x of all) {
       const { path, at } = x.run;
-      for (let i = path.stops.indexOf(id); i >= 0 && i < path.stops.length - 1; i = path.stops.indexOf(id, i + 1)) found.push({ line: path.line, at: x.start + at[i], path: ahead(path, i, x.then?.run.path), sign: path.sign });
+      for (let i = path.stops.indexOf(id); i >= 0 && i < path.stops.length - 1; i = path.stops.indexOf(id, i + 1)) found.push({ line: path.line, at: x.start + at[i], path: ahead(path, i, x.then?.run.path), sign: path.sign, trip: x, stop: i });
     }
     mine.set(id, (out = found.sort((a, b) => a.at - b.at)));
   }
   return out;
+}
+
+/** The minute a clock shows at a time. Always rounded down: better on the platform early than late. */
+export const minute = (at: number) => Math.floor(at + 1e-6);
+
+/** Where one train calls after a station, and when it leaves each stop; at the last, when it gets in. */
+export function calls(d: Departure): { id: string; at: number }[] {
+  const { trip, stop } = d, on = trip.then;
+  const times = [...trip.run.at.slice(stop + 1).map((m) => trip.start + m), ...(on ? on.run.at.slice(1).map((m) => on.start + m) : [])];
+  return d.path.map((id, i) => ({ id, at: times[i] }));
 }

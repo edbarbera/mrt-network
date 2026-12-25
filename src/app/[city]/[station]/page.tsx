@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cities } from "@/cities";
-import { facts, lines, notices, stations, stories, timeline } from "@/cities/content";
+import { facts, lines, noticesAt, stations, stories, timeline } from "@/cities/content";
 import { Codes } from "@/components/Codes";
 import { MapSync } from "@/components/MapSync";
 import { Places, StationActions, StationNow, StationStamp, StationTrains } from "@/components/station";
@@ -29,7 +29,7 @@ export default async function StationPage({ params }: Props) {
   const color = (id: string) => ls.find((l) => l.id === id)!.color;
   const mine = facts(city).filter((f) => f.stations?.includes(station));
   const past = timeline(city).filter((t) => t.stations?.includes(station) && t.stations.length <= 6);
-  const own = notices(city).filter((n) => n.stations.includes(station) || ((n.hours || !n.stations.length) && n.lines.some((l) => s.stops.some((x) => x.line === l))));
+  const own = noticesAt(city, s);
   const levels = [...new Set(s.stops.filter((x) => x.opened).map((x) => x.level))];
   return (
     <>

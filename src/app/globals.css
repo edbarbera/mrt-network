@@ -82,6 +82,32 @@ summary::marker { color: var(--ink-2); font-size: .8em; }
 .source { font-size: .75rem; color: var(--ink-2); }
 .pill { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 7px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-2); }
 
+/* Full timetable: hours down the side, minutes across */
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.picks button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 2px; font-size: .8125rem; font-weight: 600; line-height: 1.2; transition: background .16s; }
+.picks button > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.picks button:hover { background: var(--wash); }
+.picks button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.tt { display: grid; grid-template-columns: 34px minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+.tt-hour, .tt-row { border-top: 1px solid var(--rule); padding: 6px 0; }
+.tt-hour { font-weight: 800; font-stretch: 108%; font-size: 1.0625rem; line-height: 36px; }
+.tt-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); }
+.tt-row button { display: block; width: 100%; height: 36px; text-align: center; font-weight: 600; border-radius: 2px; transition: background .16s; }
+.tt-row button:hover { background: var(--wash); }
+.tt-row .gone { color: var(--ink-2); font-weight: 450; }
+.tt-row .next, .tt-next { background: var(--mark); color: var(--on-mark); font-weight: 700; }
+.tt-row .next:hover { background: var(--mark-ink); }
+.tt-row button[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.tt-row :focus-visible { outline-offset: -1px; }
+/* Out of the flow, so a letter does not push its minute out of the column. */
+.tt sup { position: absolute; margin: -3px 0 0 1px; font-size: .6875rem; font-weight: 600; }
+.tt-next { padding: 2px 6px; border-radius: 2px; }
+.tt-key { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.tt-calls { grid-column: 1 / -1; background: var(--wash); border-radius: 2px; padding: 12px 14px; margin-bottom: 10px; display: grid; gap: 8px; }
+.tt-calls ol { columns: 2; column-gap: 14px; }
+.tt-calls li { display: flex; padding: 3px 0; break-inside: avoid; }
+.tt-calls li > .num { flex: none; width: 44px; }
+
 /* Search */
 .search { position: relative; }
 .search input, .field { width: 100%; min-height: 48px; padding: 0 14px 0 42px; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--paper); font-weight: 550; font-size: 1rem; }

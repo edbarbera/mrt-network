@@ -7,7 +7,7 @@ import { formatDate, opening, serviceNow } from "@/lib/clock";
 import { clockOf, duration, serviceDay } from "@/lib/lastTrain";
 import { codesOf } from "@/lib/network";
 import { heading, waysFrom } from "@/lib/services";
-import { departures } from "@/lib/timetable";
+import { departures, minute } from "@/lib/timetable";
 import type { Notice, Place } from "@/lib/types";
 import { useAlbum } from "@/lib/useAlbum";
 import { useCity, useNow } from "@/state/city";
@@ -100,7 +100,7 @@ export function StationTrains({ id, notices, opens }: { id: string; notices: Not
                 <span style={{ flex: "none", maxWidth: "60%" }}>{chip(w.line)} {label}</span>
                 <span className="num" style={{ textAlign: "right" }}>
                   {!next.length ? <span className="small muted">{later.has(w.line) ? "running late tonight" : "finished"}</span>
-                    : !soon ? <span className="small muted">first {clockOf(next[0].at)}</span>
+                    : !soon ? <span className="small muted">first {clockOf(minute(next[0].at))}</span>
                     : <><b>{next[0].in ? `${next[0].in} min` : "now"}</b>{next[0].odd && <span className="small muted"> ({next[0].odd})</span>}{next.length > 1 && <span className="small muted" style={{ display: "block" }}>then {next.slice(1).map((x) => `${x.in}${x.odd && ` (${x.odd})`}`).join(", ")}</span>}</>}
                 </span>
               </li>
@@ -116,6 +116,7 @@ export function StationTrains({ id, notices, opens }: { id: string; notices: Not
           {ways.flatMap((w) => [lastRow(`${w.line}:${w.next}`, w.line, w.label, w.main.last, w.first), ...(all ? w.rest.map((r) => lastRow(`${w.line}:${w.next}:${r.label}`, w.line, r.label, r.service.last)) : [])])}
         </ul>
         {short > 0 && <button className="linkish small" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}>{all ? "Show the usual last trains only" : `Show ${short} more for other destinations`}</button>}
+        {ways.length > 0 && <Link className="small" style={{ justifySelf: "start", padding: "4px 0" }} href={`/${meta.id}/${id}/timetable`} scroll={false}>Full timetable</Link>}
         <p className="source">From LTA&rsquo;s timetable of {formatDate(network.timetable.accessed)}. Leave a margin.</p>
         <NoticeList items={notices} />
       </section>

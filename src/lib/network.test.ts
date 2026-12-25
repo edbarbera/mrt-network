@@ -8,7 +8,8 @@ import { clockOf, firstAlong, lastAlong, lastDeparture, latestTrip, serviceDay }
 import { buildNetwork, edgeBetween, fuzzyDate, isOpen, networkDate } from "./network";
 import { fareCents, findRoute, minutesFrom } from "./router";
 import { services, waysFrom } from "./services";
-import { departures, tripsOn } from "./timetable";
+import { daysToShow, sheetFor } from "./sheet";
+import { calls, departures, tripsOn } from "./timetable";
 import { makeRuns, trainsAt } from "./trains";
 
 const n = buildNetwork(data), iso = "2026-12-25", route = (a: string, b: string, o = {}) => findRoute(n, a, b, { iso, ...o })!;
@@ -95,7 +96,7 @@ describe("last trains", () => {
   it("counts part-way trains round the Circle Line, in the direction they go", () => {
     expect(last("promenade", "paya-lebar")).toBe("00:14");
     expect(clockOf(lastAlong(n, "CCL", ["bishan", "lorong-chuan", "serangoon"], "weekday", day)!.at)).toBe("00:35");
-    expect(clockOf(lastAlong(n, "CCL", ["bishan", "marymount", "caldecott"], "weekday", day)!.at)).toBe("00:34");
+    expect(clockOf(lastAlong(n, "CCL", ["bishan", "marymount", "caldecott"], "weekday", day)!.at)).toBe("00:35");
   });
   it("finds the way that still runs when the quickest has stopped", () => {
     const quick = lastDeparture(n, route("springleaf", "ang-mo-kio", { iso: day }), "weekday", day)!, late = latestTrip(n, "springleaf", "ang-mo-kio", "weekday", day)!;
@@ -138,6 +139,26 @@ describe("last trains", () => {
     expect(count("NSL")).toBe(count("NSL", tripsOn(n, "weekday", day)));
     expect(tripsOn(special, "weekday", "2027-01-04").length).toBe(tripsOn(n, "weekday", day).length);
   });
+  it("puts every train of every station on the full timetable once, with its stops in order", () => {
+    for (const d of daysToShow(data.timetable, cities.sg, { iso: day, kind: "weekday" })) for (const s of n.stations.filter((x) => isOpen(x, day))) {
+      const all = departures(n, s.id, d.kind, d.iso).filter((x) => isOpen(n.station.get(x.path[0])!, day)), sheets = waysFrom(n, s.id, d.kind, d.iso, day).map((w) => ({ w, s: sheetFor(n, s.id, w, d, day) }));
+      const shown = sheets.flatMap((x) => x.s.hours.flatMap((h) => { expect(h.trains.every((t) => Math.floor(t.at / 60) === h.hour)).toBe(true); return h.trains.map((t) => t.train); }));
+      expect(new Set(shown).size, s.id).toBe(all.length);
+      expect(shown.length, s.id).toBe(all.length);
+      for (const x of sheets) {
+        expect(x.s.hours.map((h) => h.hour)).toEqual([...new Set(x.s.hours.map((h) => h.hour))].sort((a, b) => a - b));
+        expect(Math.max(...x.s.hours.flatMap((h) => h.trains.filter((t) => t.train.path.length === x.w.main.path.length).map((t) => t.at)))).toBeGreaterThanOrEqual(x.w.main.last);
+      }
+      const late = shown.find((t) => { const c = calls(t); return c.length !== t.path.length || c.some((y, i) => !(y.at >= (i ? c[i - 1].at : t.at))); });
+      expect(late, s.id).toBeUndefined();
+    }
+  });
+  it("offers the usual three days, plus dates to come with special hours", () => {
+    const show = (t: typeof data.timetable, iso: string, kind: "weekday" | "sun") => daysToShow(t, cities.sg, { iso, kind }).map((d) => `${d.key} ${d.iso} ${d.today}`);
+    expect(show(data.timetable, "2026-12-28", "weekday")).toEqual(["weekday 2026-12-28 true", "sat 2027-01-02 false", "sun 2027-01-01 false"]);
+    const own = { ...data.timetable, days: { ...data.timetable.days, "2026-12-31": [], "2026-12-01": [] } };
+    expect(show(own, "2026-12-31", "weekday")).toEqual(["2026-12-31 2026-12-31 true", "weekday 2027-01-04 false", "sat 2027-01-02 false", "sun 2027-01-01 false"]);
+  });
   it("reads LRT loops", () => {
     expect(last("fernvale", "sengkang")).not.toBeNull();
     expect(last("sengkang", "bakau")).not.toBeNull();
@@ -145,7 +166,7 @@ describe("last trains", () => {
   });
   it("gives the first train for the direction asked", () => {
     expect(clockOf(firstAlong(n, "DTL", ["upper-changi", "expo"], "sun", day)!)).toBe("06:41");
-    expect(clockOf(firstAlong(n, "DTL", ["upper-changi", "tampines-east"], "sun", day)!)).toBe("05:55");
+    expect(clockOf(firstAlong(n, "DTL", ["upper-changi", "tampines-east"], "sun", day)!)).toBe("05:56");
   });
   it("is limited by the tightest connection", () => {
     const r = route("tampines", "harbourfront"), all = lastDeparture(n, r, "weekday", day)!;

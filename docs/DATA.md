@@ -77,6 +77,6 @@ type Notice = { id: string; title: string; body: string; lines: string[]; statio
 
 Every train of a weekday, Saturday and Sunday (or holiday), built by `scripts/build-timetable.mjs`; do not edit it by hand. The type is `Timetable` in `src/lib/timetable.ts`. A `days` key can also be a date, for a night with special hours: it replaces the usual timetable that day for the lines it contains. The script also writes `runMinutes` and `headways` in `ops.json`.
 
-`src/lib/services.ts` answers first and last trains from it, `departures` in `src/lib/timetable.ts` the next trains, and `src/lib/trains.ts` draws them.
+`src/lib/services.ts` answers first and last trains from it, `departures` in `src/lib/timetable.ts` the next trains, `src/lib/sheet.ts` lays out the full timetable page (`/sg/<station>/timetable`), and `src/lib/trains.ts` draws them.
 
 **To do before 31 December 2026:** run the script again and check that New Year's Eve is included.

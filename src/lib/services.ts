@@ -1,5 +1,5 @@
 import { isOpen, type Network } from "./network";
-import { ahead, tripsOn, type DayKind, type Path } from "./timetable";
+import { ahead, minute, tripsOn, type DayKind, type Path } from "./timetable";
 
 export type { DayKind };
 /**
@@ -29,7 +29,7 @@ export function services(n: Network, kind: DayKind, iso: string): Map<string, Se
   });
   const out = new Map<string, Service[]>();
   for (const [id, mine] of found) {
-    const all = [...mine.values()].map((s) => ({ ...s, first: Math.floor(s.first), last: Math.floor(s.last) }));
+    const all = [...mine.values()].map((s) => ({ ...s, first: minute(s.first), last: minute(s.last) }));
     // A train that stops short adds nothing when one that goes further runs both as early and as late.
     out.set(id, all.filter((s) => !all.some((x) => x !== s && x.line === s.line && x.path.length > s.path.length && x.first <= s.first && x.last >= s.last && s.path.every((p, i) => x.path[i] === p))));
   }
