@@ -393,7 +393,21 @@ const out = [...stations.values()].map((s) => {
   }
 })
 
-const lines = LINES.map((l) => ({ ...l, branches: BRANCHES.filter((b) => b.line === l.id).map((b) => b.stops.map((s) => slug(s.name))) }))
+// How trains run, which the map sources do not say. See "Fields added for accuracy" in docs/DATA.md.
+const RUNNING = {
+  CCL: {
+    apart: { promenade: [['esplanade', 'bayfront']] },
+    shuttle: {
+      from: ['dhoby-ghaut', 'bras-basah', 'esplanade'], to: 'stadium',
+      note: 'Outside weekday rush hours, trains on the Dhoby Ghaut branch run only as far as Stadium. Change there for a train going the same way.',
+      source: 'https://landtransportguru.net/circle-line-6-opening/',
+    },
+  },
+  BPL: { apart: { 'bukit-panjang': [['petir', 'senja']] } },
+  SKL: { apart: { sengkang: [['compassvale', 'ranggung', 'cheng-lim', 'renjong']] } },
+  PGL: { apart: { punggol: [['cove', 'damai', 'sam-kee', 'soo-teck']] } },
+}
+const lines = LINES.map((l) => ({ ...l, branches: BRANCHES.filter((b) => b.line === l.id).map((b) => b.stops.map((s) => slug(s.name))), ...RUNNING[l.id] }))
 const future = FUTURE_STOPS.map((f) => ({ line: f.line, ...(f.code && { code: f.code }), afterStation: slug(f.after), ...(f.before && { beforeStation: slug(f.before) }), station: slug(f.name), ...(f.expected && { expected: f.expected }) }))
 
 const rows = (a) => '[\n' + a.map((x) => '  ' + JSON.stringify(x)).join(',\n') + '\n]\n'

@@ -67,7 +67,10 @@ type Notice = { id: string; title: string; body: string; lines: string[]; statio
 
 ## Fields added for accuracy
 
+The ones in `lines.json` and `stations.json` are set in `scripts/build-network.mjs`, so a rebuild keeps them.
+
 - `lines.json` `apart`: at this station no train runs through between any two neighbours in the same list, so the router adds a change. Used where a spur joins (Promenade) and where LRT loops begin.
+- `stations.json` `stops[].passedFrom`: the day trains began to run through a stop that opened later, such as Dover or Hume. The Years map draws the track from then, so the line has no false gap.
 - `lines.json` `shuttle`: some trains from these stations turn back early at quiet times. Shown as a note on the trip.
 - `notices.json` `hours`: `"later"` when trains run later than usual on that service day, `"usual"` when a line is left out. While a `"later"` notice is in force, the app never says a trip is too late.
 - `CityMeta.opensAt`: the minute of the day a new station admits passengers. Until then it counts as shut.
