@@ -31,6 +31,12 @@ Type: Mona Sans only, one variable family worked through its width axis. Display
 wght 450-650. Map labels and codes: wdth 88, wght 650. Scale (rem): .75 .8125 .9375 1.0625 1.375 1.875 2.75 4.
 Numbers proportional (Mona's tabular set has slab figures that break the voice). Chinese/Tamil fall to system faces.
 
+Names on the map: level by default, one slant (rising to the right) as a last resort. A name never touches another name or a
+dot and keeps off the tracks where it can; where it must cross one it is knocked out in the colour of the ground. Downtown a
+name may stand off its dot on a short hairline. When there is no room the lesser name is left out until you zoom in:
+selected, on the route and marked names always show, then interchanges, ends of lines, the rest, LRT. Names hold still while
+the map moves and settle once it rests. `node scripts/labels.mjs` measures all this in the running app.
+
 Shape: paper is square-cornered (2px). Controls are 2px. Only postmarks, stations and trains are round. Perforations only on
 real stamps and on the outer edge of the main sheet. No drop shadows except the main sheet: 0 12px 32px rgb(8 30 50 / .18).
 Spacing: 4px base; 8 12 16 24 32 48.

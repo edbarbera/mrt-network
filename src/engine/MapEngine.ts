@@ -1,7 +1,7 @@
 import { cityTime, type Sky } from "@/lib/clock";
 import { isOpen, openStops, type Network } from "@/lib/network";
 import { makeRuns, trainsAt, type Run, type ServiceNight, type Train } from "@/lib/trains";
-import { placeLabels, type LabelIn, type LabelOut } from "./labels";
+import { placeLabels, plateOf, plateToPoint, platesTouch, type Box, type Dot, type LabelIn, type LabelOut, type Plate } from "./labels";
 import { SHEET, UNITS_PER_MINUTE, type Layout, type Layouts, type View } from "./layouts";
 import { inkOn, mix, palettes, type Palette } from "./palette";
 import { N, type P } from "./polyline";
@@ -19,6 +19,7 @@ type Cam = { x: number; y: number; k: number; yaw: number; pitch: number };
 type Events = { select?: (id: string | null) => void; hover?: (id: string | null, x: number, y: number) => void; arrive?: (t: Train, pan: number) => void };
 
 const MORPH_MS = 900;
+const MEASURE = 40;
 const TILT = { yaw: -0.3, pitch: 0.86 };
 const out = (t: number) => (t >= 1 ? 1 : 1 - 2 ** (-10 * t));
 const inOut = (t: number) => (t < 0.5 ? 16 * t ** 5 : 1 - (-2 * t + 2) ** 5 / 2);
@@ -48,7 +49,9 @@ export class MapEngine {
   private cam: Cam = { x: 0, y: 0, k: 2, yaw: 0, pitch: 0 };
   private camFrom: Cam | null = null; private camTo: Cam | null = null; private camStart = 0; private camMs = MORPH_MS;
   private labels = new Map<string, LabelOut>(); private labelKey = ""; private labelAlpha = 1;
-  private widths = new Map<string, number>();
+  private widths = new Map<string, number>(); // width of a name in 1px type
+  private rank = new Map<string, number>(); private tall = { up: 0, down: 0 }; private labelView = ""; private early = false;
+  private tucked = new Set<string>(); // names out of the way until the camera rests
   private dirty = true; private raf = 0; private last = 0; private lastTop = 0;
   private runs: Run[] = []; private trains: Train[] = []; private dwelling = new Set<string>();
   private pointers = new Map<number, { x: number; y: number }>(); private moved = 0; private pinch = 0; private twist = 0;
@@ -76,6 +79,10 @@ export class MapEngine {
     mq.addEventListener("change", onMq);
     const ro = new ResizeObserver(() => this.resize());
     ro.observe(el);
+    // A typeface that arrives late has other widths than the one that stood in for it.
+    const typeset = () => { this.widths.clear(); this.tall = { up: 0, down: 0 }; this.labelKey = ""; this.dirty = true; };
+    document.fonts.addEventListener("loadingdone", typeset);
+    this.off.push(() => document.fonts.removeEventListener("loadingdone", typeset));
     this.off.push(() => mq.removeEventListener("change", onMq), () => ro.disconnect());
     this.resize(true);
     this.listen();
@@ -107,7 +114,7 @@ export class MapEngine {
       this.to = this.layoutFor(s);
       this.from = { stations: this.cur.stations.slice(), edges: this.cur.edges.slice(), land: this.cur.land.slice() };
       this.moodFrom = { ...this.mood };
-      this.morph = 0; this.morphStart = performance.now();
+      this.morph = 0; this.morphStart = performance.now(); this.early = false;
       this.fit(this.to.bounds, MORPH_MS, s.view === "depth" ? TILT : { yaw: 0, pitch: 0 });
     }
     this.dirty = true;
@@ -251,10 +258,8 @@ export class MapEngine {
     if (best) return best;
     // Names are targets too.
     for (const [id, l] of this.labels) {
-      const p = this.locate(id)!, w = this.widths.get(this.text(id)) ?? 40, a = (-l.angle * Math.PI) / 180;
-      const rx = x - p[0] - l.dx, ry = y - p[1] - l.dy, u = rx * Math.cos(a) - ry * Math.sin(a), v = rx * Math.sin(a) + ry * Math.cos(a);
-      const start = l.align === "left" ? 0 : l.align === "right" ? -w : -w / 2;
-      if (u > start - 4 && u < start + w + 4 && Math.abs(v) < 10) return id;
+      const p = this.locate(id)!;
+      if (!this.tucked.has(id) && plateToPoint(this.plate(l, p), x, y) < 4) return id;
     }
     return null;
   }
@@ -396,7 +401,11 @@ export class MapEngine {
     }
   }
 
-  private lineWidth() { return clamp(this.cam.k * 1.75, 2.8, 10); }
+  /** Where stations keep their true places they crowd together, so tracks and dots grow more slowly with the zoom. */
+  private lineWidth() {
+    const k = this.cam.k, roomy = clamp(k * 1.75, 2.8, 10), tight = clamp(1.9 + k * 0.75, 2.8, 8.5);
+    return tight + (roomy - tight) * this.mood.loop;
+  }
 
   private drawEdges(c: CanvasRenderingContext2D, now: number, part: "all" | "under" | "over") {
     const { s, n } = this, w = this.lineWidth();
@@ -447,6 +456,14 @@ export class MapEngine {
     return lines > 1 ? w * 0.8 + 1.4 : lrt ? w * 0.24 : w * 0.34;
   }
 
+  /** Radius of a station as drawn, outline included. */
+  private dot(id: string) {
+    const st = this.n.station.get(id)!, r = this.radius(id);
+    if (this.s.marks?.get(id) || this.s.layer.color?.[id]) return Math.max(r, this.lineWidth() * 0.85) + 2.25;
+    if (!isOpen(st, this.s.date)) return Math.max(1.8, r) + 0.5;
+    return new Set(openStops(st, this.s.date).map((x) => x.line)).size > 1 ? r + clamp(this.cam.k * 0.25, 0.6, 1.3) : r;
+  }
+
   private drawStations(c: CanvasRenderingContext2D) {
     const { s, pal } = this;
     const on = s.route && new Set(s.route.stations);
@@ -477,60 +494,130 @@ export class MapEngine {
   }
   private labelSize() { return clamp(9.5 + (this.cam.k - 1.5) * 1.1, 9.5, 14); }
 
+  /** Type scales evenly, so each name is measured once, large, and never again. Callers set the font to MEASURE px first. */
+  private width(c: CanvasRenderingContext2D, size: number, text: string) {
+    let w = this.widths.get(text);
+    if (w === undefined) {
+      const m = c.measureText(text), t = this.tall;
+      w = m.width / MEASURE; this.widths.set(text, w);
+      t.up = Math.max(t.up, m.actualBoundingBoxAscent / MEASURE); t.down = Math.max(t.down, m.actualBoundingBoxDescent / MEASURE);
+    }
+    return w * size;
+  }
+  private plate(l: LabelOut, p: P): Plate {
+    const size = this.labelSize();
+    return plateOf(l, p[0], p[1], Math.max(...l.lines.map((t) => this.widths.get(t) ?? 3)) * size, this.tall.up * size, this.tall.down * size);
+  }
+
+  /** Finds every name its place. Runs when the camera comes to rest, or when what is shown changes. */
   private layoutLabels() {
     const { s, cam } = this, size = Math.round(this.labelSize() * 2) / 2;
-    const key = [cam.k.toFixed(cam.k > 4 ? 1 : 2), cam.yaw.toFixed(2), cam.pitch.toFixed(2), s.view, s.origin, s.date, s.showFuture, s.lang].join();
-    if (key === this.labelKey) return size;
-    // While a finger is on the map keep the old arrangement unless the scale really changed.
-    this.labelKey = key;
-    const c = this.base; c.font = `600 ${size}px ${this.font}`;
-    this.widths.clear();
-    const on = s.route && new Set(s.route.stations), items: LabelIn[] = [];
+    const key = [cam.k.toFixed(2), cam.yaw.toFixed(2), cam.pitch.toFixed(2), s.view, s.origin, s.date, s.showFuture, s.lang].join();
+    if (key === this.labelKey) return;
+    // While the map moves, names hold on to their dots. They only make way for one another.
+    if (this.labelKey && this.rough) { this.tuck(); return; }
+    this.labelKey = key; this.tucked.clear();
+    const c = this.base; c.font = `600 ${MEASURE}px ${this.font}`; c.textBaseline = "middle";
+    if (this.widths.size > 4000 || !this.labelView.endsWith(` ${s.lang}`)) { this.widths.clear(); this.tall = { up: 0, down: 0 }; }
+    const settled = this.labelView === `${s.view} ${s.lang}` ? this.labels : null;
+    this.labelView = `${s.view} ${s.lang}`;
+    const on = s.route && new Set(s.route.stations), items: LabelIn[] = [], dots: Dot[] = [];
     const [ox, oy] = this.project(0, 0, 0);
+    this.rank.clear();
     this.n.stations.forEach((st, i) => {
-      if (!this.shown(st.id) || (on && !on.has(st.id)) || (s.focusLine && !st.stops.some((x) => x.line === s.focusLine))) return;
-      const stops = openStops(st, s.date), lrt = stops.length > 0 && stops.every((x) => this.n.line.get(x.line)!.mode === "lrt");
+      if (!this.shown(st.id)) return;
+      const p = this.project(this.cur.stations[i * 3], this.cur.stations[i * 3 + 1], this.cur.stations[i * 3 + 2]), x = p[0] - ox, y = p[1] - oy;
+      const radius = this.dot(st.id) + (st.id === s.selected ? 6 : 0);
+      dots.push({ x, y, r: radius });
+      if ((on && !on.has(st.id)) || (s.focusLine && !st.stops.some((q) => q.line === s.focusLine))) return;
+      const stops = openStops(st, s.date), lines = new Set(stops.map((q) => q.line)).size, lrt = stops.length > 0 && stops.every((q) => this.n.line.get(q.line)!.mode === "lrt");
+      const ends = (this.n.touching.get(st.id) ?? []).filter((e) => e.openFrom <= s.date).length === 1;
       const sel = st.id === s.selected || !!s.marks?.get(st.id)?.label;
       if (lrt && cam.k < 3 && !sel && !on) return;
       if (s.hideNames && !s.marks?.has(st.id)) return;
-      if (cam.k < 1.25 && !sel && !on && !s.focusLine && !(new Set(stops.map((x) => x.line)).size > 1 || (this.n.touching.get(st.id) ?? []).filter((e) => e.openFrom <= s.date).length === 1)) return;
-      const text = this.text(st.id), width = c.measureText(text).width;
-      this.widths.set(text, width);
-      const p = this.project(this.cur.stations[i * 3], this.cur.stations[i * 3 + 1], this.cur.stations[i * 3 + 2]);
-      const lines = new Set(stops.map((x) => x.line)).size, ends = (this.n.touching.get(st.id) ?? []).filter((e) => e.openFrom <= s.date).length === 1;
-      const cut = split(text), splitWidth = cut && Math.max(...cut.map((x) => c.measureText(x).width));
+      if (cam.k < 1.25 && !sel && !on && !s.focusLine && lines < 2 && !ends) return;
+      const text = this.text(st.id), cut = split(text), priority = sel ? 10 : on ? 7 : lrt ? 1 : lines > 1 ? 6 : ends || s.marks?.has(st.id) ? 5 : 3;
+      this.rank.set(st.id, priority);
       items.push({
-        id: st.id, split: cut, splitWidth, x: p[0] - ox, y: p[1] - oy, text, width, radius: this.radius(st.id), force: sel || !!on,
-        priority: sel ? 10 : on ? 7 : lrt ? 1 : lines > 1 ? 6 : ends ? 5 : 3, side: s.view === "loop" ? (this.cur.stations[i * 3] >= -1 ? 1 : -1) : 1,
+        id: st.id, x, y, text, width: this.width(c, size, text), split: cut, splitWidth: cut && Math.max(...cut.map((q) => this.width(c, size, q))),
+        radius, force: sel || !!on, priority, side: s.view === "loop" ? (this.cur.stations[i * 3] >= -1 ? 1 : -1) : 1, last: settled?.get(st.id)?.slot,
       });
     });
-    const track: number[] = [];
+    const you = s.you && this.youAt();
+    if (you) dots.push({ x: you[0] - ox, y: you[1] - oy, r: 9 });
+    const rails: number[] = [], lw = this.lineWidth();
     this.n.edges.forEach((e, i) => {
       if (e.openFrom > s.date && !s.showFuture) return;
+      const half = (this.n.line.get(e.line)!.mode === "lrt" ? lw * 0.62 : lw) / 2;
       let lx = NaN, ly = NaN;
       for (let q = 0; q < N; q++) {
-        const j = (i * N + q) * 3, p = this.project(this.cur.edges[j], this.cur.edges[j + 1], this.cur.edges[j + 2]);
-        if (q) for (let t = 0, m = Math.max(1, Math.ceil(Math.hypot(p[0] - lx, p[1] - ly) / 6)); t < m; t++) track.push(lx + ((p[0] - lx) * t) / m - ox, ly + ((p[1] - ly) * t) / m - oy);
-        lx = p[0]; ly = p[1];
+        const j = (i * N + q) * 3, p = this.project(this.cur.edges[j], this.cur.edges[j + 1], this.cur.edges[j + 2]), x = p[0] - ox, y = p[1] - oy;
+        if (q) rails.push(lx, ly, x, y, half);
+        lx = x; ly = y;
       }
     });
-    this.labels = placeLabels(items, Float32Array.from(track), size, s.view === "minutes" ? this.ringNotes().map((m): [number, number, number] => [0, m * UNITS_PER_MINUTE * cam.k, 16]) : [], this.pointers.size || this.camTo || performance.now() - this.lastWheel < 200 ? 1 : 8,
-      [this.pad.left + 2 - ox, 2 - oy, this.w - 4 - ox, this.h - this.pad.bottom - oy]);
-    return size;
+    // Panels lying on the map, and the minute notes on the rings.
+    const home = this.el.getBoundingClientRect(), blocks: Box[] = s.view === "minutes" ? this.ringNotes().map((m): Box => { const y = m * UNITS_PER_MINUTE * cam.k; return [-24, y - 9, 24, y + 9]; }) : [];
+    const lids: Box[] = [];
+    for (const o of this.el.parentElement?.querySelectorAll(".caption, .over .seg") ?? []) {
+      const r = o.getBoundingClientRect(), b: Box = [r.left - home.left - ox - 4, r.top - home.top - oy - 2, r.right - home.left - ox + 4, r.bottom - home.top - oy + 2];
+      if (r.width) { blocks.push(b); if (o.classList.contains("seg")) lids.push(b); }
+    }
+    const open = items.filter((q) => q.force || !lids.some((b) => q.x > b[0] && q.x < b[2] && q.y > b[1] && q.y < b[3]));
+    const up = this.tall.up * size, down = this.tall.down * size, { pad } = this;
+    this.labels = placeLabels({
+      items: open, dots, rails: Float32Array.from(rails), up, down, row: Math.max(size * 1.1, up + down + 1), blocks, leads: cam.k >= 5 ? 0 : cam.k >= 3 ? 5 : undefined, close: s.view === "island" || s.view === "depth" ? clamp((cam.k - 5.6) / 2.4, 0, 1) : clamp((cam.k - 3) / 2, 0, 1),
+      view: [pad.left + 2 - ox, 2 - oy, this.w - 4 - ox, this.h - (pad.left ? 2 : pad.bottom - 50) - oy],
+    });
+    // Halos match the ground. A name out at sea gets one in the sea's colour.
+    const ground = new Path2D();
+    this.poly(ground as unknown as CanvasRenderingContext2D, this.cur.land);
+    if (this.mood.geo > 0.5) for (const r of this.l.others) { const ring = new Path2D(); this.poly(ring as unknown as CanvasRenderingContext2D, r); ground.addPath(ring); }
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    for (const [id, l] of this.labels) {
+      const p = this.locate(id)!;
+      if (p[0] < 0 || p[0] > this.w || p[1] < 0 || p[1] > this.h) continue;
+      const a = this.plate(l, p);
+      l.wet = [-1, -0.5, 0, 0.5, 1].every((t) => !c.isPointInPath(ground, a.x + a.w * t * a.cos, a.y + a.w * t * a.sin));
+    }
+    c.restore();
+  }
+
+  /** Zooming out draws dots together faster than names can be placed again, so the lesser of two that meet waits. */
+  private tuck() {
+    this.tucked.clear();
+    const seen = [...this.labels].map(([id, l]) => ({ id, l, p: this.locate(id)! })).filter(({ p }) => p[0] > -160 && p[0] < this.w + 160 && p[1] > -100 && p[1] < this.h + 100)
+      .sort((a, b) => (this.rank.get(b.id) ?? 0) - (this.rank.get(a.id) ?? 0));
+    const dots = this.n.stations.filter((q) => this.shown(q.id)).map((q) => ({ id: q.id, p: this.locate(q.id)!, r: this.dot(q.id) })), kept: Plate[] = [];
+    for (const { id, l, p } of seen) {
+      const a = this.plate(l, p), firm = (this.rank.get(id) ?? 0) >= 7;
+      if (!firm && (kept.some((b) => platesTouch(a, b, 2, 1)) || dots.some((d) => d.id !== id && plateToPoint(a, d.p[0], d.p[1]) < d.r))) this.tucked.add(id); else kept.push(a);
+    }
   }
 
   private drawLabels(c: CanvasRenderingContext2D) {
-    if (this.morph < 1 && this.labelKey !== "" && this.morph > 0.86) this.labelKey = "";
-    const size = this.morph < 0.86 ? Math.round(this.labelSize() * 2) / 2 : this.layoutLabels();
-    c.font = `600 ${size}px ${this.font}`; c.textBaseline = "middle"; c.lineJoin = "round";
+    // The last stretch of a morph is all but still: place names then, and check them once more at rest.
+    if (this.morph < 1 && this.morph > 0.86 && !this.early) { this.early = true; this.labelKey = ""; }
+    if (this.morph >= 0.86) this.layoutLabels();
+    const size = Math.round(this.labelSize() * 2) / 2, { pal } = this;
+    c.font = `600 ${size}px ${this.font}`; c.textBaseline = "middle"; c.lineJoin = "round"; c.globalAlpha = this.labelAlpha;
+    const seen: [string, LabelOut, P][] = [];
     for (const [id, l] of this.labels) {
       const p = this.locate(id)!;
-      if (p[0] < -160 || p[0] > this.w + 160 || p[1] < -100 || p[1] > this.h + 100) continue;
+      if (!this.tucked.has(id) && p[0] > -160 && p[0] < this.w + 160 && p[1] > -100 && p[1] < this.h + 100) seen.push([id, l, p]);
+    }
+    const leads = seen.filter(([, l]) => l.lead);
+    if (leads.length) {
+      c.beginPath();
+      for (const [, l, p] of leads) { const [a, b, d, e] = l.lead!; c.moveTo(p[0] + a, p[1] + b); c.lineTo(p[0] + d, p[1] + e); }
+      c.strokeStyle = pal.land; c.lineWidth = 3.6; c.stroke(); c.strokeStyle = pal.ink; c.lineWidth = 1.2; c.stroke();
+    }
+    c.lineWidth = 4;
+    for (const [id, l, p] of seen) {
       c.save();
-      c.translate(p[0] + l.dx, p[1] + l.dy); c.rotate((l.angle * Math.PI) / 180); c.textAlign = l.align;
-      c.globalAlpha = this.labelAlpha;
-      c.strokeStyle = this.pal.land; c.lineWidth = 3.5; c.fillStyle = id === this.s.selected ? this.pal.mark : this.pal.ink;
-      const rows = l.lines.length === 2 ? [-size * 0.55, size * 0.55] : [0];
+      c.translate(p[0] + l.dx, p[1] + l.dy); if (l.angle) c.rotate((l.angle * Math.PI) / 180); c.textAlign = l.align;
+      c.fillStyle = id === this.s.selected ? pal.mark : pal.ink; c.strokeStyle = l.wet ? pal.sea : pal.land;
+      const rows = l.lines.length === 2 ? [-l.row / 2, l.row / 2] : [0];
       rows.forEach((y, i) => c.strokeText(l.lines[i], 0, y)); rows.forEach((y, i) => c.fillText(l.lines[i], 0, y));
       c.restore();
     }
@@ -561,7 +648,7 @@ export class MapEngine {
     for (const id of new Set([this.hovered, s.selected])) {
       if (!id) continue;
       const p = this.locate(id); if (!p) continue;
-      const r = this.radius(id) + 5 + (id === s.selected && !this.reduced ? Math.sin(now / 420) * 1.2 : 0);
+      const r = this.dot(id) + 4 + (id === s.selected && !this.reduced ? Math.sin(now / 420) * 1.2 : 0);
       c.strokeStyle = pal.mark; c.lineWidth = id === s.selected ? 3 : 2; c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.stroke();
     }
   }
