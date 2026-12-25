@@ -23,7 +23,7 @@ function scene(view: View, k: number, o: { size?: number; middle?: string; scree
     items.push({ id: s.id, x, y, text: s.name, width: width(s.name), radius: r, side: 1, priority: lines > 1 ? 6 : 3, split: cut, splitWidth: cut && Math.max(...cut.map(width)), force: o.force?.includes(s.id) });
   });
   n.edges.forEach((e, i) => {
-    if (e.openFrom > iso) return;
+    if (e.trackFrom > iso) return;
     for (let q = 1; q < N; q++) rails.push(...at(l.edges, i * N + q - 1), ...at(l.edges, i * N + q), lw / 2);
   });
   const c = o.middle && items.find((i) => i.id === o.middle)!, [w, h] = o.screen ?? [1024, 820];

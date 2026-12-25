@@ -104,8 +104,17 @@ const OPENED = {
   '2014-06-29': 'PW5 PW6 PW7', '2016-02-29': 'PW1', '2016-12-29': 'PW3', '2017-03-31': 'PW4', '2024-08-15': 'PW2',
   '2026-12-26': 'TE30 TE31 DT36 DT37',
 }
+// Stops that opened on track already in use: the day trains began to run through. Without it the line would show a gap there.
+const PASSED = {
+  '1988-03-12': 'EW22', // Dover, built around the running line: https://en.wikipedia.org/wiki/Dover_MRT_station
+  '1996-02-10': 'NS12', // Canberra, built on a working stretch: https://en.wikipedia.org/wiki/North%E2%80%93South_Line_(Singapore)
+  '2003-06-20': 'NE11 NE15', // Woodleigh and Buangkok, finished but kept shut when the line opened: https://landtransportguru.net/woodleigh-station https://landtransportguru.net/buangkok-station
+  '2005-01-29': 'SW1 SW2 SW3 PE6 PE7', // LRT stops shut when their loops began: https://en.wikipedia.org/wiki/Sengkang_LRT_line https://en.wikipedia.org/wiki/Punggol_LRT_line
+  '2014-06-29': 'PW1 PW2 PW3 PW4', // The same on the Punggol west loop: https://landtransportguru.net/teck-lee-station
+  '2015-12-27': 'DT4', // Hume, a shell on Downtown Line stage 2: https://landtransportguru.net/hume-station
+}
 const byCode = (table) => Object.fromEntries(Object.entries(table).flatMap(([v, codes]) => codes.split(' ').map((c) => [c, v])))
-const expectedOf = byCode(EXPECTED), openedOf = byCode(OPENED)
+const expectedOf = byCode(EXPECTED), openedOf = byCode(OPENED), passedOf = byCode(PASSED)
 for (const f of FUTURE_STOPS) if (f.code && f.expected) expectedOf[f.code] = f.expected
 
 const UNDERGROUND_EWL = new Set(['EW11', 'EW12', 'EW13', 'EW14', 'EW15', 'EW16', 'EW17', 'CG2'])
@@ -354,7 +363,7 @@ function addStop(line, code, name) {
   if (!stations.has(id)) stations.set(id, { id, name, stops: [] })
   const s = stations.get(id)
   if (!code || s.stops.some((x) => x.code === code)) return
-  s.stops.push({ code, line, ...dateOf(line, code, name), level: levelOf(line, code) })
+  s.stops.push({ code, line, ...dateOf(line, code, name), ...(passedOf[code] && { passedFrom: passedOf[code] }), level: levelOf(line, code) })
 }
 for (const b of BRANCHES) for (const s of b.stops) addStop(b.line, s.code, s.name)
 for (const f of FUTURE_STOPS) {

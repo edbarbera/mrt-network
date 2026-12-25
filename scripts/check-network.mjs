@@ -36,6 +36,7 @@ for (const s of stations) {
     check(lineById.has(x.line), `${s.id}: unknown line ${x.line}`)
     check(['underground', 'elevated', 'at-grade'].includes(x.level), `${s.id} ${x.code}: level ${x.level}`)
     check(!(x.opened && x.expected), `${s.id} ${x.code}: both opened and expected`)
+    if (x.passedFrom) check(ISO.test(x.passedFrom) && x.opened > x.passedFrom && x.passedFrom >= lineById.get(x.line)?.opened, `${s.id} ${x.code}: passedFrom ${x.passedFrom} does not fit opened ${x.opened}`)
     if (x.opened) {
       check(ISO.test(x.opened), `${s.id} ${x.code}: opened ${x.opened} is not an ISO date`)
       check(x.opened >= (lineById.get(x.line)?.opened ?? '9999'), `${s.id} ${x.code}: opened ${x.opened}, before its line`)

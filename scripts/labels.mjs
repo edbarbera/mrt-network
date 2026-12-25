@@ -77,7 +77,7 @@ function install() {
     };
     const segs = [];
     e.n.edges.forEach((d, i) => {
-      if (d.openFrom > e.s.date && !e.s.showFuture) return;
+      if (d.trackFrom > e.s.date && !e.s.showFuture) return;
       const half = (e.n.line.get(d.line).mode === "lrt" ? lw * 0.62 : lw) / 2; let last;
       for (let q = 0; q < 14; q++) { const j = (i * 14 + q) * 3, p = e.project(e.cur.edges[j], e.cur.edges[j + 1], e.cur.edges[j + 2]); if (last) segs.push([last, p, half]); last = p; }
     });

@@ -106,7 +106,7 @@ export class MapEngine {
     if (s.sky !== prev.sky) { this.pal = palettes[s.sky]; this.colors.clear(); }
     if (s.date !== prev.date || s.showFuture !== prev.showFuture) {
       const now = performance.now();
-      if (s.date > prev.date) for (const e of this.n.edges) if (e.openFrom > prev.date && e.openFrom <= s.date) this.fresh.set(e.key, now);
+      if (s.date > prev.date) for (const e of this.n.edges) if (e.trackFrom > prev.date && e.trackFrom <= s.date) this.fresh.set(e.key, now);
     }
     if (s.date !== prev.date || s.night !== prev.night) this.runs = makeRuns(this.n, s.date, s.night);
     if (s.lang !== prev.lang || s.layer !== prev.layer || s.route !== prev.route || s.selected !== prev.selected || s.hideNames !== prev.hideNames || s.focusLine !== prev.focusLine || s.marks !== prev.marks) this.labelKey = "";
@@ -414,10 +414,10 @@ export class MapEngine {
       n.edges.forEach((e, i) => {
         if (e.line !== l.id) return;
         if (part !== "all") { const z = this.cur.edges[(i * N + 7) * 3 + 2]; if ((z < -1) !== (part === "under")) return; }
-        if (e.openFrom > s.date) { if (s.showFuture) groups.soon.push(i); return; }
+        if (e.trackFrom > s.date) { if (s.showFuture) groups.soon.push(i); return; }
         const quiet = (s.route && !s.route.edges.has(e.key)) || (s.focusLine && s.focusLine !== l.id);
         (quiet ? groups.dim : groups.solid).push(i);
-        if (!quiet && e.openFrom > s.today) groups.plan.push(i);
+        if (!quiet && e.trackFrom > s.today) groups.plan.push(i);
       });
       const lw = l.mode === "lrt" ? w * 0.62 : w;
       const color = this.color(l.id);
@@ -531,7 +531,7 @@ export class MapEngine {
       dots.push({ x, y, r: radius });
       if ((on && !on.has(st.id)) || (s.focusLine && !st.stops.some((q) => q.line === s.focusLine))) return;
       const stops = openStops(st, s.date), lines = new Set(stops.map((q) => q.line)).size, lrt = stops.length > 0 && stops.every((q) => this.n.line.get(q.line)!.mode === "lrt");
-      const ends = (this.n.touching.get(st.id) ?? []).filter((e) => e.openFrom <= s.date).length === 1;
+      const ends = (this.n.touching.get(st.id) ?? []).filter((e) => e.trackFrom <= s.date).length === 1;
       const sel = st.id === s.selected || !!s.marks?.get(st.id)?.label;
       if (lrt && cam.k < 3 && !sel && !on) return;
       if (s.hideNames && !s.marks?.has(st.id)) return;
@@ -547,7 +547,7 @@ export class MapEngine {
     if (you) dots.push({ x: you[0] - ox, y: you[1] - oy, r: 9 });
     const rails: number[] = [], lw = this.lineWidth();
     this.n.edges.forEach((e, i) => {
-      if (e.openFrom > s.date && !s.showFuture) return;
+      if (e.trackFrom > s.date && !s.showFuture) return;
       const half = (this.n.line.get(e.line)!.mode === "lrt" ? lw * 0.62 : lw) / 2;
       let lx = NaN, ly = NaN;
       for (let q = 0; q < N; q++) {

@@ -5,7 +5,7 @@ import { diagramPositions } from "@/engine/diagram";
 import { makeLayouts } from "@/engine/layouts";
 import { cityTime } from "./clock";
 import { clockOf, firstAlong, lastAlong, lastDeparture, latestTrip, serviceDay } from "./lastTrain";
-import { buildNetwork, fuzzyDate, isOpen, networkDate } from "./network";
+import { buildNetwork, edgeBetween, fuzzyDate, isOpen, networkDate, openDate, stopOn } from "./network";
 import { fareCents, findRoute, minutesFrom } from "./router";
 import { services } from "./services";
 import { makeRuns, trainsAt } from "./trains";
@@ -24,6 +24,33 @@ describe("network", () => {
     expect(findRoute(n, "bayshore", "sungei-bedok", { iso })).toBeNull();
     expect(findRoute(n, "bayshore", "sungei-bedok", { iso: "2026-12-26" })?.stops).toBe(2);
     expect(findRoute(n, "expo", "bayshore", { iso: "2026-12-26" })?.changes).toBe(1);
+  });
+  it("draws no gap where trains ran past a shut station, and keeps the real ones", () => {
+    // Neighbouring open stations of a branch with unused track between them, as "line from to", on the days anything opened.
+    const days = [...new Set(n.stations.flatMap((s) => s.stops.flatMap((x) => x.opened ?? [])))].sort(), gaps = new Map<string, string[]>();
+    for (const d of days) for (const l of n.lines) for (const b of l.branches) {
+      let last = -1;
+      b.forEach((id, i) => {
+        if (openDate(stopOn(n.station.get(id)!, l.id)) > d) return;
+        if (last >= 0) for (let k = last + 1; k <= i; k++) if (edgeBetween(n, l.id, b[k - 1], b[k])!.trackFrom > d) { const g = `${l.id} ${b[last]} ${id}`; gaps.set(g, [...(gaps.get(g) ?? []), d]); break; }
+        last = i;
+      });
+    }
+    expect([...gaps].map(([g, on]) => `${g} ${on[0]} ${on.at(-1)}`)).toEqual([
+      "NSL choa-chu-kang yishun 1990-03-10 1990-07-06", // until the Woodlands extension
+      "SKL sengkang sengkang 2003-01-18 2003-06-20", // west loop not running yet
+      "PGL punggol punggol 2005-01-29 2013-12-22", // the same
+      "CCL marymount promenade 2010-04-17 2011-06-20",
+      "CCL harbourfront promenade 2011-10-08 2011-10-08",
+      "CCL harbourfront marina-bay 2012-01-14 2025-02-28", // until the circle closed
+    ]);
+  });
+  it("still keeps riders out of a station until it opens", () => {
+    const iso = "2010-01-01", e = edgeBetween(n, "NEL", "potong-pasir", "woodleigh")!;
+    expect([e.trackFrom, e.openFrom]).toEqual(["2003-06-20", "2011-06-20"]);
+    expect(isOpen(n.station.get("woodleigh")!, iso)).toBe(false);
+    expect(findRoute(n, "potong-pasir", "woodleigh", { iso })).toBeNull();
+    for (const x of n.edges) expect(x.trackFrom <= x.openFrom, x.key).toBe(true);
   });
   it("keeps a noon opening shut in the morning", () => {
     const { opensAt } = cities.sg;
