@@ -1,0 +1,13 @@
+[
+  {"line":"NSL","code":"NS3A","afterStation":"bukit-gombak","beforeStation":"choa-chu-kang","station":"brickland","expected":"2034"},
+  {"line":"NSL","code":"NS6","afterStation":"yew-tee","beforeStation":"kranji","station":"sungei-kadut","expected":"2035"},
+  {"line":"CCL","code":"CC18","afterStation":"caldecott","beforeStation":"botanic-gardens","station":"bukit-brown"},
+  {"line":"TEL","code":"TE10","afterStation":"caldecott","beforeStation":"stevens","station":"mount-pleasant"},
+  {"line":"TEL","code":"TE21","afterStation":"marina-bay","beforeStation":"gardens-by-the-bay","station":"marina-south"},
+  {"line":"TEL","code":"TE22A","afterStation":"gardens-by-the-bay","beforeStation":"tanjong-rhu","station":"founders-memorial","expected":"2028"},
+  {"line":"TEL","code":"TE32","afterStation":"sungei-bedok","station":"changi-terminal-5","expected":"mid-2030s"},
+  {"line":"DTL","code":"DE1","afterStation":"bukit-panjang","station":"de1","expected":"2035"},
+  {"line":"DTL","code":"DE2","afterStation":"de1","station":"sungei-kadut","expected":"2035"},
+  {"line":"JRL","afterStation":"pandan-reservoir","station":"west-coast","expected":"late 2030s"},
+  {"line":"JRL","afterStation":"west-coast","station":"kent-ridge","expected":"early 2040s"}
+]

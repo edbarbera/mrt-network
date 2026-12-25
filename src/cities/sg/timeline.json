@@ -1,0 +1,860 @@
+[
+  {
+    "date": "1982-05-28",
+    "title": "The go-ahead",
+    "body": "Ong Teng Cheong announces that Singapore will build a metro. A state planning study begun in 1967 had first raised the idea, and rail beat an all-bus system in a debate carried on national television.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "1983-10-22",
+    "title": "Ground is broken",
+    "body": "Work starts at Shan Road on 67 km of track and 42 stations, then the largest public works project in the country.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "1987-11-07",
+    "title": "The first five stations",
+    "body": "Trains run between Yio Chu Kang and Toa Payoh, a 6 km stretch. Thousands turn up simply to ride it.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "yio-chu-kang",
+      "ang-mo-kio",
+      "bishan",
+      "braddell",
+      "toa-payoh"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "1987-12-12",
+    "title": "Into the city",
+    "body": "Nine more stations open from Novena to Outram Park, bringing the metro under Orchard Road and the business district.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "stations": [
+      "novena",
+      "newton",
+      "orchard",
+      "somerset",
+      "dhoby-ghaut",
+      "city-hall",
+      "raffles-place",
+      "tanjong-pagar",
+      "outram-park"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "1988-03-12",
+    "title": "West to Clementi, and an official launch",
+    "body": "Six stations open from Tiong Bahru to Clementi. Lee Kuan Yew officially launches the system the same day.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "tiong-bahru",
+      "redhill",
+      "queenstown",
+      "commonwealth",
+      "buona-vista",
+      "clementi"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "1988-11-05",
+    "title": "On to Lakeside",
+    "body": "The western line gains Jurong East, Chinese Garden and Lakeside.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "jurong-east",
+      "chinese-garden",
+      "lakeside"
+    ],
+    "source": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_(Singapore)"
+  },
+  {
+    "date": "1988-12-20",
+    "title": "North to Yishun",
+    "body": "Khatib and Yishun open. The run between Yio Chu Kang and Khatib is still the longest gap between two stations on the network.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "khatib",
+      "yishun"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North%E2%80%93South_Line_(Singapore)"
+  },
+  {
+    "date": "1989-11-04",
+    "title": "One line becomes two",
+    "body": "Marina Bay and nine stations from Bugis to Tanah Merah open. From this day the North South and East West lines run separately.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "stations": [
+      "marina-bay",
+      "bugis",
+      "lavender",
+      "kallang",
+      "aljunied",
+      "paya-lebar",
+      "eunos",
+      "kembangan",
+      "bedok",
+      "tanah-merah"
+    ],
+    "source": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_(Singapore)"
+  },
+  {
+    "date": "1989-12-16",
+    "title": "East to Pasir Ris",
+    "body": "Simei, Tampines and Pasir Ris open ahead of schedule, after a sneak preview.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "simei",
+      "tampines",
+      "pasir-ris"
+    ],
+    "source": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_(Singapore)"
+  },
+  {
+    "date": "1990-03-10",
+    "title": "The Branch Line",
+    "body": "A short line opens from Jurong East to Bukit Batok, Bukit Gombak and Choa Chu Kang. It would later be absorbed into the North South Line.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "bukit-batok",
+      "bukit-gombak",
+      "choa-chu-kang"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bukit_Batok_MRT_station"
+  },
+  {
+    "date": "1990-07-06",
+    "title": "The first network is complete",
+    "body": "Boon Lay opens as the last station of the original system, and President Wee Kim Wee opens the whole network.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "boon-lay"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "1993-08-05",
+    "title": "Collision at Clementi",
+    "body": "A train runs into the back of another at Clementi after oil from a maintenance vehicle coats the track. 156 passengers are injured, and track inspections before service become policy.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "clementi"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Clementi_rail_accident"
+  },
+  {
+    "date": "1996-02-10",
+    "title": "Woodlands joins the line",
+    "body": "Six stations link Yishun to Choa Chu Kang through Woodlands. The Branch Line disappears into one continuous North South Line.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "yew-tee",
+      "kranji",
+      "marsiling",
+      "woodlands",
+      "admiralty",
+      "sembawang"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "1999-11-06",
+    "title": "Light rail arrives",
+    "body": "The Bukit Panjang LRT opens, the first light rail line in Singapore, running driverless on viaducts between the housing blocks.",
+    "lines": [
+      "BPL"
+    ],
+    "stations": [
+      "choa-chu-kang",
+      "south-view",
+      "keat-hong",
+      "teck-whye",
+      "phoenix",
+      "bukit-panjang",
+      "petir",
+      "pending",
+      "bangkit",
+      "fajar",
+      "segar",
+      "jelapang",
+      "senja"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bukit_Panjang_LRT_line"
+  },
+  {
+    "date": "2001-01-10",
+    "title": "Expo, under a titanium roof",
+    "body": "Expo opens beneath a column-free titanium canopy by Foster and Partners, the first stop on the way to the airport.",
+    "lines": [
+      "CGL"
+    ],
+    "stations": [
+      "expo"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "2001-10-18",
+    "title": "A station built around moving trains",
+    "body": "Dover opens between Clementi and Buona Vista. It is the first station added to a working line, assembled while trains ran through the site.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "dover"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "2002-02-08",
+    "title": "A train to the plane",
+    "body": "Changi Airport station opens between Terminal 2 and the future Terminal 3, giving the airport its first rail link in almost 21 years of operation.",
+    "lines": [
+      "CGL"
+    ],
+    "stations": [
+      "changi-airport"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "2003-01-18",
+    "title": "Sengkang rides free",
+    "body": "The east loop of the Sengkang LRT opens at 1.30 pm to about 100 waiting passengers. Rides are free for the first two days.",
+    "lines": [
+      "SKL"
+    ],
+    "stations": [
+      "sengkang",
+      "compassvale",
+      "rumbia",
+      "bakau",
+      "kangkar",
+      "ranggung"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Sengkang_LRT_line"
+  },
+  {
+    "date": "2003-06-20",
+    "title": "The driverless North East Line",
+    "body": "Fourteen stations open from HarbourFront to Punggol on the first fully automated underground heavy metro in the world. About 140,000 people ride it on day one.",
+    "lines": [
+      "NEL"
+    ],
+    "stations": [
+      "harbourfront",
+      "outram-park",
+      "chinatown",
+      "clarke-quay",
+      "dhoby-ghaut",
+      "little-india",
+      "farrer-park",
+      "boon-keng",
+      "potong-pasir",
+      "serangoon",
+      "kovan",
+      "hougang",
+      "sengkang",
+      "punggol"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North_East_Line"
+  },
+  {
+    "date": "2004-04-20",
+    "title": "Nicoll Highway collapses",
+    "body": "A retaining wall fails at a Circle Line tunnel site and a stretch of Nicoll Highway falls in. Four workers are killed and three injured, and construction safety measures are tightened.",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "nicoll-highway"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Nicoll_Highway_collapse"
+  },
+  {
+    "date": "2005-01-29",
+    "title": "Two LRT loops in one day",
+    "body": "Sengkang gets its west loop and Punggol its east loop. At first trains run one way only, following the direction of the rush hour.",
+    "lines": [
+      "SKL",
+      "PGL"
+    ],
+    "stations": [
+      "thanggam",
+      "fernvale",
+      "layar",
+      "tongkang",
+      "renjong",
+      "punggol",
+      "cove",
+      "meridian",
+      "coral-edge",
+      "riviera",
+      "kadaloor"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Sengkang_LRT_line"
+  },
+  {
+    "date": "2006-01-15",
+    "title": "Buangkok opens at last",
+    "body": "Built but left shut when the line opened in 2003, Buangkok opens months after residents protested with eight white cardboard elephants.",
+    "lines": [
+      "NEL"
+    ],
+    "stations": [
+      "buangkok"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Buangkok_MRT_station"
+  },
+  {
+    "date": "2007-06-15",
+    "title": "Oasis",
+    "body": "Oasis opens on the Punggol east loop after residents asked for it.",
+    "lines": [
+      "PGL"
+    ],
+    "stations": [
+      "oasis"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Punggol_LRT_line"
+  },
+  {
+    "date": "2007-11-15",
+    "title": "Farmway",
+    "body": "Farmway opens on the Sengkang west loop, beside the Anchorvale Community Club.",
+    "lines": [
+      "SKL"
+    ],
+    "stations": [
+      "farmway"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Sengkang_LRT_line"
+  },
+  {
+    "date": "2008-01-25",
+    "title": "Doors for the open-air platforms",
+    "body": "After earlier refusals over cost, the government commits to half-height platform doors at every above-ground station. Trials follow in 2009 at Jurong East, Pasir Ris and Yishun; underground stations had doors from 1987.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "stations": [
+      "jurong-east",
+      "pasir-ris",
+      "yishun"
+    ],
+    "source": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_(Singapore)"
+  },
+  {
+    "date": "2009-02-28",
+    "title": "Two stops past Boon Lay",
+    "body": "Pioneer and Joo Koon open, carrying the East West Line deeper into the Jurong industrial estate.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "pioneer",
+      "joo-koon"
+    ],
+    "source": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_(Singapore)"
+  },
+  {
+    "date": "2009-05-28",
+    "title": "The Circle Line begins in the middle",
+    "body": "Five stations open from Bartley to Marymount. They were not meant to be first: the Nicoll Highway collapse had delayed the opening stage.",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "bartley",
+      "serangoon",
+      "lorong-chuan",
+      "bishan",
+      "marymount"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Circle_Line_(Singapore)"
+  },
+  {
+    "date": "2010-04-17",
+    "title": "The Circle Line reaches the city",
+    "body": "Eleven stations open from Dhoby Ghaut to Tai Seng, including Nicoll Highway, rebuilt south of its original site.",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "dhoby-ghaut",
+      "bras-basah",
+      "esplanade",
+      "promenade",
+      "nicoll-highway",
+      "stadium",
+      "mountbatten",
+      "dakota",
+      "paya-lebar",
+      "macpherson",
+      "tai-seng"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Circle_Line_(Singapore)"
+  },
+  {
+    "date": "2011-06-20",
+    "title": "Two sleeping stations wake",
+    "body": "Woodleigh opens on the North East Line eight years to the day after its neighbours. Damai opens the same day on the Punggol LRT.",
+    "lines": [
+      "NEL",
+      "PGL"
+    ],
+    "stations": [
+      "woodleigh",
+      "damai"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North_East_Line"
+  },
+  {
+    "date": "2011-10-08",
+    "title": "The long arc west",
+    "body": "Twelve stations open from Caldecott to HarbourFront, putting Holland Village, one-north and Kent Ridge on the map.",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "caldecott",
+      "botanic-gardens",
+      "farrer-road",
+      "holland-village",
+      "buona-vista",
+      "one-north",
+      "kent-ridge",
+      "haw-par-villa",
+      "pasir-panjang",
+      "labrador-park",
+      "telok-blangah",
+      "harbourfront"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Circle_Line_(Singapore)"
+  },
+  {
+    "date": "2011-12-15",
+    "title": "The evening the line stopped",
+    "body": "Damage to the power rail between City Hall and Dhoby Ghaut halts trains from Bishan to Marina Bay until late at night. A second failure two days later lasts seven hours.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "bishan",
+      "braddell",
+      "toa-payoh",
+      "novena",
+      "newton",
+      "orchard",
+      "somerset",
+      "dhoby-ghaut",
+      "city-hall",
+      "raffles-place",
+      "marina-bay"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North%E2%80%93South_Line_(Singapore)"
+  },
+  {
+    "date": "2012-01-14",
+    "title": "A spur to Marina Bay",
+    "body": "The Circle Line gains a two-station branch from Promenade to Bayfront and Marina Bay.",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "bayfront",
+      "marina-bay"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Circle_Line_(Singapore)"
+  },
+  {
+    "date": "2013-01-01",
+    "title": "Cheng Lim",
+    "body": "Cheng Lim opens on New Year's Day, and the Sengkang west loop starts running both ways all day.",
+    "lines": [
+      "SKL"
+    ],
+    "stations": [
+      "cheng-lim"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Sengkang_LRT_line"
+  },
+  {
+    "date": "2013-12-22",
+    "title": "The Downtown Line opens",
+    "body": "Six stations open from Bugis to Chinatown, all underground and all driverless.",
+    "lines": [
+      "DTL"
+    ],
+    "stations": [
+      "bugis",
+      "promenade",
+      "bayfront",
+      "downtown",
+      "telok-ayer",
+      "chinatown"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Downtown_Line"
+  },
+  {
+    "date": "2014-06-29",
+    "title": "Punggol turns west",
+    "body": "The Punggol west loop opens at 11.15 am with three stations: Nibong, Sumang and Soo Teck.",
+    "lines": [
+      "PGL"
+    ],
+    "stations": [
+      "nibong",
+      "sumang",
+      "soo-teck"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Light_Rail_Transit_(Singapore)"
+  },
+  {
+    "date": "2014-11-23",
+    "title": "Down to the water",
+    "body": "The North South Line grows by one kilometre and one station, to the ferries and cruise ships at Marina South Pier.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "marina-south-pier"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North%E2%80%93South_Line_(Singapore)"
+  },
+  {
+    "date": "2015-06-27",
+    "title": "Kupang completes a loop",
+    "body": "Kupang opens as the last station on the Sengkang LRT.",
+    "lines": [
+      "SKL"
+    ],
+    "stations": [
+      "kupang"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Sengkang_LRT_line"
+  },
+  {
+    "date": "2015-07-07",
+    "title": "Two lines go dark",
+    "body": "Power trips shut the whole of the North South and East West lines for more than three hours, affecting 413,000 commuters. The cause was a damaged insulator and a water leak at Tanjong Pagar.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "stations": [
+      "tanjong-pagar"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "2015-12-27",
+    "title": "Bukit Timah comes on board",
+    "body": "Twelve Downtown Line stations open from Bukit Panjang to Rochor, about 16.6 km through the north-west.",
+    "lines": [
+      "DTL"
+    ],
+    "stations": [
+      "bukit-panjang",
+      "cashew",
+      "hillview",
+      "beauty-world",
+      "king-albert-park",
+      "sixth-avenue",
+      "tan-kah-kee",
+      "botanic-gardens",
+      "stevens",
+      "newton",
+      "little-india",
+      "rochor"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/downtown_line.html"
+  },
+  {
+    "date": "2016-02-29",
+    "title": "A leap day opening",
+    "body": "Sam Kee opens on 29 February, beside Punggol Waterway Park.",
+    "lines": [
+      "PGL"
+    ],
+    "stations": [
+      "sam-kee"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Punggol_LRT_line"
+  },
+  {
+    "date": "2016-12-29",
+    "title": "Punggol Point",
+    "body": "Punggol Point opens, the fifth station on the west loop.",
+    "lines": [
+      "PGL"
+    ],
+    "stations": [
+      "punggol-point"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Punggol_LRT_line"
+  },
+  {
+    "date": "2017-03-31",
+    "title": "Samudera",
+    "body": "Samudera opens to serve the Marina Country Club, leaving Teck Lee as the only Punggol LRT station still shut.",
+    "lines": [
+      "PGL"
+    ],
+    "stations": [
+      "samudera"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Punggol_LRT_line"
+  },
+  {
+    "date": "2017-06-18",
+    "title": "West to Tuas",
+    "body": "Four stations open along 7.5 km of viaduct to Tuas Link. Gul Circle, stacked 33 m up, becomes the tallest elevated station.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "gul-circle",
+      "tuas-crescent",
+      "tuas-west-road",
+      "tuas-link"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "2017-10-21",
+    "title": "The Downtown Line goes east",
+    "body": "Sixteen stations open from Fort Canning to Expo, including Bencoolen, the deepest in the country at 43 m.",
+    "lines": [
+      "DTL"
+    ],
+    "stations": [
+      "fort-canning",
+      "bencoolen",
+      "jalan-besar",
+      "bendemeer",
+      "geylang-bahru",
+      "mattar",
+      "macpherson",
+      "ubi",
+      "kaki-bukit",
+      "bedok-north",
+      "bedok-reservoir",
+      "tampines-west",
+      "tampines",
+      "tampines-east",
+      "upper-changi",
+      "expo"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/downtown_line.html"
+  },
+  {
+    "date": "2017-11-15",
+    "title": "Collision at Joo Koon",
+    "body": "During a change of signalling systems, a train moves forward into a stationary one at Joo Koon. 38 people are injured.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "joo-koon"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Joo_Koon_train_collision"
+  },
+  {
+    "date": "2019-01-13",
+    "title": "Ten Mile Junction closes",
+    "body": "The Bukit Panjang LRT stop shuts for good because so few people used it. Its last passengers rode the day before.",
+    "lines": [
+      "BPL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Light_Rail_Transit_(Singapore)"
+  },
+  {
+    "date": "2019-11-02",
+    "title": "Canberra slots in",
+    "body": "A new station opens between Sembawang and Yishun, shaped a little like a ship and built beside live track.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "canberra"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Canberra_MRT_station"
+  },
+  {
+    "date": "2020-01-31",
+    "title": "A sixth line, starting in the north",
+    "body": "Woodlands North, Woodlands and Woodlands South open as the first stage of the Thomson-East Coast Line.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "woodlands-north",
+      "woodlands",
+      "woodlands-south"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/thomson_east_coast_line.html"
+  },
+  {
+    "date": "2021-08-28",
+    "title": "Thomson gets on board",
+    "body": "Six stations open from Springleaf to Caldecott. With crowds ruled out by the pandemic, the open house was held online.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "springleaf",
+      "lentor",
+      "mayflower",
+      "bright-hill",
+      "upper-thomson",
+      "caldecott"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Thomson%E2%80%93East_Coast_Line"
+  },
+  {
+    "date": "2022-11-13",
+    "title": "Through the middle of town",
+    "body": "Eleven stations open from Stevens to Gardens by the Bay. Trains pass two more, Mount Pleasant and Marina South, without stopping.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "stevens",
+      "napier",
+      "orchard-boulevard",
+      "orchard",
+      "great-world",
+      "havelock",
+      "outram-park",
+      "maxwell",
+      "shenton-way",
+      "marina-bay",
+      "gardens-by-the-bay"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/thomson_east_coast_line.html"
+  },
+  {
+    "date": "2024-06-23",
+    "title": "The East Coast gets its trains",
+    "body": "Seven stations open from Tanjong Rhu to Bayshore, two days after a public preview with free rides.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "tanjong-rhu",
+      "katong-park",
+      "tanjong-katong",
+      "marine-parade",
+      "marine-terrace",
+      "siglap",
+      "bayshore"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Thomson%E2%80%93East_Coast_Line"
+  },
+  {
+    "date": "2024-08-15",
+    "title": "Teck Lee, 19 years late",
+    "body": "Built with the rest of the loop and fenced off since, Teck Lee opens as the last station on the Punggol LRT.",
+    "lines": [
+      "PGL"
+    ],
+    "stations": [
+      "teck-lee"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Punggol_LRT_line"
+  },
+  {
+    "date": "2024-09-25",
+    "title": "Six days without the west",
+    "body": "An axle box falls from a 1980s train near Clementi, derailing it and causing 46 rail breaks over 2.55 km. Full service returns on 1 October, and the first-generation trains are retired by September 2025.",
+    "lines": [
+      "EWL"
+    ],
+    "stations": [
+      "boon-lay",
+      "lakeside",
+      "chinese-garden",
+      "jurong-east",
+      "clementi",
+      "dover",
+      "buona-vista",
+      "commonwealth",
+      "queenstown"
+    ],
+    "source": "https://en.wikipedia.org/wiki/2024_East%E2%80%93West_Line_disruption"
+  },
+  {
+    "date": "2024-12-10",
+    "title": "The line reaches the sea",
+    "body": "Punggol Coast opens as the new northern end of the North East Line, 1.6 km beyond Punggol.",
+    "lines": [
+      "NEL"
+    ],
+    "stations": [
+      "punggol-coast"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "date": "2025-02-28",
+    "title": "Hume fills the gap",
+    "body": "Hume opens at 3 pm inside a station box finished years earlier. It is the first underground station added to a running line.",
+    "lines": [
+      "DTL"
+    ],
+    "stations": [
+      "hume"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/1/news-releases/hume_station_to_open.html"
+  },
+  {
+    "date": "2026-07-12",
+    "title": "The circle closes",
+    "body": "Keppel, Cantonment and Prince Edward Road open, joining HarbourFront to Marina Bay. Visitors had ridden free between them at a preview on 4 July, and the Circle Line is now a true loop.",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "keppel",
+      "cantonment",
+      "prince-edward-road"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/5/news-releases/circle-line-stage-6-to-open-for-public-preview-on-4-july-2026.html"
+  }
+]

@@ -1,0 +1,2576 @@
+{
+ "fetched": "2026-12-24",
+ "source": "https://en.wikipedia.org/wiki/List_of_Singapore_MRT_stations and station articles, CC BY-SA",
+ "stations": {
+  "Jurong East": {
+   "title": "Jurong East MRT station",
+   "ta": "ஜூரோங் கிழக்கு",
+   "ms": "Jurong East",
+   "opened": [
+    {
+     "date": "1988-11-05",
+     "label": "(Platforms C to F)"
+    },
+    {
+     "date": "2011-05-27",
+     "label": "(Platforms A & B)"
+    }
+   ],
+   "listZh": "裕廊东",
+   "listTa": "ஜூரோங் கிழக்கு"
+  },
+  "Bukit Batok": {
+   "title": "Bukit Batok MRT station",
+   "ta": "புக்கிட் பாத்தோக்",
+   "ms": "Bukit Batok",
+   "opened": [
+    {
+     "date": "1990-03-10",
+     "label": ""
+    }
+   ],
+   "listZh": "武吉巴督",
+   "listTa": "புக்கிட் பாத்தோக்"
+  },
+  "Bukit Gombak": {
+   "title": "Bukit Gombak MRT station",
+   "ta": "புக்கிட் கோம்பாக்",
+   "ms": "Bukit Gombak",
+   "opened": [
+    {
+     "date": "1990-03-10",
+     "label": ""
+    }
+   ],
+   "listZh": "武吉甘柏",
+   "listTa": "புக்கிட் கோம்பாக்"
+  },
+  "Choa Chu Kang": {
+   "title": "Choa Chu Kang MRT/LRT station",
+   "ta": "சுவா சூ காங்",
+   "ms": "Choa Chu Kang",
+   "opened": [
+    {
+     "date": "1990-03-10",
+     "label": "([[Branch Line (Singapore)|Branch line]])"
+    },
+    {
+     "date": "1996-02-10",
+     "label": "(Branch line merged with the North–South Line)"
+    },
+    {
+     "date": "1999-11-06",
+     "label": "(Bukit Panjang LRT line platforms '''1 & 2''')"
+    },
+    {
+     "date": "2016-12-27",
+     "label": "(Bukit Panjang LRT line platforms '''3 & 4''')"
+    }
+   ],
+   "listZh": "蔡厝港",
+   "listTa": "சுவா சூ காங்"
+  },
+  "Yew Tee": {
+   "title": "Yew Tee MRT station",
+   "ta": "இயூ டீ",
+   "ms": "Yew Tee",
+   "opened": [
+    {
+     "date": "1996-02-10",
+     "label": ""
+    }
+   ],
+   "listZh": "油池",
+   "listTa": "இயூ டீ"
+  },
+  "Kranji": {
+   "title": "Kranji MRT station",
+   "ta": "கிராஞ்சி",
+   "ms": "Kranji",
+   "opened": [
+    {
+     "date": "1996-02-10",
+     "label": ""
+    }
+   ],
+   "listZh": "克兰芝",
+   "listTa": "கிராஞ்சி"
+  },
+  "Marsiling": {
+   "title": "Marsiling MRT station",
+   "ta": "மார்சிலிங்",
+   "ms": "Marsiling",
+   "opened": [
+    {
+     "date": "1996-02-10",
+     "label": ""
+    }
+   ],
+   "listZh": "马西岭",
+   "listTa": "மார்சிலிங்"
+  },
+  "Woodlands": {
+   "title": "Woodlands MRT station",
+   "ta": "ஊட்லண்ட்ஸ்",
+   "ms": "Woodlands",
+   "opened": [
+    {
+     "date": "1996-02-10",
+     "label": "(North–South Line)"
+    },
+    {
+     "date": "2020-01-31",
+     "label": "(Thomson–East Coast Line)"
+    }
+   ],
+   "listZh": "兀兰",
+   "listTa": "ஊட்லண்ட்ஸ்"
+  },
+  "Admiralty": {
+   "title": "Admiralty MRT station",
+   "ta": "அட்மிரல்ட்டி",
+   "ms": "Admiralty",
+   "opened": [
+    {
+     "date": "1996-02-10",
+     "label": ""
+    }
+   ],
+   "listZh": "海军部",
+   "listTa": "அட்மிரல்ட்டி"
+  },
+  "Sembawang": {
+   "title": "Sembawang MRT station",
+   "ta": "செம்பாவாங்",
+   "ms": "Sembawang",
+   "opened": [
+    {
+     "date": "1996-02-10",
+     "label": ""
+    }
+   ],
+   "listZh": "三巴旺",
+   "listTa": "செம்பாவாங்"
+  },
+  "Canberra": {
+   "title": "Canberra MRT station",
+   "ta": "கென்பரா",
+   "ms": "Canberra",
+   "opened": [
+    {
+     "date": "2019-11-02",
+     "label": ""
+    }
+   ],
+   "listZh": "坎贝拉",
+   "listTa": "கென்பரா"
+  },
+  "Yishun": {
+   "title": "Yishun MRT station",
+   "ta": "யீஷூன்",
+   "ms": "Yishun",
+   "opened": [
+    {
+     "date": "1988-12-20",
+     "label": ""
+    }
+   ],
+   "listZh": "义顺",
+   "listTa": "யீஷூன்"
+  },
+  "Khatib": {
+   "title": "Khatib MRT station",
+   "ta": "காதிப்",
+   "ms": "Khatib",
+   "opened": [
+    {
+     "date": "1988-12-20",
+     "label": ""
+    }
+   ],
+   "listZh": "卡迪",
+   "listTa": "காதிப்"
+  },
+  "Yio Chu Kang": {
+   "title": "Yio Chu Kang MRT station",
+   "ta": "இயோ சூ காங்",
+   "ms": "Yio Chu Kang",
+   "opened": [
+    {
+     "date": "1987-11-07",
+     "label": ""
+    }
+   ],
+   "listZh": "杨厝港",
+   "listTa": "இயோ சூ காங்"
+  },
+  "Ang Mo Kio": {
+   "title": "Ang Mo Kio MRT station",
+   "ta": "அங் மோ கியோ",
+   "ms": "Ang Mo Kio",
+   "opened": [
+    {
+     "date": "1987-11-07",
+     "label": "(North–South Line)"
+    }
+   ],
+   "listZh": "宏茂桥",
+   "listTa": "அங் மோ கியோ"
+  },
+  "Bishan": {
+   "title": "Bishan MRT station",
+   "ta": "பீஷான்",
+   "ms": "Bishan",
+   "opened": [
+    {
+     "date": "1987-11-07",
+     "label": "(North–South Line)"
+    },
+    {
+     "date": "2009-05-28",
+     "label": "(Circle Line)"
+    }
+   ],
+   "listZh": "碧山",
+   "listTa": "பீஷான்"
+  },
+  "Braddell": {
+   "title": "Braddell MRT station",
+   "ta": "பிரேடல்",
+   "ms": "Braddell",
+   "opened": [
+    {
+     "date": "1987-11-07",
+     "label": ""
+    }
+   ],
+   "listZh": "布莱德",
+   "listTa": "பிரேடல்"
+  },
+  "Toa Payoh": {
+   "title": "Toa Payoh MRT station",
+   "ta": "தோ பாயோ",
+   "ms": "Toa Payoh",
+   "opened": [
+    {
+     "date": "1987-11-07",
+     "label": ""
+    }
+   ],
+   "listZh": "大巴窑",
+   "listTa": "தோ பாயோ"
+  },
+  "Novena": {
+   "title": "Novena MRT station",
+   "ta": "நொவீனா",
+   "ms": "Novena",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": ""
+    }
+   ],
+   "listZh": "诺维娜",
+   "listTa": "நொவீனா"
+  },
+  "Newton": {
+   "title": "Newton MRT station",
+   "ta": "நியூட்டன்",
+   "ms": "Newton",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": "(North–South Line)"
+    },
+    {
+     "date": "2015-12-27",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "纽顿",
+   "listTa": "நியூட்டன்"
+  },
+  "Orchard": {
+   "title": "Orchard MRT station",
+   "ta": "ஆர்ச்சர்ட்",
+   "ms": "Orchard",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": "(North–South Line)"
+    },
+    {
+     "date": "2022-11-13",
+     "label": "(Thomson–East Coast Line)"
+    }
+   ],
+   "listZh": "乌节",
+   "listTa": "ஆர்ச்சர்ட்"
+  },
+  "Somerset": {
+   "title": "Somerset MRT station",
+   "ta": "சாமர்செட்",
+   "ms": "Somerset",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": ""
+    }
+   ],
+   "listZh": "索美塞",
+   "listTa": "சாமர்செட்"
+  },
+  "Dhoby Ghaut": {
+   "title": "Dhoby Ghaut MRT station",
+   "ta": "தோபி காட்",
+   "ms": "Dhoby Ghaut",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": "(North–South Line)"
+    },
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2010-04-17",
+     "label": "(Circle Line)"
+    }
+   ],
+   "listZh": "多美歌",
+   "listTa": "தோபி காட்"
+  },
+  "City Hall": {
+   "title": "City Hall MRT station",
+   "ta": "நகர மண்டபம்",
+   "ms": "City Hall",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": ""
+    }
+   ],
+   "listZh": "政府大厦",
+   "listTa": "நகர மண்டபம்"
+  },
+  "Raffles Place": {
+   "title": "Raffles Place MRT station",
+   "ta": "ராஃபிள்ஸ் பிளேஸ்",
+   "ms": "Raffles Place",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": ""
+    }
+   ],
+   "listZh": "莱佛士坊",
+   "listTa": "ராஃபிள்ஸ் பிளேஸ்"
+  },
+  "Marina Bay": {
+   "title": "Marina Bay MRT station",
+   "ta": "மரீனா பே",
+   "ms": "Marina Bay",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": "(North–South Line)"
+    },
+    {
+     "date": "2012-01-14",
+     "label": "(Circle Line)"
+    },
+    {
+     "date": "2022-11-13",
+     "label": "(Thomson–East Coast Line)"
+    }
+   ],
+   "listZh": "滨海湾",
+   "listTa": "மரீனா பே"
+  },
+  "Marina South Pier": {
+   "title": "Marina South Pier MRT station",
+   "ta": "மரினா சவுத் பியர்",
+   "ms": "Marina South Pier",
+   "opened": [
+    {
+     "date": "2014-11-23",
+     "label": ""
+    }
+   ],
+   "listZh": "滨海南码头",
+   "listTa": "மரினா சவுத் பியர்"
+  },
+  "Pasir Ris": {
+   "title": "Pasir Ris MRT station",
+   "ta": "பாசிர் ரிஸ்",
+   "ms": "Pasir Ris",
+   "opened": [
+    {
+     "date": "1989-12-16",
+     "label": "(East–West Line)"
+    }
+   ],
+   "listZh": "巴西立",
+   "listTa": "பாசிர் ரிஸ்"
+  },
+  "Tampines": {
+   "title": "Tampines MRT station",
+   "ta": "தெம்பனிஸ்",
+   "ms": "Tampines",
+   "opened": [
+    {
+     "date": "1989-12-16",
+     "label": "(East–West Line)"
+    },
+    {
+     "date": "2017-10-21",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "淡滨尼",
+   "listTa": "தெம்பனிஸ்"
+  },
+  "Simei": {
+   "title": "Simei MRT station",
+   "ta": "ஸீமெய்",
+   "ms": "Simei",
+   "opened": [
+    {
+     "date": "1989-12-16",
+     "label": ""
+    }
+   ],
+   "listZh": "四美",
+   "listTa": "ஸீமெய்"
+  },
+  "Tanah Merah": {
+   "title": "Tanah Merah MRT station",
+   "ta": "தானா மேரா",
+   "ms": "Tanah Merah",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": "(Platforms D to F)"
+    },
+    {
+     "date": "2025-12-08",
+     "label": "(Platform A)"
+    }
+   ],
+   "listZh": "丹那美拉",
+   "listTa": "தானா மேரா"
+  },
+  "Bedok": {
+   "title": "Bedok MRT station",
+   "ta": "பிடோக்",
+   "ms": "Bedok",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": ""
+    }
+   ],
+   "listZh": "勿洛",
+   "listTa": "பிடோக்"
+  },
+  "Kembangan": {
+   "title": "Kembangan MRT station",
+   "ta": "கெம்பாங்கான்",
+   "ms": "",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": ""
+    }
+   ],
+   "listZh": "景万岸",
+   "listTa": "கெம்பாங்கான்"
+  },
+  "Eunos": {
+   "title": "Eunos MRT station",
+   "ta": "யூனுஸ்",
+   "ms": "Eunos",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": ""
+    }
+   ],
+   "listZh": "友诺士",
+   "listTa": "யூனுஸ்"
+  },
+  "Paya Lebar": {
+   "title": "Paya Lebar MRT station",
+   "ta": "பாய லேபார்",
+   "ms": "Paya Lebar",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": "(East–West Line)"
+    },
+    {
+     "date": "2010-04-17",
+     "label": "(Circle Line)"
+    }
+   ],
+   "listZh": "巴耶利峇",
+   "listTa": "பாய லேபார்"
+  },
+  "Aljunied": {
+   "title": "Aljunied MRT station",
+   "ta": "அல்ஜூனிட்",
+   "ms": "Aljunied",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": ""
+    }
+   ],
+   "listZh": "阿裕尼",
+   "listTa": "அல்ஜூனிட்"
+  },
+  "Kallang": {
+   "title": "Kallang MRT station",
+   "ta": "காலாங்",
+   "ms": "Kallang",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": ""
+    }
+   ],
+   "listZh": "加冷",
+   "listTa": "காலாங்"
+  },
+  "Lavender": {
+   "title": "Lavender MRT station",
+   "ta": "லவண்டர்",
+   "ms": "Lavender",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": ""
+    }
+   ],
+   "listZh": "劳明达",
+   "listTa": "லவண்டர்"
+  },
+  "Bugis": {
+   "title": "Bugis MRT station",
+   "ta": "பூகிஸ்",
+   "ms": "Bugis",
+   "opened": [
+    {
+     "date": "1989-11-04",
+     "label": "(East–West Line)"
+    },
+    {
+     "date": "2013-12-22",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "武吉士",
+   "listTa": "பூகிஸ்"
+  },
+  "Tanjong Pagar": {
+   "title": "Tanjong Pagar MRT station",
+   "ta": "தஞ்சோங் பகார்",
+   "ms": "Tanjong Pagar",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": ""
+    }
+   ],
+   "listZh": "丹戎巴葛",
+   "listTa": "தஞ்சோங் பகார்"
+  },
+  "Outram Park": {
+   "title": "Outram Park MRT station",
+   "ta": "ஊட்ரம் பார்க்",
+   "ms": "Outram Park",
+   "opened": [
+    {
+     "date": "1987-12-12",
+     "label": "(East–West Line)"
+    },
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2022-11-13",
+     "label": "(Thomson–East Coast Line)"
+    }
+   ],
+   "listZh": "欧南园",
+   "listTa": "ஊட்ரம் பார்க்"
+  },
+  "Tiong Bahru": {
+   "title": "Tiong Bahru MRT station",
+   "ta": "தியோங் பாரு",
+   "ms": "Tiong Bahru",
+   "opened": [
+    {
+     "date": "1988-03-12",
+     "label": ""
+    }
+   ],
+   "listZh": "中峇鲁",
+   "listTa": "தியோங் பாரு"
+  },
+  "Redhill": {
+   "title": "Redhill MRT station",
+   "ta": "ரெட்ஹில்",
+   "ms": "Redhill",
+   "opened": [
+    {
+     "date": "1988-03-12",
+     "label": ""
+    }
+   ],
+   "listZh": "红山",
+   "listTa": "ரெட்ஹில்"
+  },
+  "Queenstown": {
+   "title": "Queenstown MRT station",
+   "ta": "குவீன்ஸ்டவுன்",
+   "ms": "Queenstown",
+   "opened": [
+    {
+     "date": "1988-03-12",
+     "label": ""
+    }
+   ],
+   "listZh": "女皇镇",
+   "listTa": "குவீன்ஸ்டவுன்"
+  },
+  "Commonwealth": {
+   "title": "Commonwealth MRT station",
+   "ta": "காமன்வெல்த்",
+   "ms": "Commonwealth",
+   "opened": [
+    {
+     "date": "1988-03-12",
+     "label": ""
+    }
+   ],
+   "listZh": "联邦",
+   "listTa": "காமன்வெல்த்"
+  },
+  "Buona Vista": {
+   "title": "Buona Vista MRT station",
+   "ta": "புவன விஸ்தா",
+   "ms": "Buona Vista",
+   "opened": [
+    {
+     "date": "1988-03-12",
+     "label": "(East–West Line)"
+    },
+    {
+     "date": "2011-10-08",
+     "label": "(Circle Line)"
+    }
+   ],
+   "listZh": "波那维斯达",
+   "listTa": "புவன விஸ்தா"
+  },
+  "Dover": {
+   "title": "Dover MRT station",
+   "ta": "டோவெர்",
+   "ms": "Dover",
+   "opened": [
+    {
+     "date": "2001-10-18",
+     "label": ""
+    }
+   ],
+   "listZh": "杜弗",
+   "listTa": "டோவெர்"
+  },
+  "Clementi": {
+   "title": "Clementi MRT station",
+   "ta": "கிளிமெண்டி",
+   "ms": "Clementi",
+   "opened": [
+    {
+     "date": "1988-03-12",
+     "label": "(East–West Line)"
+    }
+   ],
+   "listZh": "金文泰",
+   "listTa": "கிளிமெண்டி"
+  },
+  "Chinese Garden": {
+   "title": "Chinese Garden MRT station",
+   "ta": "சீனத் தோட்டம்",
+   "ms": "Chinese Garden",
+   "opened": [
+    {
+     "date": "1988-11-05",
+     "label": ""
+    }
+   ],
+   "listZh": "裕华园",
+   "listTa": "சீனத் தோட்டம்"
+  },
+  "Lakeside": {
+   "title": "Lakeside MRT station",
+   "ta": "லேக்சைட்",
+   "ms": "Lakeside",
+   "opened": [
+    {
+     "date": "1988-11-05",
+     "label": ""
+    }
+   ],
+   "listZh": "湖畔",
+   "listTa": "ஏரிக்கரை"
+  },
+  "Boon Lay": {
+   "title": "Boon Lay MRT station",
+   "ta": "பூன் லே",
+   "ms": "Boon Lay",
+   "opened": [
+    {
+     "date": "1990-07-06",
+     "label": "(East–West Line)"
+    }
+   ],
+   "listZh": "文礼",
+   "listTa": "பூன் லே"
+  },
+  "Pioneer": {
+   "title": "Pioneer MRT station",
+   "ta": "பயனியர்",
+   "ms": "Pioneer",
+   "opened": [
+    {
+     "date": "2009-02-28",
+     "label": ""
+    }
+   ],
+   "listZh": "先驱",
+   "listTa": "பயனியர்"
+  },
+  "Joo Koon": {
+   "title": "Joo Koon MRT station",
+   "ta": "ஜூ கூன்",
+   "ms": "Joo Koon",
+   "opened": [
+    {
+     "date": "2009-02-28",
+     "label": ""
+    }
+   ],
+   "listZh": "裕群",
+   "listTa": "ஜூ கூன்"
+  },
+  "Gul Circle": {
+   "title": "Gul Circle MRT station",
+   "ta": "கல் சர்க்கல்",
+   "ms": "Gul Circle",
+   "opened": [
+    {
+     "date": "2017-06-18",
+     "label": "(EWL)"
+    }
+   ],
+   "listZh": "卡尔圈",
+   "listTa": "கல் சர்க்கல்"
+  },
+  "Tuas Crescent": {
+   "title": "Tuas Crescent MRT station",
+   "ta": "துவாஸ் கிரசண்ட்",
+   "ms": "Tuas Crescent",
+   "opened": [
+    {
+     "date": "2017-06-18",
+     "label": ""
+    }
+   ],
+   "listZh": "大士弯",
+   "listTa": "துவாஸ் கிரசண்ட்"
+  },
+  "Tuas West Road": {
+   "title": "Tuas West Road MRT station",
+   "ta": "துவாஸ் வெஸ்ட் ரோடு",
+   "ms": "Tuas West Road",
+   "opened": [
+    {
+     "date": "2017-06-18",
+     "label": ""
+    }
+   ],
+   "listZh": "大士西路",
+   "listTa": "துவாஸ் வெஸ்ட் ரோடு"
+  },
+  "Tuas Link": {
+   "title": "Tuas Link MRT station",
+   "ta": "துவாஸ் லிங்க்",
+   "ms": "Tuas Link",
+   "opened": [
+    {
+     "date": "2017-06-18",
+     "label": ""
+    }
+   ],
+   "listZh": "大士连路",
+   "listTa": "துவாஸ் லிங்க்"
+  },
+  "Expo": {
+   "title": "Expo MRT station",
+   "ta": "எக்ஸ்போ",
+   "ms": "Expo",
+   "opened": [
+    {
+     "date": "2001-01-10",
+     "label": "(as Changi Airport Branch Line)"
+    },
+    {
+     "date": "2017-10-21",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "博览",
+   "listTa": "எக்ஸ்போ"
+  },
+  "Changi Airport": {
+   "title": "Changi Airport MRT station",
+   "ta": "சாங்கி விமானநிலையம்",
+   "ms": "Changi Airport",
+   "opened": [
+    {
+     "date": "2002-02-08",
+     "label": "(as Changi Airport Branch Line)"
+    }
+   ],
+   "listZh": "樟宜机场",
+   "listTa": "சாங்கி விமானநிலையம்"
+  },
+  "HarbourFront": {
+   "title": "HarbourFront MRT station",
+   "ta": "ஹார்பர்ஃபிரண்ட்",
+   "ms": "HarbourFront",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2011-10-08",
+     "label": "(Circle Line)"
+    }
+   ],
+   "listZh": "港湾",
+   "listTa": "ஹார்பர்ஃபிரண்ட்"
+  },
+  "Chinatown": {
+   "title": "Chinatown MRT station",
+   "ta": "சைனாடவுன்",
+   "ms": "Chinatown",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2013-12-22",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "牛车水",
+   "listTa": "சைனாடவுன்"
+  },
+  "Clarke Quay": {
+   "title": "Clarke Quay MRT station",
+   "ta": "கிளார்க் கீ",
+   "ms": "Clarke Quay",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": ""
+    }
+   ],
+   "listZh": "克拉码头",
+   "listTa": "கிளார்க் கீ"
+  },
+  "Little India": {
+   "title": "Little India MRT station",
+   "ta": "லிட்டில் இந்தியா",
+   "ms": "Little India",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2015-12-27",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "小印度",
+   "listTa": "லிட்டில் இந்தியா"
+  },
+  "Farrer Park": {
+   "title": "Farrer Park MRT station",
+   "ta": "ஃபேரர் பார்க்",
+   "ms": "Farrer Park",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": ""
+    }
+   ],
+   "listZh": "花拉公园",
+   "listTa": "ஃபேரர் பார்க்"
+  },
+  "Boon Keng": {
+   "title": "Boon Keng MRT station",
+   "ta": "பூன் கெங்",
+   "ms": "Boon Keng",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": ""
+    }
+   ],
+   "listZh": "文庆",
+   "listTa": "பூன் கெங்"
+  },
+  "Potong Pasir": {
+   "title": "Potong Pasir MRT station",
+   "ta": "போத்தோங் பாசிர்",
+   "ms": "Potong Pasir",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": ""
+    }
+   ],
+   "listZh": "波东巴西",
+   "listTa": "போத்தோங் பாசிர்"
+  },
+  "Woodleigh": {
+   "title": "Woodleigh MRT station",
+   "ta": "உட்லீ",
+   "ms": "Woodleigh",
+   "opened": [
+    {
+     "date": "2011-06-20",
+     "label": ""
+    }
+   ],
+   "listZh": "兀里",
+   "listTa": "உட் லீ"
+  },
+  "Serangoon": {
+   "title": "Serangoon MRT station",
+   "ta": "சிராங்கூன்",
+   "ms": "Serangoon",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2009-05-28",
+     "label": "(Circle Line)"
+    }
+   ],
+   "listZh": "实龙岗",
+   "listTa": "சிராங்கூன்"
+  },
+  "Kovan": {
+   "title": "Kovan MRT station",
+   "ta": "கோவன்",
+   "ms": "Kovan",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": ""
+    }
+   ],
+   "listZh": "高文",
+   "listTa": "கோவன்"
+  },
+  "Hougang": {
+   "title": "Hougang MRT station",
+   "ta": "ஹவ்காங்",
+   "ms": "Hougang",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    }
+   ],
+   "listZh": "后港",
+   "listTa": "ஹவ்காங்"
+  },
+  "Buangkok": {
+   "title": "Buangkok MRT station",
+   "ta": "புவாங்கோக்",
+   "ms": "Buangkok",
+   "opened": [
+    {
+     "date": "2006-01-15",
+     "label": ""
+    }
+   ],
+   "listZh": "万国",
+   "listTa": "புவாங்கோக்"
+  },
+  "Sengkang": {
+   "title": "Sengkang MRT/LRT station",
+   "ta": "செங்காங்",
+   "ms": "Sengkang",
+   "opened": [
+    {
+     "date": "2003-01-18",
+     "label": "(LRT East Loop)"
+    },
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2005-01-29",
+     "label": "(LRT West Loop)"
+    }
+   ],
+   "listZh": "盛港",
+   "listTa": "செங்காங்"
+  },
+  "Punggol": {
+   "title": "Punggol MRT/LRT station",
+   "ta": "பொங்கோல்",
+   "ms": "Punggol",
+   "opened": [
+    {
+     "date": "2003-06-20",
+     "label": "(North East Line)"
+    },
+    {
+     "date": "2005-01-29",
+     "label": "(LRT East Loop)"
+    },
+    {
+     "date": "2014-06-29",
+     "label": "(LRT West Loop)"
+    }
+   ],
+   "listZh": "榜鹅",
+   "listTa": "பொங்கோல்"
+  },
+  "Punggol Coast": {
+   "title": "Punggol Coast MRT station",
+   "ta": "பொங்கோல் கோஸ்ட்",
+   "ms": "Punggol Coast",
+   "opened": [
+    {
+     "date": "2024-12-10",
+     "label": ""
+    }
+   ],
+   "listZh": "榜鹅海岸",
+   "listTa": "பொங்கோல் கோஸ்ட்"
+  },
+  "Promenade": {
+   "title": "Promenade MRT station",
+   "ta": "புரொமனாட்",
+   "ms": "Promenade",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": "(Circle Line)"
+    },
+    {
+     "date": "2012-01-14",
+     "label": "(Circle Line Extension)"
+    },
+    {
+     "date": "2013-12-22",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "宝门廊",
+   "listTa": "புரொமனாட்"
+  },
+  "Nicoll Highway": {
+   "title": "Nicoll Highway MRT station",
+   "ta": "நிக்கல் நெடுஞ்சாலை",
+   "ms": "Nicoll Highway",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": ""
+    }
+   ],
+   "listZh": "尼诰大道",
+   "listTa": "நிக்கல் நெடுஞ்சாலை"
+  },
+  "Stadium": {
+   "title": "Stadium MRT station",
+   "ta": "ஸ்டேடியம்",
+   "ms": "Stadium",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": ""
+    }
+   ],
+   "listZh": "体育场",
+   "listTa": "ஸ்டேடியம்"
+  },
+  "Mountbatten": {
+   "title": "Mountbatten MRT station",
+   "ta": "மவுண்ட்பேட்டன்",
+   "ms": "Mountbatten",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": ""
+    }
+   ],
+   "listZh": "蒙巴登",
+   "listTa": "மவுண்ட்பேட்டன்"
+  },
+  "Dakota": {
+   "title": "Dakota MRT station",
+   "ta": "டகோட்டா",
+   "ms": "Dakota",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": ""
+    }
+   ],
+   "listZh": "达科达",
+   "listTa": "டகோட்டா"
+  },
+  "MacPherson": {
+   "title": "MacPherson MRT station",
+   "ta": "மெக்பர்சன்",
+   "ms": "MacPherson",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": "(Circle Line)"
+    },
+    {
+     "date": "2017-10-21",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "麦波申",
+   "listTa": "மெக்பர்சன்"
+  },
+  "Tai Seng": {
+   "title": "Tai Seng MRT station",
+   "ta": "தை செங்",
+   "ms": "Tai Seng",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": ""
+    }
+   ],
+   "listZh": "大成",
+   "listTa": "தை செங்"
+  },
+  "Bartley": {
+   "title": "Bartley MRT station",
+   "ta": "பார்ட்லி",
+   "ms": "Bartley",
+   "opened": [
+    {
+     "date": "2009-05-28",
+     "label": ""
+    }
+   ],
+   "listZh": "巴特礼",
+   "listTa": "பார்ட்லி"
+  },
+  "Lorong Chuan": {
+   "title": "Lorong Chuan MRT station",
+   "ta": "லோரோங் சுவான்",
+   "ms": "Lorong Chuan",
+   "opened": [
+    {
+     "date": "2009-05-28",
+     "label": ""
+    }
+   ],
+   "listZh": "罗弄泉",
+   "listTa": "லோரோங் சுவான்"
+  },
+  "Marymount": {
+   "title": "Marymount MRT station",
+   "ta": "மேரிமவுண்ட்",
+   "ms": "Marymount",
+   "opened": [
+    {
+     "date": "2009-05-28",
+     "label": ""
+    }
+   ],
+   "listZh": "玛丽蒙",
+   "listTa": "மேரிமவுண்ட்"
+  },
+  "Caldecott": {
+   "title": "Caldecott MRT station",
+   "ta": "கால்டிகாட்",
+   "ms": "Caldecott",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": "(Circle Line)"
+    },
+    {
+     "date": "2021-08-28",
+     "label": "(Thomson–East Coast Line)"
+    }
+   ],
+   "listZh": "加利谷",
+   "listTa": "கால்டிகாட்"
+  },
+  "Botanic Gardens": {
+   "title": "Botanic Gardens MRT station",
+   "ta": "பூமலை",
+   "ms": "Kebun Bunga",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": "(Circle Line)"
+    },
+    {
+     "date": "2015-12-27",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "植物园",
+   "listTa": "பூ மலை"
+  },
+  "Farrer Road": {
+   "title": "Farrer Road MRT station",
+   "ta": "ஃபேரர் சாலை",
+   "ms": "Farrer Road",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "花拉路",
+   "listTa": "ஃபேரர் சாலை"
+  },
+  "Holland Village": {
+   "title": "Holland Village MRT station",
+   "ta": "ஹாலந்து வில்லேஜ்",
+   "ms": "Holland Village",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "荷兰村",
+   "listTa": "ஹாலந்து வில்லேஜ்"
+  },
+  "one-north": {
+   "title": "One-north MRT station",
+   "ta": "ஒன்-நார்த்",
+   "ms": "one-north",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "纬壹",
+   "listTa": "ஒன்-நார்த்"
+  },
+  "Kent Ridge": {
+   "title": "Kent Ridge MRT station",
+   "ta": "கெண்ட் ரிஜ்",
+   "ms": "Kent Ridge",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "肯特岗",
+   "listTa": "கெண்ட் ரிஜ்"
+  },
+  "Haw Par Villa": {
+   "title": "Haw Par Villa MRT station",
+   "ta": "ஹா பர் வில்லா",
+   "ms": "Haw Par Villa",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "虎豹别墅",
+   "listTa": "ஹா பர் வில்லா"
+  },
+  "Pasir Panjang": {
+   "title": "Pasir Panjang MRT station",
+   "ta": "பாசிர் பாஞ்சாங்",
+   "ms": "Pasir Panjang",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "巴西班让",
+   "listTa": "பாசிர் பாஞ்சாங்"
+  },
+  "Labrador Park": {
+   "title": "Labrador Park MRT station",
+   "ta": "லாப்ரடார் பூங்கா",
+   "ms": "Labrador Park",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "拉柏多公园",
+   "listTa": "லாப்ரடார் பூங்கா"
+  },
+  "Telok Blangah": {
+   "title": "Telok Blangah MRT station",
+   "ta": "தெலுக் பிளாங்கா",
+   "ms": "Telok Blangah",
+   "opened": [
+    {
+     "date": "2011-10-08",
+     "label": ""
+    }
+   ],
+   "listZh": "直落布兰雅",
+   "listTa": "தெலுக் பிளாங்கா"
+  },
+  "Keppel": {
+   "title": "Keppel MRT station",
+   "ta": "கெப்பல்",
+   "ms": "Keppel",
+   "opened": [
+    {
+     "date": "2026-07-12",
+     "label": ""
+    }
+   ],
+   "listZh": "吉宝",
+   "listTa": "கெப்பல்"
+  },
+  "Cantonment": {
+   "title": "Cantonment MRT station",
+   "ta": "கெண்டொன்மன்",
+   "ms": "Cantonment",
+   "opened": [
+    {
+     "date": "2026-07-12",
+     "label": ""
+    }
+   ],
+   "listZh": "广东民",
+   "listTa": "கெண்டொன்மன்"
+  },
+  "Prince Edward Road": {
+   "title": "Prince Edward Road MRT station",
+   "ta": "பிரின்ஸ் எட்வர்ட் ரோடு",
+   "ms": "Prince Edward Road",
+   "opened": [
+    {
+     "date": "2026-07-12",
+     "label": ""
+    }
+   ],
+   "listZh": "爱德华太子路",
+   "listTa": "பிரின்ஸ் எட்வர்ட் ரோடு"
+  },
+  "Bayfront": {
+   "title": "Bayfront MRT station",
+   "ta": "பேஃபிரண்ட்",
+   "ms": "Bayfront",
+   "opened": [
+    {
+     "date": "2012-01-14",
+     "label": "(Circle Line)"
+    },
+    {
+     "date": "2013-12-22",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "海湾舫",
+   "listTa": "பேஃபிரண்ட்"
+  },
+  "Bras Basah": {
+   "title": "Bras Basah MRT station",
+   "ta": "பிராஸ் பாசா",
+   "ms": "Bras Basah",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": ""
+    }
+   ],
+   "listZh": "百胜",
+   "listTa": "பிராஸ் பாசா"
+  },
+  "Esplanade": {
+   "title": "Esplanade MRT station",
+   "ta": "எஸ்பிளனேட்",
+   "ms": "Esplanade",
+   "opened": [
+    {
+     "date": "2010-04-17",
+     "label": ""
+    }
+   ],
+   "listZh": "滨海中心",
+   "listTa": "எஸ்பிளனேட்"
+  },
+  "Bukit Panjang": {
+   "title": "Bukit Panjang MRT/LRT station",
+   "ta": "புக்கிட் பாஞ்சாங்",
+   "ms": "Bukit Panjang",
+   "opened": [
+    {
+     "date": "1999-11-06",
+     "label": "(Bukit Panjang LRT)"
+    },
+    {
+     "date": "2015-12-27",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "武吉班让",
+   "listTa": "புக்கிட் பாஞ்சாங்"
+  },
+  "Cashew": {
+   "title": "Cashew MRT station",
+   "ta": "கேஷ்யூ",
+   "ms": "Cashew",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": ""
+    }
+   ],
+   "listZh": "凯秀",
+   "listTa": "கேஷ்யூ"
+  },
+  "Hillview": {
+   "title": "Hillview MRT station",
+   "ta": "ஹில்வியூ",
+   "ms": "Hillview",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": ""
+    }
+   ],
+   "listZh": "山景",
+   "listTa": "ஹில்வியூ"
+  },
+  "Hume": {
+   "title": "Hume MRT station",
+   "ta": "ஹியூம்",
+   "ms": "Hume",
+   "opened": [
+    {
+     "date": "2025-02-28",
+     "label": ""
+    }
+   ],
+   "listZh": "谦道",
+   "listTa": "ஹியூம்"
+  },
+  "Beauty World": {
+   "title": "Beauty World MRT station",
+   "ta": "பியூட்டி வோர்ல்ட்",
+   "ms": "Beauty World",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": ""
+    }
+   ],
+   "listZh": "美世界",
+   "listTa": "பியூட்டி வோர்ல்ட்"
+  },
+  "King Albert Park": {
+   "title": "King Albert Park MRT station",
+   "ta": "கிங் ஆல்பர்ட் பார்க்",
+   "ms": "King Albert Park",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": "(Downtown Line)"
+    }
+   ],
+   "listZh": "阿尔柏王园",
+   "listTa": "கிங் ஆல்பர்ட் பார்க்"
+  },
+  "Sixth Avenue": {
+   "title": "Sixth Avenue MRT station",
+   "ta": "சிக்ஸ்த் அவென்யூ",
+   "ms": "Sixth Avenue",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": ""
+    }
+   ],
+   "listZh": "第六道",
+   "listTa": "சிக்ஸ்த் அவென்யூ"
+  },
+  "Tan Kah Kee": {
+   "title": "Tan Kah Kee MRT station",
+   "ta": "டான் கா கீ",
+   "ms": "Tan Kah Kee",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": ""
+    }
+   ],
+   "listZh": "陈嘉庚",
+   "listTa": "டான் கா கீ"
+  },
+  "Stevens": {
+   "title": "Stevens MRT station",
+   "ta": "ஸ்டீவன்ஸ்",
+   "ms": "Stevens",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": "(Downtown Line)"
+    },
+    {
+     "date": "2022-11-13",
+     "label": "(Thomson–East Coast Line)"
+    }
+   ],
+   "listZh": "史蒂芬",
+   "listTa": "ஸ்டீவன்ஸ்"
+  },
+  "Rochor": {
+   "title": "Rochor MRT station",
+   "ta": "ரோச்சோர்",
+   "ms": "Rochor",
+   "opened": [
+    {
+     "date": "2015-12-27",
+     "label": ""
+    }
+   ],
+   "listZh": "梧槽",
+   "listTa": "ரோச்சோர்"
+  },
+  "Downtown": {
+   "title": "Downtown MRT station",
+   "ta": "டௌன்டவுன்",
+   "ms": "Downtown",
+   "opened": [
+    {
+     "date": "2013-12-22",
+     "label": ""
+    }
+   ],
+   "listZh": "市中心",
+   "listTa": "டௌன்டவுன்"
+  },
+  "Telok Ayer": {
+   "title": "Telok Ayer MRT station",
+   "ta": "தெலுக் ஆயர்",
+   "ms": "Telok Ayer",
+   "opened": [
+    {
+     "date": "2013-12-22",
+     "label": ""
+    }
+   ],
+   "listZh": "直落亚逸",
+   "listTa": "தெலுக் ஆயர்"
+  },
+  "Fort Canning": {
+   "title": "Fort Canning MRT station",
+   "ta": "ஃபோர்ட் கெனிங்",
+   "ms": "Fort Canning",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "coord": [
+    1.2925,
+    103.8444
+   ],
+   "listZh": "福康宁",
+   "listTa": "ஃபோர்ட் கெனிங்"
+  },
+  "Bencoolen": {
+   "title": "Bencoolen MRT station",
+   "ta": "பென்கூலன்",
+   "ms": "Bencoolen",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "明古连",
+   "listTa": "பென்கூலன்"
+  },
+  "Jalan Besar": {
+   "title": "Jalan Besar MRT station",
+   "ta": "ஜாலான் புசார்",
+   "ms": "Jalan Besar",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "惹兰勿刹",
+   "listTa": "ஜாலான் புசார்"
+  },
+  "Bendemeer": {
+   "title": "Bendemeer MRT station",
+   "ta": "பெண்டிமியர்",
+   "ms": "Bendemeer",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "明地迷亚",
+   "listTa": "பெண்டிமியர்"
+  },
+  "Geylang Bahru": {
+   "title": "Geylang Bahru MRT station",
+   "ta": "கேலாங் பாரு",
+   "ms": "Geylang Bahru",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "芽笼峇鲁",
+   "listTa": "கேலாங் பாரு"
+  },
+  "Mattar": {
+   "title": "Mattar MRT station",
+   "ta": "மாத்தார்",
+   "ms": "Mattar",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "玛达",
+   "listTa": "மாத்தார்"
+  },
+  "Ubi": {
+   "title": "Ubi MRT station",
+   "ta": "உபி",
+   "ms": "Ubi",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "乌美",
+   "listTa": "உபி"
+  },
+  "Kaki Bukit": {
+   "title": "Kaki Bukit MRT station",
+   "ta": "காக்கி புக்கிட்",
+   "ms": "Kaki Bukit",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "加基武吉",
+   "listTa": "காக்கி புக்கிட்"
+  },
+  "Bedok North": {
+   "title": "Bedok North MRT station",
+   "ta": "பிடோக் நார்த்",
+   "ms": "Bedok North",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "勿洛北",
+   "listTa": "பிடோக் நார்த்"
+  },
+  "Bedok Reservoir": {
+   "title": "Bedok Reservoir MRT station",
+   "ta": "பிடோக் ரெசவோர்",
+   "ms": "Bedok Reservoir",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "勿洛蓄水池",
+   "listTa": "பிடோக் ரெசவோர்"
+  },
+  "Tampines West": {
+   "title": "Tampines West MRT station",
+   "ta": "தெம்பினிஸ் வெஸ்ட்",
+   "ms": "Tampines West",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "淡滨尼西",
+   "listTa": "தெம்பினிஸ் வெஸ்ட்"
+  },
+  "Tampines East": {
+   "title": "Tampines East MRT station",
+   "ta": "தெம்பினிஸ் ஈஸ்ட்",
+   "ms": "Tampines East",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "淡滨尼东",
+   "listTa": "தெம்பினிஸ் ஈஸ்ட்"
+  },
+  "Upper Changi": {
+   "title": "Upper Changi MRT station",
+   "ta": "அப்பர் சாங்கி",
+   "ms": "Upper Changi",
+   "opened": [
+    {
+     "date": "2017-10-21",
+     "label": ""
+    }
+   ],
+   "listZh": "樟宜上段",
+   "listTa": "அப்பர் சாங்கி"
+  },
+  "Xilin": {
+   "title": "Xilin MRT station",
+   "ta": "ஸீலின்",
+   "ms": "Xilin",
+   "opened": [],
+   "listZh": "锡林",
+   "listTa": "ஸீலின்"
+  },
+  "Sungei Bedok": {
+   "title": "Sungei Bedok MRT station",
+   "ta": "சுங்கை பிடோக்",
+   "ms": "Sungei Bedok",
+   "opened": [],
+   "listZh": "双溪勿洛",
+   "listTa": "சுங்கை பிடோக்"
+  },
+  "Woodlands North": {
+   "title": "Woodlands North MRT station",
+   "ta": "உட்லண்ட்ஸ் நார்த்",
+   "ms": "Woodlands North",
+   "opened": [
+    {
+     "date": "2020-01-31",
+     "label": "(TEL)"
+    }
+   ],
+   "listZh": "兀兰北",
+   "listTa": "ஊட்லண்ட்ஸ் நார்த்"
+  },
+  "Woodlands South": {
+   "title": "Woodlands South MRT station",
+   "ta": "உட்லண்ட்ஸ் சவுத்",
+   "ms": "Woodlands South",
+   "opened": [
+    {
+     "date": "2020-01-31",
+     "label": ""
+    }
+   ],
+   "listZh": "兀兰南",
+   "listTa": "ஊட்லண்ட்ஸ் சவுத்"
+  },
+  "Springleaf": {
+   "title": "Springleaf MRT station",
+   "ta": "ஸ்பிரிங்லீஃவ்",
+   "ms": "Springleaf",
+   "opened": [
+    {
+     "date": "2021-08-28",
+     "label": ""
+    }
+   ],
+   "listZh": "春叶",
+   "listTa": "ஸ்பிரிங்லீஃவ்"
+  },
+  "Lentor": {
+   "title": "Lentor MRT station",
+   "ta": "லென்ட்டோர்",
+   "ms": "Lentor",
+   "opened": [
+    {
+     "date": "2021-08-28",
+     "label": ""
+    }
+   ],
+   "listZh": "伦多",
+   "listTa": "லென்ட்டோர்"
+  },
+  "Mayflower": {
+   "title": "Mayflower MRT station",
+   "ta": "மேஃபிளவர்",
+   "ms": "Mayflower",
+   "opened": [
+    {
+     "date": "2021-08-28",
+     "label": ""
+    }
+   ],
+   "listZh": "美华",
+   "listTa": "மேஃபிளவர்"
+  },
+  "Bright Hill": {
+   "title": "Bright Hill MRT station",
+   "ta": "பிரைட் ஹில்",
+   "ms": "Bright Hill",
+   "opened": [
+    {
+     "date": "2021-08-28",
+     "label": "(Thomson–East Coast Line)"
+    }
+   ],
+   "listZh": "光明山",
+   "listTa": "பிரைட் ஹில்"
+  },
+  "Upper Thomson": {
+   "title": "Upper Thomson MRT station",
+   "ta": "அப்பர் தாம்சன்",
+   "ms": "Upper Thomson",
+   "opened": [
+    {
+     "date": "2021-08-28",
+     "label": ""
+    }
+   ],
+   "listZh": "汤申路上段",
+   "listTa": "அப்பர் தாம்சன்"
+  },
+  "Napier": {
+   "title": "Napier MRT station",
+   "ta": "நேப்பியர்",
+   "ms": "Napier",
+   "opened": [
+    {
+     "date": "2022-11-13",
+     "label": ""
+    }
+   ],
+   "listZh": "纳比雅",
+   "listTa": "நேப்பியர்"
+  },
+  "Orchard Boulevard": {
+   "title": "Orchard Boulevard MRT station",
+   "ta": "ஆர்ச்சர்ட் பொலிவார்ட்",
+   "ms": "Orchard Boulevard",
+   "opened": [
+    {
+     "date": "2022-11-13",
+     "label": ""
+    }
+   ],
+   "listZh": "乌节大道",
+   "listTa": "ஆர்ச்சர்ட் பொலிவார்ட்"
+  },
+  "Great World": {
+   "title": "Great World MRT station",
+   "ta": "கிரேட் வோர்ல்ட்",
+   "ms": "Great World",
+   "opened": [
+    {
+     "date": "2022-11-13",
+     "label": ""
+    }
+   ],
+   "listZh": "大世界",
+   "listTa": "கிரேட் வோர்ல்ட்"
+  },
+  "Havelock": {
+   "title": "Havelock MRT station",
+   "ta": "ஹவ்லாக்",
+   "ms": "Havelock",
+   "opened": [
+    {
+     "date": "2022-11-13",
+     "label": ""
+    }
+   ],
+   "listZh": "合乐",
+   "listTa": "ஹவ்லாக்"
+  },
+  "Maxwell": {
+   "title": "Maxwell MRT station",
+   "ta": "மெச்ஸ்வெல்",
+   "ms": "Maxwell",
+   "opened": [
+    {
+     "date": "2022-11-13",
+     "label": ""
+    }
+   ],
+   "listZh": "麦士威",
+   "listTa": "மெச்ஸ்வெல்"
+  },
+  "Shenton Way": {
+   "title": "Shenton Way MRT station",
+   "ta": "ஷென்ட்டன் வே",
+   "ms": "Shenton Way",
+   "opened": [
+    {
+     "date": "2022-11-13",
+     "label": ""
+    }
+   ],
+   "listZh": "珊顿道",
+   "listTa": "ஷென்ட்டன் வே"
+  },
+  "Gardens by the Bay": {
+   "title": "Gardens by the Bay MRT station",
+   "ta": "கரையோரப் பூந்தோட்டங்கள்",
+   "ms": "Taman di Persisiran",
+   "opened": [
+    {
+     "date": "2022-11-13",
+     "label": ""
+    }
+   ],
+   "listZh": "滨海湾花园",
+   "listTa": "கரையோரப் பூந்தோட்டங்கள்"
+  },
+  "Tanjong Rhu": {
+   "title": "Tanjong Rhu MRT station",
+   "ta": "தஞ்சோங் ரூ",
+   "ms": "Tanjong Rhu",
+   "opened": [
+    {
+     "date": "2024-06-23",
+     "label": ""
+    }
+   ],
+   "listZh": "丹戎禺",
+   "listTa": "தஞ்சோங் ரூ"
+  },
+  "Katong Park": {
+   "title": "Katong Park MRT station",
+   "ta": "காத்தோங் பார்க்",
+   "ms": "Katong Park",
+   "opened": [
+    {
+     "date": "2024-06-23",
+     "label": ""
+    }
+   ],
+   "listZh": "加东公园",
+   "listTa": "காத்தோங் பார்க்"
+  },
+  "Tanjong Katong": {
+   "title": "Tanjong Katong MRT station",
+   "ta": "தஞ்சோங் காத்தோங்",
+   "ms": "Tanjong Katong",
+   "opened": [
+    {
+     "date": "2024-06-23",
+     "label": ""
+    }
+   ],
+   "listZh": "丹戎加东",
+   "listTa": "தஞ்சோங் காத்தோங்"
+  },
+  "Marine Parade": {
+   "title": "Marine Parade MRT station",
+   "ta": "மரீன் பரேட்",
+   "ms": "Marine Parade",
+   "opened": [
+    {
+     "date": "2024-06-23",
+     "label": ""
+    }
+   ],
+   "listZh": "马林百列",
+   "listTa": "மரீன் பரேட்"
+  },
+  "Marine Terrace": {
+   "title": "Marine Terrace MRT station",
+   "ta": "மரீன் டெரஸ்",
+   "ms": "Marine Terrace",
+   "opened": [
+    {
+     "date": "2024-06-23",
+     "label": ""
+    }
+   ],
+   "listZh": "马林台",
+   "listTa": "மரீன் டெரஸ்"
+  },
+  "Siglap": {
+   "title": "Siglap MRT station",
+   "ta": "சிக்லாப்",
+   "ms": "Siglap",
+   "opened": [
+    {
+     "date": "2024-06-23",
+     "label": ""
+    }
+   ],
+   "listZh": "实乞纳",
+   "listTa": "சிக்லாப்"
+  },
+  "Bayshore": {
+   "title": "Bayshore MRT station",
+   "ta": "பேஷோர்",
+   "ms": "Bayshore",
+   "opened": [
+    {
+     "date": "2024-06-23",
+     "label": ""
+    }
+   ],
+   "listZh": "碧湾",
+   "listTa": "பேஷோர்"
+  },
+  "Bedok South": {
+   "title": "Bedok South MRT station",
+   "ta": "பிடோக் சவுத்",
+   "ms": "Bedok South",
+   "opened": [],
+   "listZh": "勿洛南",
+   "listTa": "பிடோக் சவுத்"
+  },
+  "Riviera": {
+   "title": "Riviera MRT/LRT station",
+   "ta": "ரிவியாரா",
+   "ms": "Riviera",
+   "opened": [
+    {
+     "date": "2005-01-29",
+     "label": "(Punggol LRT line)"
+    }
+   ],
+   "listZh": "里维拉",
+   "listTa": "ரிவியாரா"
+  },
+  "Damai": {
+   "title": "Damai LRT station",
+   "ta": "",
+   "ms": "",
+   "opened": [],
+   "listZh": "达迈",
+   "listTa": "டாமாய்"
+  },
+  "Teck Lee": {
+   "title": "Teck Lee LRT station",
+   "ta": "டெக் லீ",
+   "ms": "Teck Lee",
+   "opened": [
+    {
+     "date": "2024-08-15",
+     "label": ""
+    }
+   ],
+   "listZh": "德利",
+   "listTa": "டெக் லீ"
+  },
+  "Choa Chu Kang West": {
+   "title": "Choa Chu Kang West MRT station",
+   "ta": "சுவா சூ காங் வெஸ்ட்",
+   "ms": "Choa Chu Kang West",
+   "opened": [],
+   "listZh": "蔡厝港西"
+  },
+  "Tengah": {
+   "title": "Tengah MRT station",
+   "ta": "தெங்கா",
+   "ms": "Tengah",
+   "opened": [],
+   "listZh": "登加"
+  },
+  "Hong Kah": {
+   "title": "Hong Kah MRT station",
+   "ta": "ஹோங் காஹ்",
+   "ms": "Hong Kah",
+   "opened": [],
+   "listZh": "丰加"
+  },
+  "Corporation": {
+   "title": "Corporation MRT station",
+   "ta": "கார்ப்பரெஷன்",
+   "ms": "Corporation",
+   "opened": [],
+   "listZh": "企业"
+  },
+  "Jurong West": {
+   "title": "Jurong West MRT station",
+   "ta": "ஜூரோங் வெஸ்ட்",
+   "ms": "Jurong West",
+   "opened": [],
+   "listZh": "裕廊西"
+  },
+  "Bahar Junction": {
+   "title": "Bahar Junction MRT station",
+   "ta": "பஹார் சந்திப்பு",
+   "ms": "Bahar Junction",
+   "opened": [],
+   "listZh": "峇哈路口"
+  },
+  "Enterprise": {
+   "title": "Enterprise MRT station",
+   "ta": "எண்டர்பிரைஸ்",
+   "ms": "Enterprise",
+   "opened": [],
+   "listZh": "事业"
+  },
+  "Tukang": {
+   "title": "Tukang MRT station",
+   "ta": "துக்காங்",
+   "ms": "Tukang",
+   "opened": [],
+   "listZh": "都康"
+  },
+  "Jurong Hill": {
+   "title": "Jurong Hill MRT station",
+   "ta": "ஜூரோங் ஹில்",
+   "ms": "Jurong Hill",
+   "opened": [],
+   "listZh": "裕廊山"
+  },
+  "Jurong Pier": {
+   "title": "Jurong Pier MRT station",
+   "ta": "ஜூரோங் பியர்",
+   "ms": "Dermaga Jurong",
+   "opened": [],
+   "listZh": "裕廊渡头",
+   "listTa": "ஜூரோங் பியர்"
+  },
+  "Tengah Plantation": {
+   "title": "Tengah Plantation MRT station",
+   "ta": "தெங்கா தோட்டம்",
+   "ms": "Tengah Plantation",
+   "opened": [],
+   "listZh": "登加种植"
+  },
+  "Tengah Park": {
+   "title": "Tengah Park MRT station",
+   "ta": "தெங்கா பூங்கா",
+   "ms": "Tengah Park",
+   "opened": [],
+   "listZh": "登加公园"
+  },
+  "Bukit Batok West": {
+   "title": "Bukit Batok West MRT station",
+   "ta": "புக்கிட் பாத்தோக் வெஸ்ட்",
+   "ms": "Bukit Batok West",
+   "opened": [],
+   "listZh": "武吉巴督西"
+  },
+  "Toh Guan": {
+   "title": "Toh Guan MRT station",
+   "ta": "டோ குவான்",
+   "ms": "Toh Guan",
+   "opened": [],
+   "listZh": "卓源"
+  },
+  "Jurong Town Hall": {
+   "title": "Jurong Town Hall MRT station",
+   "ta": "ஜுராங் டவுன் ஹால்",
+   "ms": "Jurong Town Hall",
+   "opened": [],
+   "listZh": "裕廊镇大会堂"
+  },
+  "Pandan Reservoir": {
+   "title": "Pandan Reservoir MRT station",
+   "ta": "பாண்டன் ரெசவோர்",
+   "ms": "Pandan Reservoir",
+   "opened": [],
+   "listZh": "班丹蓄水池"
+  },
+  "Gek Poh": {
+   "title": "Gek Poh MRT station",
+   "ta": "ஜெக் போ",
+   "ms": "Gek Poh",
+   "opened": [],
+   "listZh": "玉宝"
+  },
+  "Tawas": {
+   "title": "Tawas MRT station",
+   "ta": "தாவாஸ்",
+   "ms": "Tawas",
+   "opened": [],
+   "listZh": "大华士"
+  },
+  "Nanyang Gateway": {
+   "title": "Nanyang Gateway MRT station",
+   "ta": "நன்யாங் கேட்வே",
+   "ms": "Nanyang Gateway",
+   "opened": [],
+   "listZh": "南洋门"
+  },
+  "Nanyang Crescent": {
+   "title": "Nanyang Crescent MRT station",
+   "ta": "நன்யாங் க்ரெஸ்ஸன்",
+   "ms": "Nanyang Crescent",
+   "opened": [],
+   "listZh": "南洋弯"
+  },
+  "Peng Kang Hill": {
+   "title": "Peng Kang Hill MRT station",
+   "ta": "பெங் காங் ஹில்",
+   "ms": "Peng Kang Hill",
+   "opened": [],
+   "listZh": "秉光山"
+  },
+  "Changi Terminal 5": {
+   "title": "Changi Terminal 5 MRT station",
+   "ta": "சாங்கி ஐந்தாம் முனையம்",
+   "ms": "",
+   "opened": [],
+   "listZh": "樟宜第五搭客大厦",
+   "listTa": "சாங்கி ஐந்தாம் முனையம்"
+  },
+  "Aviation Park": {
+   "title": "Aviation Park MRT station",
+   "ta": "ஏவியேஷன் பார்க்",
+   "ms": "Taman Penerbangan",
+   "opened": [],
+   "listZh": "航空园",
+   "listTa": "ஏவியேஷன் பார்க்"
+  },
+  "Loyang": {
+   "title": "Loyang MRT station",
+   "ta": "லோயாங்",
+   "ms": "Loyang",
+   "opened": [],
+   "listZh": "罗央",
+   "listTa": "லோயாங்"
+  },
+  "Pasir Ris East": {
+   "title": "Pasir Ris East MRT station",
+   "ta": "பாசிர் ரிஸ் ஈஸ்ட்",
+   "ms": "Pasir Ris East",
+   "opened": [],
+   "listZh": "巴西立东",
+   "listTa": "பாசிர் ரிஸ் ஈஸ்ட்"
+  },
+  "Tampines North": {
+   "title": "Tampines North MRT station",
+   "ta": "தெம்பினிஸ் நார்த்",
+   "ms": "Tampines North",
+   "opened": [],
+   "listZh": "淡滨尼北",
+   "listTa": "தெம்பினிஸ் நார்த்"
+  },
+  "Defu": {
+   "title": "Defu MRT station",
+   "ta": "டெஃபு",
+   "ms": "Defu",
+   "opened": [],
+   "listZh": "德福",
+   "listTa": "டெஃபு"
+  },
+  "Serangoon North": {
+   "title": "Serangoon North MRT station",
+   "ta": "சிராங்கூன் நார்த்",
+   "ms": "Serangoon North",
+   "opened": [],
+   "listZh": "实龙岗北",
+   "listTa": "சிராங்கூன் நார்த்"
+  },
+  "Tavistock": {
+   "title": "Tavistock MRT station",
+   "ta": "தெவிஸ்தொக்",
+   "ms": "Tavistock",
+   "opened": [],
+   "listZh": "达维士笃",
+   "listTa": "தெவிஸ்தொக்"
+  },
+  "Teck Ghee": {
+   "title": "Teck Ghee MRT station",
+   "ta": "டெக் கீ",
+   "ms": "Teck Ghee",
+   "opened": [],
+   "listZh": "德义",
+   "listTa": "டெக் கீ"
+  },
+  "Turf City": {
+   "title": "Turf City MRT station",
+   "ta": "டர்ஃப் சிட்டி",
+   "ms": "Turf City",
+   "opened": [],
+   "listZh": "马城",
+   "listTa": "டர்ஃப் சிட்டி"
+  },
+  "Maju": {
+   "title": "Maju MRT station",
+   "ta": "மாஜு",
+   "ms": "Maju",
+   "opened": [],
+   "listZh": "马裕",
+   "listTa": "மாஜு"
+  },
+  "West Coast": {
+   "title": "West Coast MRT station",
+   "ta": "வெஸ்ட் கோஸ்ட்",
+   "ms": "West Coast",
+   "opened": [],
+   "listZh": "西海岸",
+   "listTa": "வெஸ்ட் கோஸ்ட்"
+  },
+  "Jurong Lake District": {
+   "title": "Jurong Lake District MRT station",
+   "ta": "ஜூரோங் லேக் வட்டாரம்",
+   "ms": "Jurong Lake District",
+   "opened": [],
+   "listZh": "裕廊湖区",
+   "listTa": "ஜூரோங் லேக் வட்டாரம்"
+  },
+  "Elias": {
+   "title": "Elias MRT station",
+   "ta": "இலியாஸ்",
+   "ms": "Elias",
+   "opened": [],
+   "listZh": "伊莱雅",
+   "listTa": "இலியாஸ்"
+  },
+  "Brickland": {
+   "title": "Brickland MRT station",
+   "ta": "பிரிக்லேன்ட்",
+   "ms": "Brickland",
+   "opened": [],
+   "coord": [
+    1.3685,
+    103.7494
+   ],
+   "listZh": "红砖",
+   "listTa": "பிரிக்லேன்ட்"
+  },
+  "Sungei Kadut": {
+   "title": "Sungei Kadut MRT station",
+   "ta": "சுங்கை காடூட்",
+   "ms": "Sungei Kadut",
+   "opened": [],
+   "coord": [
+    1.4133,
+    103.7488
+   ],
+   "listTa": "தேச நிறுவனர்கள் நினைவிட ரயில் நிலையம் உருவாகும்"
+  },
+  "Bukit Brown": {
+   "title": "Bukit Brown MRT station",
+   "ta": "புக்கிட் பிரவுன்",
+   "ms": "Bukit Brown",
+   "opened": [],
+   "listZh": "武吉布朗"
+  },
+  "Mount Pleasant": {
+   "title": "Mount Pleasant MRT station",
+   "ta": "மவுண்ட் பிளசண்ட்",
+   "ms": "Mount Pleasant",
+   "opened": [],
+   "listZh": "快乐山",
+   "listTa": "மவுண்ட் பிளசண்ட்"
+  },
+  "Marina South": {
+   "title": "Marina South MRT station",
+   "ta": "மரினா சவுத்",
+   "ms": "Marina South",
+   "opened": [],
+   "listZh": "滨海南",
+   "listTa": "மரீனா சவுத்"
+  },
+  "Founders' Memorial": {
+   "title": "Founders' Memorial MRT station",
+   "ta": "தேச நிறுவனர்கள் நினைவிடம்",
+   "ms": "Peringatan Pengasas",
+   "opened": [],
+   "listZh": "建国先贤纪念园",
+   "listTa": "தேச நிறுவனர்கள்"
+  },
+  "DE1": {
+   "title": "DE1 MRT station",
+   "ta": "",
+   "ms": "",
+   "opened": [],
+   "coord": [
+    1.3996,
+    103.7526
+   ]
+  },
+  "CR20": {},
+  "CR22": {},
+  "Bakau": {
+   "listZh": "码高",
+   "listTa": "பக்காவ்"
+  },
+  "Bangkit": {
+   "listZh": "万吉",
+   "listTa": "பங்கிட்"
+  },
+  "Cheng Lim": {
+   "listZh": "振林",
+   "listTa": "செங் லிம்"
+  },
+  "Compassvale": {
+   "listZh": "康埔桦",
+   "listTa": "கம்பஸ்வேல்"
+  },
+  "Coral Edge": {
+   "listZh": "珊瑚",
+   "listTa": "கோரல் எட்ஜ்"
+  },
+  "Cove": {
+   "listZh": "海湾",
+   "listTa": "கோவ்"
+  },
+  "Fajar": {
+   "listZh": "法嘉",
+   "listTa": "ஃபஜார்"
+  },
+  "Farmway": {
+   "listZh": "农道",
+   "listTa": "ஃபாம்வே"
+  },
+  "Fernvale": {
+   "listZh": "芬微",
+   "listTa": "ஃபொ்ன்வேல்"
+  },
+  "Jelapang": {
+   "listZh": "泽拉邦",
+   "listTa": "ஜெலப்பாங்"
+  },
+  "Kadaloor": {
+   "listZh": "卡达鲁",
+   "listTa": "கடலூர்"
+  },
+  "Kangkar": {
+   "listZh": "港脚",
+   "listTa": "கங்கார்"
+  },
+  "Keat Hong": {
+   "listZh": "吉丰",
+   "listTa": "கியட் ஹோங்"
+  },
+  "Kupang": {
+   "listZh": "古邦",
+   "listTa": "கூப்பாங்"
+  },
+  "Layar": {
+   "listZh": "拉雅",
+   "listTa": "லாயார்"
+  },
+  "Meridian": {
+   "listZh": "丽园",
+   "listTa": "மெரிடியன்"
+  },
+  "Nibong": {
+   "listZh": "尼蒙",
+   "listTa": "நிபொங்"
+  },
+  "Oasis": {
+   "listZh": "绿洲",
+   "listTa": "ஓய்சிஸ்"
+  },
+  "Pending": {
+   "listZh": "秉定",
+   "listTa": "பெண்டிங்"
+  },
+  "Petir": {
+   "listZh": "柏提",
+   "listTa": "பெட்டீர்"
+  },
+  "Phoenix": {
+   "listZh": "凤凰",
+   "listTa": "ஃபீனிக்ஸ்"
+  },
+  "Punggol Point": {
+   "listZh": "榜鹅坊",
+   "listTa": "பொங்கோல் பாயிண்ட்"
+  },
+  "Ranggung": {
+   "listZh": "兰岗",
+   "listTa": "ரங்கோங்"
+  },
+  "Renjong": {
+   "listZh": "仁宗",
+   "listTa": "ரெஞ்சோங்"
+  },
+  "Rumbia": {
+   "listZh": "棕美",
+   "listTa": "ரூம்பியா"
+  },
+  "Sam Kee": {
+   "listZh": "三记",
+   "listTa": "சாம் கீ"
+  },
+  "Samudera": {
+   "listZh": "山姆",
+   "listTa": "சமுத்திரா"
+  },
+  "Segar": {
+   "listZh": "实加",
+   "listTa": "செகார்"
+  },
+  "Senja": {
+   "listZh": "信佳",
+   "listTa": "சென்ஜா"
+  },
+  "Soo Teck": {
+   "listZh": "树德",
+   "listTa": "சூ டெக்"
+  },
+  "South View": {
+   "listZh": "南景",
+   "listTa": "சவுத் வியூ"
+  },
+  "Sumang": {
+   "listZh": "苏芒",
+   "listTa": "சுமாங்"
+  },
+  "Teck Whye": {
+   "listZh": "德惠",
+   "listTa": "டெக் வாய்"
+  },
+  "Thanggam": {
+   "listZh": "丹甘",
+   "listTa": "தங்கம்"
+  },
+  "Tongkang": {
+   "listZh": "同港",
+   "listTa": "தொங்காங்"
+  }
+ }
+}

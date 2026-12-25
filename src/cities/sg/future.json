@@ -1,0 +1,380 @@
+[
+  {
+    "date": "2026-12-26",
+    "dateLabel": "26 December 2026, 12 noon",
+    "title": "Two lines meet in the east",
+    "body": "Bedok South, Sungei Bedok and Xilin open at noon. Sungei Bedok becomes the eastern end of both the Thomson-East Coast and Downtown lines.",
+    "lines": [
+      "TEL",
+      "DTL"
+    ],
+    "stations": [
+      "bedok-south",
+      "sungei-bedok",
+      "xilin"
+    ],
+    "status": "opening",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/11/news-releases/factsheet--lta-launches-new-3d-animated-series-to-introduce-chil.html"
+  },
+  {
+    "date": "2027-02",
+    "dateLabel": "February 2027",
+    "title": "RTS Link to Johor Bahru",
+    "body": "A five-minute cross-border train between Woodlands North and Bukit Chagar. The February 2027 target depends on independent safety certification and final approvals.",
+    "lines": [],
+    "stations": [
+      "woodlands-north"
+    ],
+    "status": "testing",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/10/news-releases/grantors-informed-rts-link-service-targeted-feb-2027.html"
+  },
+  {
+    "date": "2027",
+    "dateLabel": "By 2027",
+    "title": "A bigger home for the Sengkang and Punggol LRT",
+    "body": "The LRT depot is being expanded to three times its size, making room for a fleet that grows to 41 two-car trains by 2030.",
+    "lines": [
+      "SKL",
+      "PGL"
+    ],
+    "stations": [],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/10/news-releases/sengkang-punggol-lrt-services-fully-resume-earlier.html"
+  },
+  {
+    "date": "2028",
+    "dateLabel": "Mid-2028",
+    "title": "Jurong Region Line, stage 1",
+    "body": "Ten stations from Choa Chu Kang to Boon Lay and Tawas, through Tengah. LTA moved the opening from end-2027 to around mid-2028, with interim shuttle buses from end-2027.",
+    "lines": [
+      "JRL"
+    ],
+    "stations": [
+      "choa-chu-kang",
+      "choa-chu-kang-west",
+      "tengah",
+      "hong-kah",
+      "corporation",
+      "jurong-west",
+      "bahar-junction",
+      "boon-lay",
+      "gek-poh",
+      "tawas"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/3/news-releases/next-phase-of-rail-development.html"
+  },
+  {
+    "date": "2028",
+    "dateLabel": "2028",
+    "title": "Jurong Region Line, stage 2",
+    "body": "Seven stations from Tengah to Pandan Reservoir by way of Jurong East. LTA has said it will update the date as works progress.",
+    "lines": [
+      "JRL"
+    ],
+    "stations": [
+      "tengah-plantation",
+      "tengah-park",
+      "bukit-batok-west",
+      "toh-guan",
+      "jurong-east",
+      "jurong-town-hall",
+      "pandan-reservoir"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/jurong_region_line.html"
+  },
+  {
+    "date": "2028",
+    "dateLabel": "2028",
+    "title": "Founders' Memorial",
+    "body": "The station is built and trains already pass through it. It is due to open together with the memorial at Bay East Garden.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "founders-memorial"
+    ],
+    "status": "built, not open",
+    "source": "https://en.wikipedia.org/wiki/Founders%27_Memorial_MRT_station"
+  },
+  {
+    "date": "2029",
+    "dateLabel": "2029",
+    "title": "Jurong Region Line, stage 3",
+    "body": "Seven stations reach Nanyang Technological University and Jurong Pier. LTA has said it will update the date as works progress.",
+    "lines": [
+      "JRL"
+    ],
+    "stations": [
+      "enterprise",
+      "tukang",
+      "jurong-hill",
+      "jurong-pier",
+      "nanyang-gateway",
+      "nanyang-crescent",
+      "peng-kang-hill"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/jurong_region_line.html"
+  },
+  {
+    "date": "2030",
+    "dateLabel": "2030",
+    "title": "Cross Island Line, phase 1",
+    "body": "Twelve stations over 29 km from Aviation Park to Bright Hill, served by six-car driverless trains.",
+    "lines": [
+      "CRL"
+    ],
+    "stations": [
+      "aviation-park",
+      "loyang",
+      "pasir-ris-east",
+      "pasir-ris",
+      "tampines-north",
+      "defu",
+      "hougang",
+      "serangoon-north",
+      "tavistock",
+      "ang-mo-kio",
+      "teck-ghee",
+      "bright-hill"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/cross_island_line.html"
+  },
+  {
+    "date": "2032",
+    "dateLabel": "2032",
+    "title": "Cross Island Line, phase 2",
+    "body": "Six underground stations over 15 km from Turf City to Jurong Lake District. King Albert Park, 50 m down, will take over as the deepest station in Singapore.",
+    "lines": [
+      "CRL"
+    ],
+    "stations": [
+      "turf-city",
+      "king-albert-park",
+      "maju",
+      "clementi",
+      "west-coast",
+      "jurong-lake-district"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/7/news-releases/construction_begins_on_crl2.html"
+  },
+  {
+    "date": "2032",
+    "dateLabel": "2032",
+    "title": "Cross Island Line to Punggol",
+    "body": "A 7.3 km branch from Pasir Ris to Punggol by way of Elias and Riviera.",
+    "lines": [
+      "CRL"
+    ],
+    "stations": [
+      "pasir-ris",
+      "elias",
+      "riviera",
+      "punggol"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/cross_island_line.html"
+  },
+  {
+    "date": "2034",
+    "dateLabel": "2034",
+    "title": "Brickland",
+    "body": "A new North South Line stop between Bukit Gombak and Choa Chu Kang. The name is still a working one.",
+    "lines": [
+      "NSL"
+    ],
+    "stations": [
+      "brickland"
+    ],
+    "status": "under construction",
+    "source": "https://en.wikipedia.org/wiki/Brickland_MRT_station"
+  },
+  {
+    "date": "2035",
+    "dateLabel": "2035",
+    "title": "Downtown Line to Sungei Kadut",
+    "body": "Two stops beyond Bukit Panjang: DE1, then an interchange with a new North South Line station between Yew Tee and Kranji.",
+    "lines": [
+      "DTL",
+      "NSL"
+    ],
+    "stations": [
+      "de1",
+      "sungei-kadut"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/3/news-releases/lta-awards-final-civil-contract-for-the-downtown-line-2-extensio.html"
+  },
+  {
+    "date": "2035",
+    "dateLabel": "Mid-2030s",
+    "title": "Thomson-East Coast Line to Terminal 5",
+    "body": "The line continues from Sungei Bedok to Changi Airport Terminal 5 through twin tunnels about 3.5 km long. Tunnelling work starts in the second quarter of 2027.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "sungei-bedok",
+      "changi-terminal-5"
+    ],
+    "status": "contract awarded",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/12/news-releases/lta-awards-largest-public-sector-nec4-contract-for-thomson-east-.html"
+  },
+  {
+    "date": "2035",
+    "dateLabel": "Mid-2030s",
+    "title": "The airport branch changes colour",
+    "body": "The East West Line branch from Tanah Merah to Changi Airport is to become part of the Thomson-East Coast Line when Terminal 5 opens.",
+    "lines": [
+      "TEL",
+      "CGL"
+    ],
+    "stations": [
+      "tanah-merah",
+      "expo",
+      "changi-airport",
+      "changi-terminal-5"
+    ],
+    "status": "planned",
+    "source": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_(Singapore)"
+  },
+  {
+    "date": "2035",
+    "dateLabel": "Mid-2030s",
+    "title": "Cross Island Line to Terminal 5",
+    "body": "One more stop east from Aviation Park, meeting the Thomson-East Coast Line under the new terminal.",
+    "lines": [
+      "CRL"
+    ],
+    "stations": [
+      "aviation-park",
+      "changi-terminal-5"
+    ],
+    "status": "planned",
+    "source": "https://en.wikipedia.org/wiki/Cross_Island_Line"
+  },
+  {
+    "date": "2035",
+    "dateLabel": "Mid-2030s",
+    "title": "JS2A, an extra stop for Tengah",
+    "body": "A 25th Jurong Region Line station between Choa Chu Kang West and Tengah. It has only a working name and will open as the flats around it are finished.",
+    "lines": [
+      "JRL"
+    ],
+    "stations": [
+      "js2a"
+    ],
+    "status": "under construction",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/3/news-releases/next-phase-of-rail-development.html"
+  },
+  {
+    "date": "2038",
+    "dateLabel": "Late 2030s",
+    "title": "Cross Island Line, phase 3",
+    "body": "Four underground stations over about 10 km to Gul Circle, meeting the Jurong Region Line at Jurong Pier. Construction is expected to start in 2027.",
+    "lines": [
+      "CRL"
+    ],
+    "stations": [
+      "cr20",
+      "jurong-pier",
+      "cr22",
+      "gul-circle"
+    ],
+    "status": "planned",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/cross_island_line.html"
+  },
+  {
+    "date": "2038",
+    "dateLabel": "Late 2030s",
+    "title": "West Coast Extension, phase 1",
+    "body": "The Jurong Region Line runs on from Pandan Reservoir to meet the Cross Island Line at West Coast.",
+    "lines": [
+      "JRL"
+    ],
+    "stations": [
+      "pandan-reservoir",
+      "west-coast"
+    ],
+    "status": "engineering study",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/3/news-releases/expanding_our_rail_network_and_strengthening_rail_reliability.html"
+  },
+  {
+    "date": "2041",
+    "dateLabel": "Early 2040s",
+    "title": "West Coast Extension, phase 2",
+    "body": "A further push from West Coast to Kent Ridge, linking the Jurong Region Line to the Circle Line.",
+    "lines": [
+      "JRL"
+    ],
+    "stations": [
+      "west-coast",
+      "kent-ridge"
+    ],
+    "status": "study",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/3/news-releases/expanding_our_rail_network_and_strengthening_rail_reliability.html"
+  },
+  {
+    "date": "2040",
+    "dateLabel": "From the 2040s",
+    "title": "Seletar Line",
+    "body": "A possible line through places such as Woodlands, Sembawang, Sengkang West, Serangoon North, Whampoa and Kallang. Studies look first at Sengkang West and Serangoon North.",
+    "lines": [],
+    "stations": [],
+    "status": "study",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/3/news-releases/expanding_our_rail_network_and_strengthening_rail_reliability.html"
+  },
+  {
+    "date": "2040",
+    "dateLabel": "From the 2040s",
+    "title": "Tengah Line",
+    "body": "A possible line through Tengah, Bukit Batok, Queensway and Bukit Merah. It may be joined to the Seletar Line at the Greater Southern Waterfront.",
+    "lines": [],
+    "stations": [],
+    "status": "study",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/3/news-releases/expanding_our_rail_network_and_strengthening_rail_reliability.html"
+  },
+  {
+    "dateLabel": "Date to be advised",
+    "title": "Mount Pleasant",
+    "body": "Built with stage 3 of the line and passed by every train. It will open when the housing estate around it is ready.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "mount-pleasant"
+    ],
+    "status": "built, not open",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/thomson_east_coast_line.html"
+  },
+  {
+    "dateLabel": "Date to be advised",
+    "title": "Marina South",
+    "body": "Built with stage 3 of the line and passed by every train. It will open when the district around it is developed.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "marina-south"
+    ],
+    "status": "built, not open",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/thomson_east_coast_line.html"
+  },
+  {
+    "dateLabel": "No date set",
+    "title": "Bukit Brown",
+    "body": "A reserved Circle Line station between Caldecott and Botanic Gardens, with only structural provisions in place. It waits for the area to be developed.",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "bukit-brown"
+    ],
+    "status": "reserved",
+    "source": "https://en.wikipedia.org/wiki/Bukit_Brown_MRT_station"
+  }
+]

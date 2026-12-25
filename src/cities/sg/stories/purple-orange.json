@@ -1,0 +1,2089 @@
+[
+  {
+    "id": "harbourfront",
+    "origin": "Coined in the early 2000s, when the old World Trade Centre and a former shipyard were redeveloped. The station itself was planned as World Trade Centre.",
+    "hook": "The end of the line, and the start of most trips to Sentosa.",
+    "see": [
+      {
+        "name": "Mount Faber Park",
+        "note": "One of the oldest parks in Singapore, on a hill looking out over the southern coast. The Marang Trail climbs up from near the station.",
+        "free": true
+      },
+      {
+        "name": "VivoCity",
+        "note": "A very large mall by the Japanese architect Toyo Ito, with the harbour on one side. Walk through it for the water, even if you want nothing from the shops.",
+        "free": true,
+        "indoor": true
+      },
+      {
+        "name": "Masjid Temenggong Daeng Ibrahim",
+        "note": "Began as a royal courthouse and became a mosque in 1845. It still belongs to the State of Johor."
+      },
+      {
+        "name": "library@harbourfront",
+        "note": "A public library inside VivoCity, useful when the ferry or the weather is late.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [],
+    "design": "The concourse uses an elliptical motif shaped like a ship's hull.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/HarbourFront_MRT_station",
+      "https://en.wikipedia.org/wiki/HarbourFront,_Singapore",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/mount-faber-park",
+      "https://en.wikipedia.org/wiki/VivoCity",
+      "https://en.wikipedia.org/wiki/Masjid_Temenggong_Daeng_Ibrahim"
+    ]
+  },
+  {
+    "id": "chinatown",
+    "origin": "An English label for a place its residents named after a delivery service: Niu Che Shui in Mandarin, bullock water-cart, and Kreta Ayer in Malay, water cart. Both recall the animals that hauled in its drinking water.",
+    "hook": "A mosque, a Hindu temple and a Buddhist temple, all within one short walk.",
+    "see": [
+      {
+        "name": "Sri Mariamman Temple",
+        "note": "Singapore's oldest Hindu temple, founded in 1827, with a tower crowded with painted figures."
+      },
+      {
+        "name": "Buddha Tooth Relic Temple and Museum",
+        "note": "A Tang-style temple built to house a relic said to be the Buddha's tooth.",
+        "free": true,
+        "indoor": true
+      },
+      {
+        "name": "Masjid Jamae (Chulia)",
+        "note": "Completed in 1830 by Chulia Muslims from South India. Mosque Street takes its name from it."
+      },
+      {
+        "name": "Chinatown Heritage Centre",
+        "note": "Three restored shophouses on Pagoda Street that recreate how earlier residents lived.",
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Chinatown Complex",
+        "note": "A large market and food centre on Smith Street."
+      },
+      {
+        "name": "Hong Lim Food Centre",
+        "note": "On Upper Cross Street, a few minutes from the station."
+      },
+      {
+        "name": "People's Park Food Centre",
+        "note": "Right beside the station exits on New Market Road."
+      }
+    ],
+    "design": "The North East Line level carries calligraphy by Tan Swie Hian, part of The Phoenix's-Eye Domain.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Chinatown_MRT_station",
+      "https://en.wikipedia.org/wiki/Chinatown,_Singapore",
+      "https://en.wikipedia.org/wiki/Sri_Mariamman_Temple,_Singapore",
+      "https://en.wikipedia.org/wiki/Buddha_Tooth_Relic_Temple_and_Museum",
+      "https://www.roots.gov.sg/places/places-landing/Places/museums/chinatown-heritage-centre",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "clarke-quay",
+    "origin": "Named after Sir Andrew Clarke, Governor of the Straits Settlements from 1873 to 1875.",
+    "hook": "Cargo once came upriver to these warehouses. Now people come for dinner.",
+    "see": [
+      {
+        "name": "Clarke Quay",
+        "note": "Five blocks of restored riverside warehouses, reopened after a makeover in 2024.",
+        "free": true
+      },
+      {
+        "name": "Fort Canning Park",
+        "note": "The hill Malays called Bukit Larangan, Forbidden Hill, where kings were believed to be buried. Today it has old trees and a spice garden.",
+        "free": true
+      },
+      {
+        "name": "Asian Civilisations Museum",
+        "note": "Art and objects from across Asia, down the river near its mouth.",
+        "indoor": true
+      },
+      {
+        "name": "Speakers' Corner",
+        "note": "A patch of Hong Lim Park set aside for public speaking.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Hong Lim Food Centre",
+        "note": "A few minutes south of the station on Upper Cross Street."
+      }
+    ],
+    "design": "Floor tiles are painted with eyes like those on the bows of old river boats, and they point the way.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Clarke_Quay_MRT_station",
+      "https://en.wikipedia.org/wiki/Clarke_Quay",
+      "https://en.wikipedia.org/wiki/Fort_Canning_Hill",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/fort-canning-park",
+      "https://en.wikipedia.org/wiki/Asian_Civilisations_Museum",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "little-india",
+    "origin": "The district was long known simply as Serangoon. The tourism board promoted the name Little India in the 1980s, and the Singapore Heritage Society objected when the station took it too.",
+    "hook": "Cattle built this district. The market was once called Kandang Kerbau, buffalo pens.",
+    "see": [
+      {
+        "name": "Sri Veeramakaliamman Temple",
+        "note": "A temple to the goddess Kali that began as a shrine in 1855."
+      },
+      {
+        "name": "Indian Heritage Centre",
+        "note": "A museum of the Indian community in Singapore, behind a facade inspired by Indian stepwells.",
+        "indoor": true
+      },
+      {
+        "name": "House of Tan Teng Niah",
+        "note": "The last surviving Chinese villa in Little India, and hard to miss for its bright paint.",
+        "free": true
+      },
+      {
+        "name": "Tekka Centre",
+        "note": "Wet market and food centre in one building, best while the market is trading.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Tekka Centre",
+        "note": "The food centre shares its ground floor with the wet market, next to the station."
+      }
+    ],
+    "design": "Metal grilles on the walls repeat a leaf-shaped pattern drawn from Indian tradition.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Little_India_MRT_station",
+      "https://en.wikipedia.org/wiki/Little_India,_Singapore",
+      "https://en.wikipedia.org/wiki/Tekka_Centre",
+      "https://en.wikipedia.org/wiki/Sri_Veeramakaliamman_Temple",
+      "https://en.wikipedia.org/wiki/Indian_Heritage_Centre",
+      "https://en.wikipedia.org/wiki/House_of_Tan_Teng_Niah",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "farrer-park",
+    "origin": "Named after R. J. Farrer, President of the Municipal Commissioners. So is Farrer Road, which is a different station on a different line.",
+    "hook": "Singapore's first aeroplane landed by the racecourse here in 1911. Now you come for temples.",
+    "see": [
+      {
+        "name": "Sri Srinivasa Perumal Temple",
+        "note": "Dedicated to Vishnu and dating from 1855, with his incarnations stacked up its 20-metre tower."
+      },
+      {
+        "name": "Sakya Muni Buddha Gaya Temple",
+        "note": "Known as the Temple of 1,000 Lights, founded by a Thai monk in 1927 around a 15-metre seated Buddha.",
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Pek Kio Market and Food Centre",
+        "note": "A neighbourhood food centre on Cambridge Road."
+      },
+      {
+        "name": "Berseh Food Centre",
+        "note": "A small food centre on the Jalan Besar side."
+      }
+    ],
+    "design": "Rhythmic Exuberance, by Poh Siew Wah, remembers the area's sports fields, its turf club and that first aeroplane.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Farrer_Park_MRT_station",
+      "https://en.wikipedia.org/wiki/Farrer_Park",
+      "https://en.wikipedia.org/wiki/Sri_Srinivasa_Perumal_Temple",
+      "https://en.wikipedia.org/wiki/Sakya_Muni_Buddha_Gaya_Temple",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "boon-keng",
+    "origin": "Named after Dr Lim Boon Keng, a prominent figure in Singapore's history.",
+    "hook": "A working neighbourhood with a good market and the Central Sikh Temple by the station.",
+    "see": [
+      {
+        "name": "Central Sikh Temple",
+        "note": "A large gurdwara a couple of minutes from the exits, on Serangoon Road."
+      },
+      {
+        "name": "Kwong Wai Shiu Hospital Heritage Gallery",
+        "note": "A small gallery inside a long-running charity hospital.",
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Bendemeer Market and Food Centre",
+        "note": "Two minutes from the station and the main reason many people stop here."
+      },
+      {
+        "name": "Whampoa Drive Food Centre",
+        "note": "A longer walk, towards the Kallang River."
+      }
+    ],
+    "design": "Metamorphosis, by Lim Poh Teck, turns residents' memories of old trades and makeshift houses into bright cartoon icons.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Boon_Keng_MRT_station",
+      "https://en.wikipedia.org/wiki/Boon_Keng",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "potong-pasir",
+    "origin": "Malay for cut sand. The area was dominated by sand quarries from 1910 to 1937, before the vegetable farms and the flats.",
+    "hook": "Sand quarry, then vegetable farm, then for decades an opposition stronghold. Quiet about all of it.",
+    "see": [
+      {
+        "name": "Sri Sivadurga Temple",
+        "note": "A Hindu temple a few minutes from the station."
+      },
+      {
+        "name": "Masjid Alkaff Upper Serangoon",
+        "note": "A neighbourhood mosque carrying the name of the Alkaff family."
+      },
+      {
+        "name": "Potong Pasir Neighbourhood Park",
+        "note": "A plain, useful green in the middle of the estate.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "design": "The working name was Sennett, after a former Commissioner of Lands. Potong Pasir won in the end.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Potong_Pasir_MRT_station",
+      "https://en.wikipedia.org/wiki/Potong_Pasir",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "woodleigh",
+    "origin": "The station stands beside Bidadari, a Malay word for angel that comes from Sanskrit. The estate was built on a former cemetery of that name.",
+    "hook": "Finished in 2003, opened in 2011. It waited eight years for neighbours.",
+    "see": [
+      {
+        "name": "Bidadari Park",
+        "note": "Opened in 2024 and modelled on the Hundred Acre Wood of Winnie-the-Pooh, with a lake, marsh boardwalk and woodland trail.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Woodleigh Village Hawker Centre",
+        "note": "A new hawker centre next to the station."
+      }
+    ],
+    "design": "Slow Motion, by April Ng, prints commuters and the station's own builders onto thirty zinc panels.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Woodleigh_MRT_station",
+      "https://en.wikipedia.org/wiki/Bidadari,_Singapore",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/bidadari-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "serangoon",
+    "origin": "Uncertain. One theory points to the ranggong, a bird once common along the river. Another hears the Malay for surrounding with gongs, used to scare off wild animals.",
+    "hook": "You will change trains here. The library upstairs makes a good excuse to be late.",
+    "see": [
+      {
+        "name": "Serangoon Public Library",
+        "note": "Inside the NEX mall, directly above the station.",
+        "free": true,
+        "indoor": true
+      },
+      {
+        "name": "Upper Serangoon Park",
+        "note": "A small park a few minutes away, for when the mall has been enough.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "design": "Four of its eight entrances are triangles set inside cubes, each painted a different colour.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Serangoon_MRT_station",
+      "https://en.wikipedia.org/wiki/Serangoon",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "kovan",
+    "origin": "The origin of the name is unclear. Teochew speakers called the area six pieces of stone, because it was six milestones from the General Post Office.",
+    "hook": "Look for Lim Ah Pin Road and Florence Road. They were husband and wife.",
+    "see": [
+      {
+        "name": "Lim Ah Pin Road and Florence Road",
+        "note": "Named after a rice vermicelli maker and his wife, Florence Yeo, who built bungalows in the area.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Kovan 209 Market and Food Centre",
+        "note": "The neighbourhood market, two minutes from the station."
+      }
+    ],
+    "design": "The Trade-off, by Eng Tow, sets a map of old Kovan, all swamp and plantation, beside one with no green left.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kovan_MRT_station",
+      "https://en.wikipedia.org/wiki/Kovan,_Singapore",
+      "https://medium.com/@Kovan.SG/whats-in-the-name-at-kovan-255966296a48",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "hougang",
+    "origin": "The Mandarin spelling of Au-kang, Teochew and Hokkien for river end, because the area lies upstream on Sungei Serangoon.",
+    "hook": "A big town that still answers to Aukang, with a lake that used to be a sand quarry.",
+    "see": [
+      {
+        "name": "Punggol Park",
+        "note": "In Hougang, despite the name. Its 5-hectare lake began as a sand quarry.",
+        "free": true
+      },
+      {
+        "name": "Cheng San Public Library",
+        "note": "A public library two minutes from the station.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [],
+    "design": "Hands Up For Hougang is made of 3,000 handprints from residents, officials and the people who built the station.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Hougang_MRT_station",
+      "https://en.wikipedia.org/wiki/Hougang",
+      "https://landtransportguru.net/hougang-station/",
+      "https://en.wikipedia.org/wiki/Punggol_Park",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/punggol-park"
+    ]
+  },
+  {
+    "id": "buangkok",
+    "origin": "Teochew for ten thousand countries, from the Chinese name of the Singapore United Rubber Plantations company, which owned the land.",
+    "hook": "Once a white elephant that opened years late. Residents now call it a golden one.",
+    "see": [
+      {
+        "name": "Compassvale Ancilla Park",
+        "note": "A neighbourhood park beside the station.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Buangkok Hawker Centre",
+        "note": "In the Sengkang Grand development, directly by the station."
+      }
+    ],
+    "design": "White Teflon sheets are stretched over the entrances like tents.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Buangkok_MRT_station",
+      "https://en.wikipedia.org/wiki/Buangkok",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "sengkang",
+    "origin": "From Lorong Sengkang, a vanished village lane. In Chinese it reads as prosperous harbour, though nobody is sure whether the lane was Chinese or Malay.",
+    "hook": "A fishing village turned new town that kept the fish, as sculpture.",
+    "see": [
+      {
+        "name": "Sengkang Sculpture Park",
+        "note": "Fishermen, boats and a whale, placed among the flats to recall the old fishing village.",
+        "free": true
+      },
+      {
+        "name": "Sengkang Public Library",
+        "note": "In the mall above the station.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Anchorvale Village Hawker Centre",
+        "note": "Opened in 2024. A walk, or two stops on the west loop to Farmway."
+      }
+    ],
+    "design": "Two stained-glass murals face each other: the old kampong in warm colours, the new town in black and white.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Sengkang_MRT/LRT_station",
+      "https://en.wikipedia.org/wiki/Sengkang",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "punggol",
+    "origin": "Uncertain. Punggur is Malay for dead wood, and another account says the word meant hurling sticks at fruit trees to bring the fruit down.",
+    "hook": "Pig farms and seafood until the 1990s. Now a town with a river it dug for itself.",
+    "see": [
+      {
+        "name": "Punggol Waterway Park",
+        "note": "Runs along Singapore's largest man-made waterway, with a string of footbridges, one shaped like a fishing platform.",
+        "free": true
+      },
+      {
+        "name": "Matilda House",
+        "note": "A 1902 seaside bungalow that now serves as a condominium clubhouse. Admire it from the street.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "One Punggol Hawker Centre",
+        "note": "In the One Punggol community building, next to Sam Kee LRT station."
+      }
+    ],
+    "design": "Nine glass paintings by Goh Beng Kwan are lit only by daylight.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Punggol_MRT/LRT_station",
+      "https://en.wikipedia.org/wiki/Punggol",
+      "https://www.roots.gov.sg/han/neighborhoods/punggol/han-resources-folder/history-of-punggol",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/punggol-waterway-park",
+      "https://en.wikipedia.org/wiki/Matilda_House",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "punggol-coast",
+    "origin": "Named for the Punggol shoreline, where the North East Line has ended since December 2024.",
+    "hook": "The North East Line stops here because the next thing is the sea.",
+    "see": [
+      {
+        "name": "Punggol Point Park",
+        "note": "A small seaside park with a ship-shaped deck looking across to Pulau Ubin.",
+        "free": true
+      },
+      {
+        "name": "Punggol Heritage Trail",
+        "note": "Follows the old Punggol Road through the new digital district, complete with an old orange-and-white bus stop.",
+        "free": true
+      },
+      {
+        "name": "Coney Island Park",
+        "note": "A rustic island reached by bridge. Parts of the main track and the boardwalk are closed into early 2027, so follow the diversions.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Punggol Coast Hawker Centre",
+        "note": "A new hawker centre in the Punggol Digital District."
+      }
+    ],
+    "design": "Trajectories, by Zul Othman, draws on teenage bicycle rides from Hougang to Punggol Jetty.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Punggol_Coast_MRT_station",
+      "https://en.wikipedia.org/wiki/Punggol_Digital_District",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/punggol-point-park",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/coney-island-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "bras-basah",
+    "origin": "From the Malay beras basah, wet rice. Boats landed rice along a stream here, and grain laid out on the banks to dry was often soaked by the tide.",
+    "hook": "Come up through a pool of water and find museums in every direction.",
+    "see": [
+      {
+        "name": "National Museum of Singapore",
+        "note": "Its Singapore History Gallery reopened in October 2026 after a full revamp. Other galleries are being redone into early 2027.",
+        "indoor": true
+      },
+      {
+        "name": "Peranakan Museum",
+        "note": "Peranakan culture from Singapore and the wider region, in the old Tao Nan School.",
+        "indoor": true
+      },
+      {
+        "name": "Kwan Im Thong Hood Cho Temple",
+        "note": "A Waterloo Street temple to the Goddess of Mercy. Many worshippers also pray at the Hindu temple nearby."
+      },
+      {
+        "name": "Bras Basah Complex",
+        "note": "Opened in 1980 for the book trade and nicknamed Book City. Some booksellers and art suppliers remain.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Albert Centre Market and Food Centre",
+        "note": "On Queen Street, near the Waterloo Street temples."
+      }
+    ],
+    "design": "WOHA made the station roof a shallow reflecting pool, so daylight reaches the platforms far below.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bras_Basah_MRT_station",
+      "https://en.wikipedia.org/wiki/Bras_Basah_Road",
+      "https://en.wikipedia.org/wiki/National_Museum_of_Singapore",
+      "https://nhb.gov.sg/nationalmuseum/whats-on/exhibition/singapore-history-gallery",
+      "https://en.wikipedia.org/wiki/Peranakan_Museum",
+      "https://en.wikipedia.org/wiki/Kwan_Im_Thong_Hood_Cho_Temple",
+      "https://en.wikipedia.org/wiki/Bras_Basah_Complex",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "esplanade",
+    "origin": "Named after the theatres on the bay, which took their own name from nearby Esplanade Park. The public chose it over War Memorial in 2004.",
+    "hook": "Two spiky domes locals call the Durian, with a full arts programme inside.",
+    "see": [
+      {
+        "name": "Esplanade - Theatres on the Bay",
+        "note": "Concert hall and theatre under the famous shells, facing Marina Bay.",
+        "indoor": true
+      },
+      {
+        "name": "Civilian War Memorial",
+        "note": "Built for civilians killed in the Japanese occupation. It stands in a park next to the station.",
+        "free": true
+      },
+      {
+        "name": "Raffles Hotel",
+        "note": "A national monument, opened by the Sarkies Brothers in 1887."
+      }
+    ],
+    "eat": [],
+    "design": "A Piece of Ice-Clear Heart, by Lim Mu Hue, uses woodblock prints of shadow puppets to nod to the theatres above.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Esplanade_MRT_station",
+      "https://en.wikipedia.org/wiki/Esplanade_–_Theatres_on_the_Bay",
+      "https://en.wikipedia.org/wiki/Civilian_War_Memorial",
+      "https://en.wikipedia.org/wiki/Raffles_Hotel"
+    ]
+  },
+  {
+    "id": "promenade",
+    "origin": "Named after the nearby Marina Promenade. The public voted for Sheares, after a former president, but that was judged too grand for a station.",
+    "hook": "Giant metal droplets hang over the platform, and a giant wheel turns outside.",
+    "see": [
+      {
+        "name": "Singapore Flyer",
+        "note": "An observation wheel that was the tallest in the world when it opened in 2008.",
+        "indoor": true
+      },
+      {
+        "name": "Fountain of Wealth",
+        "note": "A vast bronze ring at Suntec City, listed by Guinness as the largest fountain in the world in 1998.",
+        "free": true
+      },
+      {
+        "name": "Helix Bridge",
+        "note": "A footbridge shaped like a strand of DNA, crossing to Marina Bay Sands.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "design": "D.I.S.C.O., by PHUNK, hangs metal droplets under a skylight so the light moves across the floor.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Promenade_MRT_station",
+      "https://en.wikipedia.org/wiki/Singapore_Flyer",
+      "https://en.wikipedia.org/wiki/Fountain_of_Wealth",
+      "https://en.wikipedia.org/wiki/Helix_Bridge"
+    ]
+  },
+  {
+    "id": "bayfront",
+    "origin": "Named for its setting: it lies under Bayfront Avenue, beside Marina Bay. The first Chinese name was called meaningless in the press and was replaced.",
+    "hook": "The stop for Gardens by the Bay, the Sands and a great many cameras.",
+    "see": [
+      {
+        "name": "Gardens by the Bay",
+        "note": "The outdoor gardens and the Supertrees are free to wander. The cooled conservatories are ticketed."
+      },
+      {
+        "name": "ArtScience Museum",
+        "note": "Touring shows on art, science and technology, plus a permanent teamLab exhibition.",
+        "indoor": true
+      },
+      {
+        "name": "Red Dot Design Museum",
+        "note": "A museum of product design on the waterfront promenade.",
+        "indoor": true
+      },
+      {
+        "name": "Helix Bridge",
+        "note": "The DNA-shaped footbridge to the north side of the bay, with four viewing platforms.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "design": "When the Ship Comes In is a fleet drawn by children aged 7 to 12, with boats powered by whales and dragons.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bayfront_MRT_station",
+      "https://en.wikipedia.org/wiki/Gardens_by_the_Bay",
+      "https://en.wikipedia.org/wiki/ArtScience_Museum",
+      "https://en.wikipedia.org/wiki/Helix_Bridge",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "nicoll-highway",
+    "origin": "After the road above, named for Sir John Nicoll, Governor of Singapore in the early 1950s. The station was moved to its present site after a tunnel collapse closed the highway in 2004.",
+    "hook": "The back door to Kampong Glam, past a mosque with a sloping minaret.",
+    "see": [
+      {
+        "name": "Masjid Hajjah Fatimah",
+        "note": "A national monument from the 1840s, named after the Malaccan noblewoman who paid for it. Its minaret looks like a church steeple."
+      },
+      {
+        "name": "Malay Heritage Centre",
+        "note": "Reopened in April 2026 with new galleries, inside the former Istana Kampong Glam.",
+        "indoor": true
+      },
+      {
+        "name": "Sultan Mosque",
+        "note": "The large mosque at the centre of Kampong Glam, rebuilt in its current form in 1932."
+      }
+    ],
+    "eat": [
+      {
+        "name": "Golden Mile Food Centre",
+        "note": "On Beach Road, across from the old Golden Mile Complex."
+      },
+      {
+        "name": "North Bridge Road Market and Food Centre",
+        "note": "On the far side of Kampong Glam."
+      }
+    ],
+    "design": "Four reliefs by Khiew Huey Chian honour the wild plants that held this reclaimed land together.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Nicoll_Highway_MRT_station",
+      "https://en.wikipedia.org/wiki/Nicoll_Highway",
+      "https://en.wikipedia.org/wiki/Hajjah_Fatimah_Mosque",
+      "https://en.wikipedia.org/wiki/Malay_Heritage_Centre",
+      "https://en.wikipedia.org/wiki/Sultan_Mosque",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "stadium",
+    "origin": "Named after the National Stadium. The first one stood here from 1973 to 2010, and its replacement opened in 2014.",
+    "hook": "Calm on most days, and 55,000 people deep on some. Check for a concert first.",
+    "see": [
+      {
+        "name": "National Stadium",
+        "note": "A 55,000-seat stadium under one of the largest domes in the world, with a roof that opens."
+      },
+      {
+        "name": "Sports Hub Library",
+        "note": "A small library beside the stadium.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [],
+    "design": "WOHA set one straight wall against one curved one, in a grey that recalls the old stadium.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Stadium_MRT_station",
+      "https://en.wikipedia.org/wiki/National_Stadium,_Singapore",
+      "https://en.wikipedia.org/wiki/The_Kallang",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "mountbatten",
+    "origin": "Named after Lord Louis Mountbatten, Supreme Allied Commander in South East Asia. It was going to be called Old Airport Road.",
+    "hook": "One station, two hawker centres and an old school full of artists.",
+    "see": [
+      {
+        "name": "Goodman Arts Centre",
+        "note": "Fifteen blocks of a former school campus, now studios and the home of the National Arts Council.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Old Airport Road Food Centre",
+        "note": "A short walk along Old Airport Road."
+      },
+      {
+        "name": "Kallang Estate Fresh Market and Food Centre",
+        "note": "The nearer and quieter of the two."
+      }
+    ],
+    "design": "Lord Mountbatten Thinks of Pink is two pink seascapes, after the shade he promoted as camouflage for ships.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mountbatten_MRT_station",
+      "https://en.wikipedia.org/wiki/Mountbatten,_Singapore",
+      "https://en.wikipedia.org/wiki/Goodman_Arts_Centre",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "dakota",
+    "origin": "After the Douglas DC-3 Dakota, an aircraft often seen at Kallang Airport next door. Old Airport Road was its runway.",
+    "hook": "Walk down a former runway to dinner.",
+    "see": [
+      {
+        "name": "Dakota Crescent and the Dove Playground",
+        "note": "Six blocks from 1958 and a mosaic dove from 1979 were kept when the rest of the estate was cleared for new flats. Expect building works around them.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Old Airport Road Food Centre",
+        "note": "A few minutes from the station, by the line of the old runway."
+      }
+    ],
+    "design": "Little Things, Little Stories shows about 70 photographs of ordinary neighbourhood objects, from cake moulds to kopitiam chairs.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Dakota_MRT_station",
+      "https://en.wikipedia.org/wiki/Dakota_Crescent",
+      "https://www.ura.gov.sg/conservation/find-a-building/conservation-portal/dkcs-blk10/",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "macpherson",
+    "origin": "After Colonel Ronald MacPherson, engineer, superintendent of convicts and later Colonial Secretary. The road once ran through coconut plantations and was also called Jalan Klapa.",
+    "hook": "Workshops on one side, flats on the other, and Circuit Road's hawkers in between.",
+    "see": [
+      {
+        "name": "Lorong Koo Chye Sheng Hong Temple",
+        "note": "A temple a couple of minutes from the station."
+      },
+      {
+        "name": "Geylang East Park",
+        "note": "A neighbourhood park within a short walk.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Circuit Road Market and Food Centre",
+        "note": "Block 80, the nearest of several food centres on the same road."
+      },
+      {
+        "name": "Aljunied Market and Food Centre",
+        "note": "Block 117, a little further south."
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/MacPherson_MRT_station",
+      "https://en.wikipedia.org/wiki/MacPherson,_Singapore",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "tai-seng",
+    "origin": "The old village here shared its name with the Tai Seng rubber business, set up in 1917. Before that, Teochew villagers called the place Charn Mau Hern, lemongrass farm.",
+    "hook": "Lemongrass, then rubber, now office lunches. Come on a weekday.",
+    "see": [
+      {
+        "name": "Jin Long Si Temple",
+        "note": "Began as an attap hut in 1941 and has since grown into a full temple complex."
+      }
+    ],
+    "eat": [],
+    "design": "Equilibrium, by Francis Ng, lines the platform with two facing grids of red, yellow and blue triangles.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Tai_Seng_MRT_station",
+      "https://nus.edu.sg/nuslibraries/whats-on-listing/news/2021/03/08/once-upon-a-tai-seng-village",
+      "https://en.wikipedia.org/wiki/Jin_Long_Si_Temple"
+    ]
+  },
+  {
+    "id": "bartley",
+    "origin": "After Bartley Road, named in 1940 for William Bartley, who had been Acting Collector-General of Income Tax and led the Municipal Commission.",
+    "hook": "Named after a tax collector, and decorated with 164,800 one-cent coins.",
+    "see": [
+      {
+        "name": "The Coin Mat",
+        "note": "Jane Lee's wall of 164,800 one-cent coins, by the ticket machines.",
+        "indoor": true
+      },
+      {
+        "name": "Bidadari Park",
+        "note": "A wooded park with a lake, a longer walk along the Bidadari Greenway.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "design": "The coins were left in no order, so some show the national orchid and some the coat of arms.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bartley_MRT_station",
+      "https://en.wikipedia.org/wiki/Bartley_Road",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/bidadari-park"
+    ]
+  },
+  {
+    "id": "lorong-chuan",
+    "origin": "Lorong is Malay for lane, and chuan is Hokkien for fountain, a lucky word for wealth. The road was laid through farmland in the 1960s.",
+    "hook": "Mostly schools and condominiums. The best sight is a joke map above the ticket machines.",
+    "see": [
+      {
+        "name": "Through the Looking Glass",
+        "note": "A tongue-in-cheek map of Singapore that puts the Merlion, Raffles and Changi Airport on equal terms.",
+        "indoor": true
+      },
+      {
+        "name": "Kampong Park@Serangoon",
+        "note": "A neighbourhood park towards Serangoon Central.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lorong_Chuan_MRT_station",
+      "https://en.wikipedia.org/wiki/Lorong_Chuan",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "marymount",
+    "origin": "After the Marymount Convent School, itself named after Mary, the mother of Jesus.",
+    "hook": "A small station with a market nearby and a reservoir at the end of the walk.",
+    "see": [
+      {
+        "name": "MacRitchie Reservoir Park",
+        "note": "Singapore's oldest reservoir, mostly completed in 1867, with forest trails around it.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Shunfu Mart",
+        "note": "A neighbourhood market and food centre on Shunfu Road."
+      }
+    ],
+    "design": "Superstring, by Joshua Yang, is three drawings, each made with one unbroken line.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Marymount_MRT_station",
+      "https://en.wikipedia.org/wiki/Marymount,_Singapore",
+      "https://en.wikipedia.org/wiki/MacRitchie_Reservoir",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "caldecott",
+    "origin": "After Caldecott Hill, named for Sir Andrew Caldecott, who served in Malaya for nearly three decades and governed Hong Kong. Its working name was Thomson.",
+    "hook": "Two lines meet here among hospitals and schools. Hikers know it for MacRitchie.",
+    "see": [
+      {
+        "name": "MacRitchie Reservoir Park",
+        "note": "The boardwalks along the southern edge of the reservoir are within reach on foot.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Toa Payoh West Market and Food Centre",
+        "note": "Block 127, on Toa Payoh Lorong 1."
+      }
+    ],
+    "design": "The Cartography of Memories, by Hazel Lim, maps the area using the written recollections of some 100 residents and friends.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Caldecott_MRT_station",
+      "https://en.wikipedia.org/wiki/Caldecott_Hill",
+      "https://en.wikipedia.org/wiki/MacRitchie_Reservoir",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "botanic-gardens",
+    "origin": "After the gardens, founded on this site in 1859. The station was going to be called Adam, for the road, until a public poll in 2005.",
+    "hook": "Step out into the only tropical garden on the UNESCO World Heritage list.",
+    "see": [
+      {
+        "name": "Singapore Botanic Gardens",
+        "note": "Early research here on tapping rubber trees helped start a regional industry. This is the quieter, northern end.",
+        "free": true
+      },
+      {
+        "name": "Jacob Ballas Children's Garden",
+        "note": "A garden made for children, at this end of the grounds. NParks calls it the first of its kind in Asia.",
+        "free": true
+      },
+      {
+        "name": "Centre for Ethnobotany",
+        "note": "A small museum on how people in the region use plants.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Adam Road Food Centre",
+        "note": "Three minutes from the station, by the junction."
+      }
+    ],
+    "design": "A long paper-cut mural of water plants and animals gives the platform its underwater garden theme.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Botanic_Gardens_MRT_station",
+      "https://en.wikipedia.org/wiki/Singapore_Botanic_Gardens",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "farrer-road",
+    "origin": "Named after the same R. J. Farrer as Farrer Park. An attempt to rename the road in 1952, to end the confusion, failed.",
+    "hook": "Not Farrer Park. If you meant to be here, the market is good and the gardens are close.",
+    "see": [
+      {
+        "name": "Gallop Extension, Singapore Botanic Gardens",
+        "note": "The newer western side of the gardens, with a gallery of botanical art and a forest discovery centre in old houses.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Empress Road Market and Food Centre",
+        "note": "A compact market and food centre near the exits."
+      }
+    ],
+    "design": "Art Lineage is credited to Erzan Adam, but its lines were drawn by 300 people from the neighbourhood.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Farrer_Road_MRT_station",
+      "https://en.wikipedia.org/wiki/Farrer_Park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "holland-village",
+    "origin": "After Holland Road, said to honour Hugh Holland, an architect and amateur actor. There is hardly any official record of him.",
+    "hook": "Possibly named after an amateur actor. Still a pleasant place to sit down.",
+    "see": [
+      {
+        "name": "Holland Village Park",
+        "note": "A small green beside the shops.",
+        "free": true
+      },
+      {
+        "name": "Holland Road Shopping Centre",
+        "note": "One of the main shopping buildings in the village.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Holland Village Market and Food Centre",
+        "note": "In the middle of the village, about a minute from the station."
+      },
+      {
+        "name": "Holland Drive Market and Food Centre",
+        "note": "A short walk into the housing estate, and calmer."
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Holland_Village_MRT_station",
+      "https://en.wikipedia.org/wiki/Holland_Village,_Singapore",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "one-north",
+    "origin": "Singapore lies one degree north of the equator. The name is usually written in lower case.",
+    "hook": "A business park named after a latitude. Good buildings, best seen on a weekday.",
+    "see": [
+      {
+        "name": "Fusionopolis One",
+        "note": "Research towers by Kisho Kurokawa, directly above the station.",
+        "free": true
+      },
+      {
+        "name": "one-north Park",
+        "note": "A chain of small parks linking the research campuses. One section is closed for works until March 2027.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://en.wikipedia.org/wiki/one-north_MRT_station",
+      "https://en.wikipedia.org/wiki/One-north",
+      "https://en.wikipedia.org/wiki/Fusionopolis",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/one-north-park"
+    ]
+  },
+  {
+    "id": "kent-ridge",
+    "origin": "The ridge was renamed in 1954 to mark a visit by the Duchess of Kent and her son two years earlier. Before that it was Pasir Panjang Ridge.",
+    "hook": "Hospital above, university next door, and a natural history museum a shuttle ride away.",
+    "see": [
+      {
+        "name": "Lee Kong Chian Natural History Museum",
+        "note": "The university's natural history museum, heir to a collection begun in 1849. Take the campus shuttle bus.",
+        "indoor": true
+      },
+      {
+        "name": "Kent Ridge Park",
+        "note": "Hillside trails and a canopy walk, where one of the last battles for Singapore was fought in 1942.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "design": "Poetry Mix-Up was built to turn commuters' text messages into poems on a screen.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Kent_Ridge_MRT_station",
+      "https://en.wikipedia.org/wiki/Kent_Ridge",
+      "https://en.wikipedia.org/wiki/Lee_Kong_Chian_Natural_History_Museum",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/kent-ridge-park"
+    ]
+  },
+  {
+    "id": "haw-par-villa",
+    "origin": "From the brothers who built the villa here in the 1930s, Aw Boon Haw and Aw Boon Par of Tiger Balm. Haw means tiger and Par means leopard.",
+    "hook": "The Ten Courts of Hell, by the makers of a muscle rub.",
+    "see": [
+      {
+        "name": "Hell's Museum",
+        "note": "A museum of death and the afterlife that includes the Ten Courts of Hell. It stayed open when repairs began in the park.",
+        "indoor": true
+      },
+      {
+        "name": "Haw Par Villa",
+        "note": "More than 1,000 statues from Chinese legend and scripture. Much of the park has been closed for repairs since December 2025, so check before you go."
+      }
+    ],
+    "eat": [],
+    "design": "Eroclamation, by Tan Wee Lit, is an invented black-and-white villa made of western Singapore's landmarks.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Haw_Par_Villa_MRT_station",
+      "https://en.wikipedia.org/wiki/Haw_Par_Villa",
+      "https://www.stb.gov.sg/about-stb/media-publications/media-centre/haw-par-villa-to-partially-close-temporarily-for-maintenance-works-/"
+    ]
+  },
+  {
+    "id": "pasir-panjang",
+    "origin": "Malay for long sand. The beach has since gone under reclaimed land.",
+    "hook": "A long beach with no beach. The food centre and the war history remain.",
+    "see": [
+      {
+        "name": "Reflections at Bukit Chandu",
+        "note": "A Second World War centre in a black-and-white bungalow, near the site of the Battle of Pasir Panjang.",
+        "indoor": true
+      },
+      {
+        "name": "Pasir Panjang Park",
+        "note": "Marks where the shoreline used to run, with a sand-coloured path and restored coastal plants.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Pasir Panjang Food Centre",
+        "note": "One minute from the station."
+      }
+    ],
+    "design": "The lift shaft shows Lieutenant Adnan Saidi, hero of the last-stand battle nearby, as if on a film poster.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Pasir_Panjang_MRT_station",
+      "https://en.wikipedia.org/wiki/Reflections_at_Bukit_Chandu",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/pasir-panjang-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "labrador-park",
+    "origin": "After Labrador Park, the coastal reserve at the end of the road.",
+    "hook": "Gun emplacements, a sea cliff and an old barracks full of galleries.",
+    "see": [
+      {
+        "name": "Labrador Nature Reserve",
+        "note": "The only rocky sea cliff on the mainland open to the public, with British wartime relics. The Berlayar Creek boardwalk is closed until March 2027.",
+        "free": true
+      },
+      {
+        "name": "Gillman Barracks",
+        "note": "A 1936 British army camp that became a cluster of art galleries. It is earmarked for housing, so see it soon.",
+        "free": true
+      },
+      {
+        "name": "HortPark",
+        "note": "A gardening park that connects to the Southern Ridges trail.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Telok Blangah Food Centre",
+        "note": "Block 79, Telok Blangah Drive."
+      }
+    ],
+    "design": "Heman Chong's circles on the lift shaft came from a microscopic view of a rock from the park.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Labrador_Park_MRT_station",
+      "https://en.wikipedia.org/wiki/Labrador_Nature_Reserve",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/labrador-nature-reserve",
+      "https://en.wikipedia.org/wiki/Gillman_Barracks",
+      "https://mothership.sg/2026/07/hdb-redevelop-gillman-barracks-sunset-way/",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/hortpark",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "telok-blangah",
+    "origin": "Telok is Malay for bay, and blangah is usually taken to mean a cooking pot, after the shape of the bay.",
+    "hook": "Cooking Pot Bay, with a wave-shaped bridge up the hill.",
+    "see": [
+      {
+        "name": "Henderson Waves",
+        "note": "Singapore's highest pedestrian bridge, with curved timber ribs lit up at night. It is an uphill walk.",
+        "free": true
+      },
+      {
+        "name": "Telok Blangah Hill Park",
+        "note": "The hilltop park at one end of the bridge, part of the Southern Ridges.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Telok Blangah Food Centre",
+        "note": "Block 79, Telok Blangah Drive."
+      }
+    ],
+    "design": "The lift shaft carries Michael Lee's concept map for an imaginary Museum of Cooking Pot Bay.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Telok_Blangah_MRT_station",
+      "https://en.wikipedia.org/wiki/Telok_Blangah",
+      "https://en.wikipedia.org/wiki/Henderson_Waves",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/telok-blangah-hill-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "keppel",
+    "origin": "After Keppel Harbour, named for Captain Henry Keppel, the naval officer credited with finding the deep, sheltered anchorage.",
+    "hook": "Opened in July 2026, mostly for a waterfront that is not built yet.",
+    "see": [
+      {
+        "name": "Singapore Art Museum at Tanjong Pagar Distripark",
+        "note": "Contemporary art in a working port warehouse. Cantonment, one stop on, is closer.",
+        "indoor": true
+      }
+    ],
+    "eat": [],
+    "design": "There is a bicycle park underground, with 312 spaces.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Keppel_MRT_station",
+      "https://landtransportguru.net/keppel-station/",
+      "https://en.wikipedia.org/wiki/Singapore_Art_Museum"
+    ]
+  },
+  {
+    "id": "cantonment",
+    "origin": "A cantonment is a troop lodging. Raffles set the area aside in 1819 for the East India Company's Indian soldiers.",
+    "hook": "A new station tucked under a grand old one that lost its last train in 2011.",
+    "see": [
+      {
+        "name": "Former Tanjong Pagar Railway Station",
+        "note": "A 1932 Art Deco terminus with four marble figures on its front. The building is still being restored, so this is a look from outside.",
+        "free": true
+      },
+      {
+        "name": "Singapore Art Museum at Tanjong Pagar Distripark",
+        "note": "Contemporary art in a port warehouse, now the museum's permanent home.",
+        "indoor": true
+      },
+      {
+        "name": "NUS Baba House",
+        "note": "A restored Peranakan terrace house on Neil Road. Check visiting arrangements first.",
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Tanjong Pagar Plaza Market and Food Centre",
+        "note": "Block 6, a walk towards the city."
+      }
+    ],
+    "design": "A curved ceiling, murals and an analogue platform clock echo the railway station above.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Cantonment_MRT_station",
+      "https://roots.gov.sg/Collection-Landing/listing/1187069",
+      "https://www.roots.gov.sg/places/places-landing/places/national-monuments/former-tanjong-pagar-railway-station",
+      "https://en.wikipedia.org/wiki/Singapore_Art_Museum",
+      "https://en.wikipedia.org/wiki/Baba_House",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "prince-edward-road",
+    "origin": "After the road nearby. In a public vote in 2018 it beat Palmer Road and Parsi Road.",
+    "hook": "A saint's tomb and a Hakka temple, overlooked by the financial district.",
+    "see": [
+      {
+        "name": "Keramat Habib Noh and Masjid Haji Muhammad Salleh",
+        "note": "The hillside tomb of a revered Muslim mystic who died in 1866, with a mosque from 1903 below it. The tomb closed for renovation in 2024, so check that it is open.",
+        "free": true
+      },
+      {
+        "name": "Hock Teck See Temple",
+        "note": "Said to date from 1844 and believed to be the oldest Hakka temple in Singapore."
+      }
+    ],
+    "eat": [
+      {
+        "name": "Tanjong Pagar Plaza Market and Food Centre",
+        "note": "Block 6, about ten minutes on foot."
+      },
+      {
+        "name": "Amoy Street Food Centre",
+        "note": "A little further on, towards Telok Ayer."
+      }
+    ],
+    "design": "Doppler, by Gerald Leow, runs steel spirals down a corridor, after sound waves and ships' propellers.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Prince_Edward_Road_MRT_station",
+      "https://landtransportguru.net/prince-edward-road-station/",
+      "https://www.roots.gov.sg/places/places-landing/places/surveyed-sites/masjid-haji-muhammad-salleh-and-keramat-habib-noh",
+      "https://www.roots.gov.sg/places/places-landing/places/surveyed-sites/hock-teck-see-temple",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "south-view",
+    "origin": "After South View Primary School nearby.",
+    "hook": "Named after a primary school, not a view. Useful for the library and the market.",
+    "see": [
+      {
+        "name": "Uttamayanmuni Buddhist Temple",
+        "note": "A Buddhist temple a few minutes from the station."
+      },
+      {
+        "name": "Choa Chu Kang Public Library",
+        "note": "A public library in the town centre, a short walk away.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Keat Hong Market and Food Centre",
+        "note": "A neighbourhood market and food centre."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/south-view-station/",
+      "https://en.wikipedia.org/wiki/Bukit_Panjang_LRT_line",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "keat-hong",
+    "origin": "After Keat Hong Camp, an army base where many national servicemen collected their first uniform and boots.",
+    "hook": "The army camp has gone. Small military vehicles still hold the playground.",
+    "see": [
+      {
+        "name": "Keat Hong Garden",
+        "note": "A playground of miniature military vehicles, in memory of the camp.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/keat-hong-station/",
+      "https://www.sg101.gov.sg/resources/archives/choa-chu-kang/",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "teck-whye",
+    "origin": "After the surrounding Teck Whye estate.",
+    "hook": "People live here and go home here. That is the whole pitch.",
+    "see": [
+      {
+        "name": "Chua Chu Kang Combined Temple",
+        "note": "Several temples sharing one compound, a common arrangement in Singapore's new towns."
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/teck-whye-station/",
+      "https://en.wikipedia.org/wiki/Bukit_Panjang_LRT_line",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "phoenix",
+    "origin": "After Phoenix Heights, the private estate across the road.",
+    "hook": "It rises from nothing in particular, but a canal-side path starts nearby.",
+    "see": [
+      {
+        "name": "Pang Sua Park Connector",
+        "note": "A walking and cycling path beside the canal, good for birds.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/phoenix-station/",
+      "https://en.wikipedia.org/wiki/Bukit_Panjang_LRT_line",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "bukit-panjang",
+    "origin": "Malay for long hill, after the low ridge that runs south to Bukit Timah. Planners tried to call the new town Zhenghua, and residents complained until they stopped.",
+    "hook": "A town that fought to keep its Malay name, with a forest on its doorstep.",
+    "see": [
+      {
+        "name": "Pang Sua Park Connector",
+        "note": "A canal-side path that starts near the station.",
+        "free": true
+      },
+      {
+        "name": "Bukit Panjang Public Library",
+        "note": "In the mall beside the station.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Senja Hawker Centre",
+        "note": "A newer hawker centre on the Senja side of town."
+      }
+    ],
+    "design": "John Clang's platform artwork stretches a row of flats into long hills, with two giant boys peeking round them.",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bukit_Panjang_MRT/LRT_station",
+      "https://en.wikipedia.org/wiki/Bukit_Panjang",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "petir",
+    "origin": "After Petir Road. Petir is Malay for lightning, or thunder.",
+    "hook": "The most dramatic name on a very gentle line.",
+    "see": [
+      {
+        "name": "Petir Park",
+        "note": "A neighbourhood park a few minutes from the station.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Bukit Panjang Hawker Centre",
+        "note": "A walk away, and closer still from Pending or Bangkit."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/petir-station/",
+      "https://en.wiktionary.org/wiki/petir",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "pending",
+    "origin": "After Pending Road. In Malay a pending is an ornamental belt buckle, so nobody is waiting for anything.",
+    "hook": "Next stop, Pending. It means belt buckle, and there is a hawker centre.",
+    "see": [
+      {
+        "name": "Masjid Al-Iman",
+        "note": "The neighbourhood mosque, a few minutes from the station."
+      }
+    ],
+    "eat": [
+      {
+        "name": "Bukit Panjang Hawker Centre",
+        "note": "A hawker centre and market three minutes away."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/pending-station/",
+      "https://en.wiktionary.org/wiki/pending",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "bangkit",
+    "origin": "After Bangkit Road. Bangkit is Malay for rise.",
+    "hook": "The name tells you to get up. The nature park gives you a reason.",
+    "see": [
+      {
+        "name": "Zhenghua Nature Park",
+        "note": "A 2.5 km strip of green leading towards Bukit Timah Nature Reserve, with an entrance on Bangkit Road.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Bukit Panjang Hawker Centre",
+        "note": "A hawker centre and market four minutes away."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/bangkit-station/",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/zhenghua-nature-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "fajar",
+    "origin": "After Fajar Road. Fajar is Malay for dawn, and dusk is three stops on, at Senja.",
+    "hook": "Dawn, on a loop that also has a dusk.",
+    "see": [
+      {
+        "name": "Zhenghua Nature Park",
+        "note": "More than 30 species of birds have been spotted along this green corridor.",
+        "free": true
+      },
+      {
+        "name": "Chi Hock Keng Temple",
+        "note": "A neighbourhood temple close to the station."
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/fajar-station/",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/zhenghua-nature-park",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "segar",
+    "origin": "After Segar Road. Segar is Malay for fresh.",
+    "hook": "Fresh by name, and the air improves as you reach the trees.",
+    "see": [
+      {
+        "name": "Zhenghua Nature Park",
+        "note": "One of its three main entrances is on Segar Road.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/segar-station/",
+      "https://en.wiktionary.org/wiki/segar",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/zhenghua-nature-park"
+    ]
+  },
+  {
+    "id": "jelapang",
+    "origin": "After Jelapang Road. A jelapang is a rice barn, or a region that feeds others.",
+    "hook": "Named after a rice barn, with a hawker centre near enough to keep the promise.",
+    "see": [
+      {
+        "name": "Bukit Panjang Neighbourhood Park",
+        "note": "An everyday park in the middle of the estate.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Senja Hawker Centre",
+        "note": "About five minutes away on Senja Close."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/jelapang-station/",
+      "https://en.wiktionary.org/wiki/jelapang",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "senja",
+    "origin": "After Senja Road. Senja is Malay for dusk, the time between sunset and nightfall.",
+    "hook": "Dusk is the right time to come, for a walk beside the canal.",
+    "see": [
+      {
+        "name": "Pang Sua Park Connector",
+        "note": "A canal-side path within a short walk.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Senja Hawker Centre",
+        "note": "A newer hawker centre, a few minutes away."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/senja-station/",
+      "https://en.wiktionary.org/wiki/senja",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "compassvale",
+    "origin": "After the Compassvale estate. Like Anchorvale and Rivervale, it takes up the town's seafaring theme.",
+    "hook": "No compass and no vale, but there is a whale nearby.",
+    "see": [
+      {
+        "name": "Sengkang Sculpture Park",
+        "note": "Sculptures of fishermen, boats and sea creatures among the flats.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/compassvale-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/"
+    ]
+  },
+  {
+    "id": "rumbia",
+    "origin": "After the rumbia, or sago palm, which once grew in the swampy ground here.",
+    "hook": "The swamp and its sago palms have gone. A green and two temples took their place.",
+    "see": [
+      {
+        "name": "Sengkang Combined Temple",
+        "note": "Several Chinese temples under one roof, a few minutes from the station."
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/rumbia-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://en.wiktionary.org/wiki/rumbia",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "bakau",
+    "origin": "Malay for mangrove, a hard, durable timber once used for building piles.",
+    "hook": "Named after the tree that used to hold buildings up.",
+    "see": [
+      {
+        "name": "Arulmigu Velmurugan Gnana Muneeswarar Temple",
+        "note": "A Hindu temple a few minutes from the station."
+      },
+      {
+        "name": "Sungei Serangoon Park",
+        "note": "Riverside green at the eastern edge of town.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/bakau-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "kangkar",
+    "origin": "Teochew for foot of the port. This was the name of the fishing village by Sungei Serangoon, before Sengkang.",
+    "hook": "The fish market here handled 40 tonnes a day until 1984. Now it is very quiet.",
+    "see": [
+      {
+        "name": "Sungei Serangoon Park",
+        "note": "A riverside walk close to where the fishing boats once came in.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/kangkar-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "ranggung",
+    "origin": "Shares its name with the ranggong, a bird once common along the river. The same bird may be behind the name Serangoon.",
+    "hook": "Named after a river bird. The bird has moved on, and a butterfly garden has moved in.",
+    "see": [
+      {
+        "name": "Butterfly Garden, Compassvale Lane Park",
+        "note": "A small planted corner two minutes from the station.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Buangkok Hawker Centre",
+        "note": "A short walk south, by Buangkok station."
+      }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Serangoon",
+      "https://en.wikipedia.org/wiki/Sengkang_LRT_line",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "cheng-lim",
+    "origin": "After Goh Cheng Lim, a businessman and ship owner. Six farm roads here, the Cheng Lim Farmways, carried his name until they were cleared.",
+    "hook": "A ship owner lent his name to the farms, and the farms lent it to the station.",
+    "see": [
+      {
+        "name": "Sengkang Sculpture Park",
+        "note": "Fishermen, boats and a whale, placed among the flats.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Anchorvale Village Hawker Centre",
+        "note": "Closer to Farmway, one stop along."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/cheng-lim-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "farmway",
+    "origin": "A farmway was a road leading to farms, and there were six of them here. The farms went, and the word stayed.",
+    "hook": "No farms left, but a wetland that floats and a hawker centre by the station.",
+    "see": [
+      {
+        "name": "Sengkang Floating Wetland",
+        "note": "A planted wetland on the reservoir, crossed by boardwalk between the sports centre and the park.",
+        "free": true
+      },
+      {
+        "name": "Sengkang Riverside Park",
+        "note": "A 21-hectare park along Sungei Punggol with its own constructed wetland.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Anchorvale Village Hawker Centre",
+        "note": "Opened in 2024, right by the station."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/farmway-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/sengkang-riverside-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "kupang",
+    "origin": "Malay for mussel. Gathering and shelling them was once a living for villagers along this coast.",
+    "hook": "Named after a mussel, and the last station on the line to open its doors.",
+    "see": [
+      {
+        "name": "Sengkang Riverside Park",
+        "note": "Look for herons and kingfishers from the bridge over the river.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/kupang-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://en.wiktionary.org/wiki/kupang",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/sengkang-riverside-park",
+      "https://en.wikipedia.org/wiki/Sengkang_LRT_line"
+    ]
+  },
+  {
+    "id": "thanggam",
+    "origin": "After Lorong Tanggam nearby. Thanggam is Tamil for gold.",
+    "hook": "Tamil for gold. Cross the bridge to Jalan Kayu, a road once called Air Base Road.",
+    "see": [
+      {
+        "name": "Jalan Kayu",
+        "note": "Built in 1928 to serve the RAF base at Seletar. Kayu is Malay for wood, and one theory links it to an engineer named Wood.",
+        "free": true
+      },
+      {
+        "name": "Fernvale Park",
+        "note": "A neighbourhood park beside the station.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/thanggam-station/",
+      "https://en.wikipedia.org/wiki/Sengkang_LRT_line",
+      "https://en.wikipedia.org/wiki/Jalan_Kayu",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "fernvale",
+    "origin": "After Fernvale Road and the estate around it, one of Sengkang's newer neighbourhoods.",
+    "hook": "Dinner, wet market, badminton and childcare, all stacked in one building.",
+    "see": [
+      {
+        "name": "Fernvale Community Club",
+        "note": "A five-storey complex with a hawker centre, market, sports courts and jogging track.",
+        "free": true,
+        "indoor": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Fernvale Hawker Centre & Market",
+        "note": "About a minute from the station."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/fernvale-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "layar",
+    "origin": "Malay for sail, in keeping with the town's seafaring theme.",
+    "hook": "Named after a sail, in a town that has traded boats for trains.",
+    "see": [
+      {
+        "name": "Sengkang Depot, from the train",
+        "note": "Look out between Layar and Tongkang to see where these trains sleep."
+      }
+    ],
+    "eat": [
+      {
+        "name": "Fernvale Hawker Centre & Market",
+        "note": "A few minutes on foot."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/layar-station/",
+      "https://en.wikipedia.org/wiki/Punggol_LRT_line",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "tongkang",
+    "origin": "A tongkang was a light cargo boat used on Singapore's rivers.",
+    "hook": "A cargo boat by name. The nearest thing to a harbour is the train depot.",
+    "see": [
+      {
+        "name": "Sengkang Depot, from the train",
+        "note": "The viaduct passes the yard where North East Line and LRT trains are kept."
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/tongkang-station/",
+      "https://en.wikipedia.org/wiki/Punggol_LRT_line"
+    ]
+  },
+  {
+    "id": "renjong",
+    "origin": "From the vanished Lorong Renjong. The word is given as Malay for tall, or to raise.",
+    "hook": "A village lane was erased and its name was put on a viaduct.",
+    "see": [
+      {
+        "name": "Compassvale Ancilla Park",
+        "note": "A neighbourhood park a few minutes away.",
+        "free": true
+      },
+      {
+        "name": "Masjid Al-Mawaddah",
+        "note": "The neighbourhood mosque, towards Buangkok."
+      }
+    ],
+    "eat": [
+      {
+        "name": "Buangkok Hawker Centre",
+        "note": "A short walk, by Buangkok station."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/renjong-station/",
+      "https://biblioasia.nlb.gov.sg/all-sections/vol-22-issue-2-jul-sep-2026-sengkang-from-fisheries-port-to-integrated-town/",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "cove",
+    "origin": "After the Punggol Cove Residents' Committee.",
+    "hook": "A station named after a committee. There is no cove.",
+    "see": [
+      {
+        "name": "Masjid Al-Islah",
+        "note": "The only mosque in Punggol, built in 2015."
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/cove-station/",
+      "https://en.wikipedia.org/wiki/Masjid_Al-Islah"
+    ]
+  },
+  {
+    "id": "meridian",
+    "origin": "After the Meridian Residents' Committee, not a line of longitude.",
+    "hook": "Named after a residents' committee, which is more modest than it sounds.",
+    "see": [
+      {
+        "name": "Meridian Park",
+        "note": "A neighbourhood park two minutes from the station.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/meridian-station/",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "coral-edge",
+    "origin": "After the cluster of flats beside it.",
+    "hook": "No coral, some edge. The neighbourhood market is next door.",
+    "see": [
+      {
+        "name": "Punggol Joint Temple",
+        "note": "Several Chinese temples sharing one building, a few minutes away."
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/coral-edge-station/",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "riviera",
+    "origin": "Chosen to fit Punggol's seaside theme.",
+    "hook": "Not the French one. This riviera has a river path and a joint temple.",
+    "see": [
+      {
+        "name": "Punggol Promenade Riverside Park",
+        "note": "A path along Sungei Serangoon for walking and cycling.",
+        "free": true
+      },
+      {
+        "name": "Punggol Joint Temple",
+        "note": "Several Chinese temples sharing one building."
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Riviera_LRT_station",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "kadaloor",
+    "origin": "Tamil for seaside town.",
+    "hook": "The name promises the sea. The waterway is nearer.",
+    "see": [
+      {
+        "name": "My Waterway@Punggol",
+        "note": "The eastern stretch of Punggol's man-made waterway, a few minutes north.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/kadaloor-station/",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "oasis",
+    "origin": "Matches the Oasis Terraces neighbourhood centre beside it. The station stayed shut until 2007, two years after its neighbours.",
+    "hook": "Residents had to ask for this one. It opened two years after its neighbours.",
+    "see": [
+      {
+        "name": "My Waterway@Punggol",
+        "note": "The path along the water is about four minutes away.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/oasis-station/",
+      "https://en.wikipedia.org/wiki/Punggol_LRT_line",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "damai",
+    "origin": "A Malay word for peace.",
+    "hook": "It means peace, and it stayed silent until 2011.",
+    "see": [
+      {
+        "name": "Fo Guang Shan (Singapore)",
+        "note": "The Singapore temple of a Buddhist order, towards the waterway."
+      }
+    ],
+    "eat": [
+      {
+        "name": "One Punggol Hawker Centre",
+        "note": "A walk away, beside Sam Kee station."
+      }
+    ],
+    "sources": [
+      "https://en.wiktionary.org/wiki/damai",
+      "https://en.wikipedia.org/wiki/Punggol_LRT_line",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "sam-kee",
+    "origin": "After a former village in the area.",
+    "hook": "Step off into a hawker centre, a library and a waterway, in that order.",
+    "see": [
+      {
+        "name": "Punggol Regional Library",
+        "note": "Linked to the station by a bridge, inside One Punggol.",
+        "free": true,
+        "indoor": true
+      },
+      {
+        "name": "Punggol Waterway Park",
+        "note": "Footbridges and paths along the waterway, beside the station.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "One Punggol Hawker Centre",
+        "note": "Two minutes from the station."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/sam-kee-station/",
+      "https://en.wikipedia.org/wiki/Punggol_Library",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/punggol-waterway-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "teck-lee",
+    "origin": "After Lim Teck Lee, a businessman with ties to the area.",
+    "hook": "Built by 2004, opened in 2024. Trains passed it for years without stopping.",
+    "see": [
+      {
+        "name": "Punggol Heritage Trail",
+        "note": "Traces the old Punggol Road through the digital district.",
+        "free": true
+      },
+      {
+        "name": "Punggol Waterway Park",
+        "note": "The waterway is a short walk south.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Punggol Coast Hawker Centre",
+        "note": "Five minutes away, in the Punggol Digital District."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/teck-lee-station/",
+      "https://en.wikipedia.org/wiki/Teck_Lee_LRT_station",
+      "https://en.wikipedia.org/wiki/Punggol_Digital_District",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "punggol-point",
+    "origin": "After Punggol Point, the headland where Wak Sumang's fishing village stood until the 1980s.",
+    "hook": "Walk to the jetty end of Singapore and look across at Pulau Ubin.",
+    "see": [
+      {
+        "name": "Punggol Point Park",
+        "note": "A small seaside park with a ship-shaped viewing deck over the Straits of Johor.",
+        "free": true
+      }
+    ],
+    "eat": [
+      {
+        "name": "Punggol Coast Hawker Centre",
+        "note": "A few minutes from the station."
+      }
+    ],
+    "sources": [
+      "https://landtransportguru.net/punggol-point-station/",
+      "https://biblioasia.nlb.gov.sg/vol-19/issue-2/jul-sep-2023/kampong-wak-sumang-punggol/",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/punggol-point-park",
+      "https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view"
+    ]
+  },
+  {
+    "id": "samudera",
+    "origin": "Malay for ocean, with a close relative in Tamil.",
+    "hook": "Ocean, it says, and for once on this line the sea really is close.",
+    "see": [
+      {
+        "name": "Punggol Point Park",
+        "note": "Follow the shore east for views of Pulau Ubin.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/samudera-station/",
+      "https://en.wiktionary.org/wiki/samudera",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/punggol-point-park"
+    ]
+  },
+  {
+    "id": "nibong",
+    "origin": "After the nibong palm, whose trunks held up the stilt houses and fishing platforms of old Punggol.",
+    "hook": "Named after the palm that kept the fishing village above the tide.",
+    "see": [
+      {
+        "name": "Punggol Waterway",
+        "note": "One of its footbridges, Kelong Bridge, copies the stilted platforms that nibong poles once held up.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/nibong-station/",
+      "https://www.nparks.gov.sg/visit/parks/park-detail/punggol-waterway-park"
+    ]
+  },
+  {
+    "id": "sumang",
+    "origin": "After Wak Sumang, a warrior and violinist who founded a fishing village at Punggol Point in the 1800s.",
+    "hook": "Named after a violin-playing warrior who founded a fishing village.",
+    "see": [
+      {
+        "name": "My Waterway@Punggol",
+        "note": "The waterway is a minute away, and Sumang Walk follows the river near Jewel Bridge.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/sumang-station/",
+      "https://biblioasia.nlb.gov.sg/vol-19/issue-2/jul-sep-2023/kampong-wak-sumang-punggol/",
+      "https://www.openstreetmap.org/"
+    ]
+  },
+  {
+    "id": "soo-teck",
+    "origin": "After a primary school that once stood in the area.",
+    "hook": "The school has gone, but a 1902 seaside bungalow survives, inside a condominium.",
+    "see": [
+      {
+        "name": "Matilda House",
+        "note": "Home to the Cashin family for generations, abandoned, conserved, and now a clubhouse. See it from the street.",
+        "free": true
+      }
+    ],
+    "eat": [],
+    "sources": [
+      "https://landtransportguru.net/soo-teck-station/",
+      "https://en.wikipedia.org/wiki/Matilda_House",
+      "https://www.roots.gov.sg/han/neighborhoods/punggol/han-resources-folder/history-of-punggol"
+    ]
+  }
+]

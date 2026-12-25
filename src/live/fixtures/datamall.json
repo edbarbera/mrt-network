@@ -1,0 +1,8 @@
+{
+"source": "Transcribed from the LTA DataMall API User Guide v6.11, sections 2.11, 2.23, 2.24 and Annex C.",
+"normal": {"value": {"Status": 1, "AffectedSegments": [], "Message": []}},
+"disrupted": {"value": {"Status": 2, "AffectedSegments": [{"Line": "NEL", "Direction": "HarbourFront", "Stations": "NE9,NE8,NE7,NE6", "FreePublicBus": "NE9,NE8,NE7,NE6", "FreeMRTShuttle": "NE9,NE8,NE7,NE6", "MRTShuttleDirection": "HarbourFront"}], "Message": [{"Content": "1657hrs : NEL - Additional travelling time of 20 minutes between Boon Keng and Dhoby Ghaut stations towards HarbourFront station due to a signal fault.", "CreatedDate": "2017-12-11 16:57:25"}, {"Content": "1711hrs : NEL - Additional travelling time of 40 minutes between Boon Keng and Dhoby Ghaut stations towards HarbourFront station due to a signal fault. Free bus rides available at designated stops towards HarbourFront station.", "CreatedDate": "2017-12-11 17:11:27"}]}},
+"resumed": {"value": {"Status": 1, "AffectedSegments": [{"Line": "NEL", "Direction": "HarbourFront", "Stations": "", "FreePublicBus": "NE9,NE8,NE7,NE6", "FreeMRTShuttle": "NE9,NE8,NE7,NE6", "MRTShuttleDirection": "HarbourFront"}], "Message": [{"Content": "1714hrs : NEL - Train service resumes. Free bus rides available at designated stops towards HarbourFront station.", "CreatedDate": "2017-12-11 17:14:14"}]}},
+"crowd": {"value": [{"Station": "EW13", "StartTime": "2021-09-15T09:40:00+08:00", "EndTime": "2021-09-15T09:50:00+08:00", "CrowdLevel": "l"}]},
+"lifts": {"value": [{"Line": "NEL", "StationCode": "NE12", "StationName": "Serangoon", "LiftID": "B1L01", "LiftDesc": "Exit B Street level - Concourse"}]}
+}

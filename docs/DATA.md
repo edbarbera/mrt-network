@@ -1,0 +1,79 @@
+# City data contract
+
+A city is a folder, `src/cities/<city>/`, of plain JSON. The engine knows nothing about Singapore.
+
+Rules: never invent a fact. Unknown = omit the field. Every non-obvious claim carries a source URL.
+
+## Station ids
+kebab-case English name, ASCII, apostrophes dropped: `dhoby-ghaut`, `one-north`, `harbourfront`, `haw-par-villa`,
+`macpherson`, `gardens-by-the-bay`. One physical interchange = one station with several stops.
+
+## lines.json: `Line[]`
+```ts
+type Line = {
+  id: string            // "NSL" "EWL" "CGL" "NEL" "CCL" "DTL" "TEL" "BPL" "SKL" "PGL" "JRL" (future) "CRL" (future)
+  name: string; short: string // "North South Line", "NS"
+  color: string         // hex, everyday public colour
+  mode: "mrt" | "lrt"; operator: string
+  opened?: string       // ISO; omitted if not open yet
+  expected?: string     // year or ISO, future lines
+  loop?: boolean
+  branches: string[][]  // ordered station ids; a closed loop repeats its first id at the end
+}
+```
+## stations.json: `Station[]`
+```ts
+type Station = {
+  id: string; name: string
+  names: { zh?: string; ta?: string; ms?: string }
+  lat: number; lng: number
+  stops: { code: string; line: string; opened?: string; expected?: string; // ISO date, or year when only year known
+           level: "underground" | "elevated" | "at-grade" }[]
+  exits: { code: string; lat: number; lng: number }[]
+  depthM?: number       // metres below ground, only when a source states it
+  wiki?: string         // Wikipedia title
+}
+```
+## shapes.json: `Record<"LINE:fromId:toId", [lng, lat][]>`
+Track geometry between consecutive branch stations, in branch order, simplified (~8 m tolerance, 5 decimals).
+
+## ops.json
+```ts
+type Ops = {
+  asOf: string; sources: string[]
+  runMinutes: Record<"LINE:fromId:toId", number>   // in branch order, ride + dwell
+  headways: { line: string; peak: [number, number]; offPeak: [number, number]; source: string }[] // minutes
+  firstLast: Record<stationId, { line: string; towards: string /* station id or label */;
+    first: { weekday?: string; sat?: string; sun?: string }; last: { weekday?: string; sat?: string; sun?: string } }[]>
+  firstLastSource?: string
+  transfers: { station: string; from: string; to: string; minutes: number; note?: string }[]  // line ids
+  fares: { effective: string; source: string; adultCard: { upToKm: number; cents: number }[] }
+}
+```
+## stories/*.json: `Story[]`
+```ts
+type Story = {
+  id: string            // station id
+  origin?: string       // where the NAME comes from, 1-2 sentences, own words
+  hook: string          // one vivid, true sentence: why get off here. max 110 chars
+  see: { name: string; note: string; free?: boolean; indoor?: boolean }[]  // 1-4, within ~15 min walk
+  eat: { name: string; note: string }[]                                    // 0-3 hawker centres / food places
+  design?: string       // station art or architecture, 1 sentence
+  sources: string[]
+}
+```
+## timeline.json: `Milestone[]`, future.json, notices.json
+```ts
+type Milestone = { date: string; title: string; body: string; lines: string[]; stations?: string[]; source: string }
+type Notice = { id: string; title: string; body: string; lines: string[]; stations: string[]; from: string; to: string; source: string }
+```
+
+## Fields added for accuracy
+
+- `lines.json` `apart`: at this station no train runs through between any two neighbours in the same list, so the router adds a change. Used where a spur joins (Promenade) and where LRT loops begin.
+- `lines.json` `shuttle`: some trains from these stations turn back early at quiet times. Shown as a note on the trip.
+- `notices.json` `hours`: `"later"` when trains run later than usual on that service day, `"usual"` when a line is left out. While a `"later"` notice is in force, the app never says a trip is too late.
+- `CityMeta.opensAt`: the minute of the day a new station admits passengers. Until then it counts as shut.
+- `CityMeta.lateNights`: rough extra minutes on announced late nights. Only the drawn trains use it.
+
+First and last trains are answered in `src/lib/services.ts`, which turns every timetable row into the stations its trains call at. Rows past their `validTo` are still used, and the reader is told the times are from before the line was extended. **To do after 26 December 2026:** replace the Downtown and Thomson-East Coast rows with the new timetable.

@@ -1,0 +1,505 @@
+[
+  {
+    "text": "Bencoolen is the deepest station in Singapore: its platforms sit 43 m below the street.",
+    "stations": [
+      "bencoolen"
+    ],
+    "lines": [
+      "DTL"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/downtown_line.html"
+  },
+  {
+    "text": "Bencoolen will lose its depth record. The future King Albert Park interchange will go down 50 m, as deep as a 16-storey block is tall.",
+    "stations": [
+      "bencoolen",
+      "king-albert-park"
+    ],
+    "lines": [
+      "DTL",
+      "CRL"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2025/7/news-releases/construction_begins_on_crl2.html"
+  },
+  {
+    "text": "The longest escalator on the network is at Bras Basah: 41 m, and about a minute from top to bottom.",
+    "stations": [
+      "bras-basah"
+    ],
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bras_Basah_MRT_station"
+  },
+  {
+    "text": "The roof of Bras Basah station is a shallow reflecting pool. Daylight falls through it to the concourse below.",
+    "stations": [
+      "bras-basah"
+    ],
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/circle_line.html"
+  },
+  {
+    "text": "Bras Basah means wet rice in Malay.",
+    "stations": [
+      "bras-basah"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bras_Basah_MRT_station"
+  },
+  {
+    "text": "Bishan is the only MRT station with platforms at ground level.",
+    "stations": [
+      "bishan"
+    ],
+    "lines": [
+      "NSL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bishan_MRT_station"
+  },
+  {
+    "text": "Bishan station stands on a former cemetery. Its name is the Mandarin reading of Peck San, the burial ground that was cleared.",
+    "stations": [
+      "bishan"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bishan_MRT_station"
+  },
+  {
+    "text": "Dhoby Ghaut is named after an open-air laundry: dhoby is a washerman, ghat the steps beside a river.",
+    "stations": [
+      "dhoby-ghaut"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Dhoby_Ghaut_MRT_station"
+  },
+  {
+    "text": "Dhoby Ghaut is the largest station on the network, with five underground levels and three lines.",
+    "stations": [
+      "dhoby-ghaut"
+    ],
+    "lines": [
+      "NSL",
+      "NEL",
+      "CCL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Dhoby_Ghaut_MRT_station"
+  },
+  {
+    "text": "Gul Circle is the tallest elevated station in Singapore, 33 m up, because the tracks must clear a flyover.",
+    "stations": [
+      "gul-circle"
+    ],
+    "lines": [
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Gul_Circle_MRT_station"
+  },
+  {
+    "text": "Gul Circle has two platforms that have never seen a passenger, built for a Tuas South extension that was shelved.",
+    "stations": [
+      "gul-circle"
+    ],
+    "lines": [
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/East%E2%80%93West_Line_(Singapore)"
+  },
+  {
+    "text": "Tuas Link is the only elevated station with its concourse above the platforms. There was no room at street level.",
+    "stations": [
+      "tuas-link"
+    ],
+    "lines": [
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Tuas_Link_MRT_station"
+  },
+  {
+    "text": "The longest gap between two stations is Yio Chu Kang to Khatib, where the train runs at ground level beside Lentor Avenue.",
+    "stations": [
+      "yio-chu-kang",
+      "khatib"
+    ],
+    "lines": [
+      "NSL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North%E2%80%93South_Line_(Singapore)"
+  },
+  {
+    "text": "In 2003 a car crashed through a fence on Lentor Avenue and landed on the tracks. The line stopped for more than three hours.",
+    "stations": [
+      "yio-chu-kang",
+      "khatib"
+    ],
+    "lines": [
+      "NSL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North%E2%80%93South_Line_(Singapore)"
+  },
+  {
+    "text": "The Singapore River was moved aside so the Downtown Line could be dug, then put back where it was.",
+    "stations": [
+      "fort-canning",
+      "chinatown"
+    ],
+    "lines": [
+      "DTL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Fort_Canning_MRT_station"
+  },
+  {
+    "text": "To build Chinatown station, a canal was taken apart and its water sent through four steel pipes, each 300 m long.",
+    "stations": [
+      "chinatown"
+    ],
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Chinatown_MRT_station"
+  },
+  {
+    "text": "Ground freezing was first used on a Singapore rail project at Marina Bay, to tunnel beneath two working lines.",
+    "stations": [
+      "marina-bay"
+    ],
+    "lines": [
+      "TEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Marina_Bay_MRT_station"
+  },
+  {
+    "text": "Builders of Little India station unearthed human skeletons in 1998, some wearing gold jewellery. Who they were is still unknown.",
+    "stations": [
+      "little-india"
+    ],
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Little_India_MRT_station"
+  },
+  {
+    "text": "Little India station was first announced as Kandang Kerbau.",
+    "stations": [
+      "little-india"
+    ],
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Little_India_MRT_station"
+  },
+  {
+    "text": "Eight white cardboard elephants helped open Buangkok. Residents put them up in 2005 to protest at a finished station kept shut.",
+    "stations": [
+      "buangkok"
+    ],
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Buangkok_MRT_station"
+  },
+  {
+    "text": "Buangkok doubles as a shelter for about 7,500 people, with blast protection, decontamination chambers and dry toilets.",
+    "stations": [
+      "buangkok"
+    ],
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Buangkok_MRT_station"
+  },
+  {
+    "text": "Orchard was first announced as Scotts, then became Orchard Boulevard, then plain Orchard.",
+    "stations": [
+      "orchard"
+    ],
+    "lines": [
+      "NSL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Orchard_MRT_station"
+  },
+  {
+    "text": "Bugis was announced as Rochore, then renamed Victoria. It became Bugis in 1986 at the suggestion of the tourism board.",
+    "stations": [
+      "bugis"
+    ],
+    "lines": [
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bugis_MRT_station"
+  },
+  {
+    "text": "Lakeside was first called Corporation. That name returns on a different station when the Jurong Region Line opens.",
+    "stations": [
+      "lakeside"
+    ],
+    "lines": [
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Lakeside_MRT_station"
+  },
+  {
+    "text": "Choa Chu Kang station was first named Bukit Panjang.",
+    "stations": [
+      "choa-chu-kang"
+    ],
+    "lines": [
+      "NSL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Choa_Chu_Kang_MRT/LRT_station"
+  },
+  {
+    "text": "Khatib went by Nee Soon South and Sembawang before it took the name of a nearby river, Sungei Khatib Bongsu.",
+    "stations": [
+      "khatib"
+    ],
+    "lines": [
+      "NSL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Khatib_MRT_station"
+  },
+  {
+    "text": "Promenade was nearly named after a president. Sheares won the public vote but was judged too prestigious for a station.",
+    "stations": [
+      "promenade"
+    ],
+    "lines": [
+      "CCL",
+      "DTL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Promenade_MRT_station"
+  },
+  {
+    "text": "Xilin is the Mandarin spelling of Sek Lim, for Koh Sek Lim, who grew coconuts and pineapples around Changi.",
+    "stations": [
+      "xilin"
+    ],
+    "lines": [
+      "DTL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Xilin_MRT_station"
+  },
+  {
+    "text": "Bedok South has hand-painted posters for films that do not exist, by one of the last billboard painters in Singapore.",
+    "stations": [
+      "bedok-south"
+    ],
+    "lines": [
+      "TEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Bedok_South_MRT_station"
+  },
+  {
+    "text": "Sungei Bedok stacks one line on top of another. TEL trains use the upper platforms, DTL trains the lower ones.",
+    "stations": [
+      "sungei-bedok"
+    ],
+    "lines": [
+      "TEL",
+      "DTL"
+    ],
+    "source": "https://landtransportguru.net/event/tel5-dtl3e-opening/"
+  },
+  {
+    "text": "Cantonment station lies beneath the old Tanjong Pagar Railway Station, a national monument that saw its last train in 2011.",
+    "stations": [
+      "cantonment"
+    ],
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Tanjong_Pagar_railway_station"
+  },
+  {
+    "text": "The old railway platform canopies above Cantonment were carted away in 2017 and rolled back into place in 2024.",
+    "stations": [
+      "cantonment"
+    ],
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Cantonment_MRT_station"
+  },
+  {
+    "text": "The vent shafts at Keppel are blue, yellow and red, inspired by the cable cars.",
+    "stations": [
+      "keppel"
+    ],
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/5/news-releases/circle-line-stage-6-to-open-for-public-preview-on-4-july-2026.html"
+  },
+  {
+    "text": "The North East Line was the first fully automated, driverless underground heavy metro in the world.",
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/north_east_line.html"
+  },
+  {
+    "text": "About 140,000 people rode the North East Line on its first day, 20 June 2003.",
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/North_East_Line"
+  },
+  {
+    "text": "A Circle Line train weighs about 118 tonnes, which LTA works out as 15 adult Asian elephants.",
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/circle_line.html"
+  },
+  {
+    "text": "The Circle Line depot hides the tallest underground automated warehouse in Singapore, 23 m high.",
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Circle_Line_(Singapore)"
+  },
+  {
+    "text": "Circle Line stations were named by public poll, the first time Singaporeans were invited to choose.",
+    "lines": [
+      "CCL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Circle_Line_(Singapore)"
+  },
+  {
+    "text": "The first MRT map gave each direction its own colour: a line was red going south and yellow going north.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "In 1987 an adult fare ran from 50 cents to $1.10. The ticket machines took coins only.",
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "Until the early 1990s, train captains announced every station themselves.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "Mandarin announcements were added to North South and East West trains in October 2012, and removed by December.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "The sculpture under the old Orchard dome was taken down when the mall was built. A larger version now hangs at Marina Bay.",
+    "stations": [
+      "marina-bay",
+      "orchard"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Marina_Bay_MRT_station"
+  },
+  {
+    "text": "Commuters, the artwork at Outram Park, is a set of 69 surreal figures engraved to show what passengers are thinking.",
+    "stations": [
+      "outram-park"
+    ],
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Outram_Park_MRT_station"
+  },
+  {
+    "text": "The platform floors at Chinatown carry Chinese calligraphy by Tan Swie Hian.",
+    "stations": [
+      "chinatown"
+    ],
+    "lines": [
+      "NEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Chinatown_MRT_station"
+  },
+  {
+    "text": "Canberra station is shaped like a ship, a nod to the British naval base that once stood in Sembawang.",
+    "stations": [
+      "canberra"
+    ],
+    "lines": [
+      "NSL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Art_and_architecture_on_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "Eunos has a Minangkabau-style roof, unlike the caterpillar-like domes along the rest of the eastern line.",
+    "stations": [
+      "eunos"
+    ],
+    "lines": [
+      "EWL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Art_and_architecture_on_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "The titanium roof at Expo keeps the platform up to four degrees cooler than the air around it.",
+    "stations": [
+      "expo"
+    ],
+    "lines": [
+      "CGL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Art_and_architecture_on_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "The botanical art at Napier is adapted from drawings by the de Alwis brothers, made for the Botanic Gardens over a century ago.",
+    "stations": [
+      "napier"
+    ],
+    "lines": [
+      "TEL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Napier_MRT_station"
+  },
+  {
+    "text": "Hume station has isometric art inspired by the games SimCity and The Sims. It shows the Former Ford Factory.",
+    "stations": [
+      "hume"
+    ],
+    "lines": [
+      "DTL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/Hume_MRT_station"
+  },
+  {
+    "text": "Trains glide through finished stations that have never opened. Mount Pleasant and Marina South have been waiting since 2022.",
+    "stations": [
+      "mount-pleasant",
+      "marina-south"
+    ],
+    "lines": [
+      "TEL"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/thomson_east_coast_line.html"
+  },
+  {
+    "text": "The new RTS Link station at Woodlands North is about ten times the size of a typical MRT station.",
+    "stations": [
+      "woodlands-north"
+    ],
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/12/news-releases/factsheet--rts-link-woodlands-north-station-media-preview.html"
+  },
+  {
+    "text": "Changi Airport had no rail link for almost 21 years. The train arrived in February 2002.",
+    "stations": [
+      "changi-airport"
+    ],
+    "lines": [
+      "CGL"
+    ],
+    "source": "https://en.wikipedia.org/wiki/History_of_the_Mass_Rapid_Transit_(Singapore)"
+  },
+  {
+    "text": "The network has more than 300 artworks across 80 stations, the largest public art programme in Singapore.",
+    "source": "https://en.wikipedia.org/wiki/Mass_Rapid_Transit_(Singapore)"
+  }
+]

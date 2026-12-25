@@ -1,0 +1,22 @@
+import "server-only";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Fact, Future, Line, Milestone, Notice, Station, Story } from "@/lib/types";
+
+/** Words live on the server: pages ship the text they show and nothing more. */
+const cache = new Map<string, unknown>();
+function read<T>(city: string, file: string): T {
+  const p = join(process.cwd(), "src/cities", city, file);
+  if (process.env.NODE_ENV !== "production") return JSON.parse(readFileSync(p, "utf8"));
+  if (!cache.has(p)) cache.set(p, JSON.parse(readFileSync(p, "utf8")));
+  return cache.get(p) as T;
+}
+export const stations = (c: string) => read<Station[]>(c, "stations.json");
+export const lines = (c: string) => read<Line[]>(c, "lines.json");
+export const timeline = (c: string) => read<Milestone[]>(c, "timeline.json");
+export const future = (c: string) => read<Future[]>(c, "future.json");
+export const notices = (c: string) => read<Notice[]>(c, "notices.json");
+export const facts = (c: string) => read<Fact[]>(c, "facts.json");
+export function stories(c: string): Story[] {
+  return readdirSync(join(process.cwd(), "src/cities", c, "stories")).filter((f) => f.endsWith(".json")).flatMap((f) => { try { return read<Story[]>(c, `stories/${f}`); } catch { return []; } });
+}

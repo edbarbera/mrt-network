@@ -1,0 +1,162 @@
+[
+  {
+    "id": "xmas-eve-2026-smrt",
+    "title": "Christmas Eve: later trains on SMRT lines",
+    "body": "Last trains leave Orchard at 1.15am for Jurong East and Marina South Pier, and City Hall at 1.22am for Pasir Ris and Tuas Link. The Circle and Thomson-East Coast lines also run later. No extension for the Bukit Panjang LRT or the Changi Airport branch.",
+    "lines": [
+      "NSL",
+      "EWL",
+      "CCL",
+      "TEL"
+    ],
+    "stations": [],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "source": "https://www.smrt.com.sg/news-publications/newsroom/service-announcements/last-bus-train-timings-extension-for-christmas-eve-and-new-year%E2%80%99s-eve-2026/",
+    "hours": "later"
+  },
+  {
+    "id": "xmas-eve-2026-sbs",
+    "title": "Christmas Eve: later trains on SBS Transit lines",
+    "body": "The North East Line, Downtown Line and Sengkang-Punggol LRT run about 1 hour 15 minutes later than usual.",
+    "lines": [
+      "NEL",
+      "DTL",
+      "SKL",
+      "PGL"
+    ],
+    "stations": [],
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "source": "https://www.sbstransit.com.sg/news/changes-in-operational-hours-for-train-and-selected-bus-services-on-christmas-eve-and-new-years-eve-1",
+    "hours": "later"
+  },
+  {
+    "id": "nye-2026-nsl-ewl",
+    "title": "New Year's Eve: North South and East West lines",
+    "body": "Last trains leave City Hall at 2.15am for Jurong East, Pasir Ris and Tuas Link, and at 1.55am for Marina South Pier.",
+    "lines": [
+      "NSL",
+      "EWL"
+    ],
+    "stations": [
+      "city-hall"
+    ],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "source": "https://www.smrt.com.sg/news-publications/newsroom/service-announcements/last-bus-train-timings-extension-for-christmas-eve-and-new-year%E2%80%99s-eve-2026/",
+    "hours": "later"
+  },
+  {
+    "id": "nye-2026-ccl",
+    "title": "New Year's Eve: Circle Line",
+    "body": "Last trains leave Dhoby Ghaut at 2.03am for Caldecott, and Marina Bay at 2.08am (anti-clockwise, for Caldecott) and 2.13am (clockwise, for Botanic Gardens).",
+    "lines": [
+      "CCL"
+    ],
+    "stations": [
+      "dhoby-ghaut",
+      "marina-bay"
+    ],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "source": "https://www.smrt.com.sg/news-publications/newsroom/service-announcements/last-bus-train-timings-extension-for-christmas-eve-and-new-year%E2%80%99s-eve-2026/",
+    "hours": "later"
+  },
+  {
+    "id": "nye-2026-tel",
+    "title": "New Year's Eve: Thomson-East Coast Line",
+    "body": "Last trains leave Woodlands North at 1.48am and Sungei Bedok at 1.56am, each running the full line.",
+    "lines": [
+      "TEL"
+    ],
+    "stations": [
+      "woodlands-north",
+      "sungei-bedok"
+    ],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "source": "https://www.smrt.com.sg/news-publications/newsroom/service-announcements/last-bus-train-timings-extension-for-christmas-eve-and-new-year%E2%80%99s-eve-2026/",
+    "hours": "later"
+  },
+  {
+    "id": "nye-2026-nel-lrt",
+    "title": "New Year's Eve: North East Line and Sengkang-Punggol LRT",
+    "body": "Last trains leave HarbourFront at 2.16am and Punggol Coast at 1.43am. The last LRT trains leave Sengkang at 2.53am and Punggol at 2.56am.",
+    "lines": [
+      "NEL",
+      "SKL",
+      "PGL"
+    ],
+    "stations": [
+      "harbourfront",
+      "punggol-coast",
+      "sengkang",
+      "punggol"
+    ],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "source": "https://www.sbstransit.com.sg/Uploads/Train%20posters%20-%20Changes%20in%20Operational%20Hours%20for%20Train%20and%20Selected%20Bus%20Services%20on%20Christmas%20Eve%20and%20New%20Year%E2%80%99s%20Eve.pdf",
+    "hours": "later"
+  },
+  {
+    "id": "nye-2026-dtl",
+    "title": "New Year's Eve: Downtown Line",
+    "body": "Last trains leave Bukit Panjang at 2.02am and Sungei Bedok at 1.59am. They pass Bayfront at 2.32am eastbound and 2.42am towards Bukit Panjang.",
+    "lines": [
+      "DTL"
+    ],
+    "stations": [
+      "bukit-panjang",
+      "bayfront",
+      "sungei-bedok"
+    ],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "source": "https://www.sbstransit.com.sg/Uploads/Train%20posters%20-%20Changes%20in%20Operational%20Hours%20for%20Train%20and%20Selected%20Bus%20Services%20on%20Christmas%20Eve%20and%20New%20Year%E2%80%99s%20Eve.pdf",
+    "hours": "later"
+  },
+  {
+    "id": "nye-2026-no-extension",
+    "title": "New Year's Eve: no late trains to the airport or on the Bukit Panjang LRT",
+    "body": "The Changi Airport service and the Bukit Panjang LRT keep their usual hours on 31 December.",
+    "lines": [
+      "CGL",
+      "BPL"
+    ],
+    "stations": [],
+    "from": "2026-12-31",
+    "to": "2026-12-31",
+    "source": "https://www.smrt.com.sg/news-publications/newsroom/service-announcements/last-bus-train-timings-extension-for-christmas-eve-and-new-year%E2%80%99s-eve-2026/",
+    "hours": "usual"
+  },
+  {
+    "id": "bplrt-lifts-2027",
+    "title": "Lift replacement at two LRT stations",
+    "body": "Passenger lifts at the Choa Chu Kang and Bukit Panjang LRT stations are being replaced, with completion due by February 2027. Station posters show alternative routes.",
+    "lines": [
+      "BPL"
+    ],
+    "stations": [
+      "choa-chu-kang",
+      "bukit-panjang"
+    ],
+    "from": "2026-10-15",
+    "to": "2027-02-28",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/10/news-releases/bukit-panjang-lrt-renewal-programme-substantially-completed.html"
+  },
+  {
+    "id": "escalator-refurbishment-2026",
+    "title": "Escalators out of service in turn",
+    "body": "From 17 December 2026, 290 escalators on three lines are being refurbished in stages until 2032, each for about four to five months. At least one up escalator and the lifts stay open inside each station.",
+    "lines": [
+      "NSL",
+      "EWL",
+      "NEL"
+    ],
+    "stations": [],
+    "from": "2026-12-17",
+    "to": "2032-12-31",
+    "source": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/11/news-releases/lta-smrt-sbst-refurbish-over-500-escalators-nsewl-nel-ccl.html"
+  }
+]
