@@ -1,1475 +1,1093 @@
 {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "sources": [
-    "Headways are weekday figures. First/last trains and headways: LTA train map station pages, https://www.lta.gov.sg/map/mrt/index.xml (page dates Jun 2024 to Sep 2026; Circle Line pages dated 10 Jul 2026 or later)",
-    "North East, Downtown, Sengkang and Punggol first/last trains: SBS Transit, https://www.sbstransit.com.sg/first-train-last-train",
-    "Circle Line cross-check, and clockwise times at Bayfront: https://landtransportguru.net/circle-line-6-opening/ (July 2026)",
-    "Run minutes, MRT and Bukit Panjang LRT: derived. Median difference between published last-train times at neighbouring stations (sources above), both directions; whole-minute rounding. Prince Edward Road to Marina Bay and Bukit Panjang to Petir use first trains",
-    "Run minutes, Sengkang and Punggol LRT: SBS Transit travel-time charts, https://www.sbstransit.com.sg/travel-time",
-    "Run minutes, Choa Chu Kang to South View: SimplyGo estimate via https://github.com/Vorld/singapore-gtfs (July 2026)",
+    "Timetable, run minutes and headways: LTA DataMall, GTFSScheduleTrain, under the Singapore Open Data Licence version 1.0. Built by scripts/build-timetable.mjs. Headways are the middle 80% of weekday gaps between trains going the same way: peak 07:30 to 09:30, off-peak 11:00 to 16:00",
     "Transfers: community-measured platform-to-platform walks, not official, excluding waiting, https://docs.google.com/spreadsheets/d/1e-Tuf6rHBFsgsuFN7XqbFL8ec_vdRjQw via https://github.com/Vorld/singapore-gtfs",
-    "Fares: Public Transport Council, Fare Review Exercise 2026, Annex B, https://www.ptc.gov.sg/media-centre/newsroom/fare-review-exercise-2026/",
-    "Not sourced, so omitted: run minutes for Bayshore, Bedok South, Sungei Bedok, Xilin and Expo hops; first/last trains at Bedok South, Sungei Bedok, Xilin and at Choa Chu Kang LRT"
+    "Fares: Public Transport Council, Fare Review Exercise 2026, Annex B, https://www.ptc.gov.sg/media-centre/newsroom/fare-review-exercise-2026/"
   ],
   "runMinutes": {
     "NSL:jurong-east:bukit-batok": 3,
-    "NSL:bukit-batok:bukit-gombak": 2,
-    "NSL:bukit-gombak:choa-chu-kang": 3,
-    "NSL:choa-chu-kang:yew-tee": 3,
-    "NSL:yew-tee:kranji": 5,
-    "NSL:kranji:marsiling": 3,
-    "NSL:marsiling:woodlands": 2.5,
-    "NSL:woodlands:admiralty": 3,
-    "NSL:admiralty:sembawang": 3.5,
-    "NSL:sembawang:canberra": 2,
-    "NSL:canberra:yishun": 2,
+    "NSL:bukit-batok:bukit-gombak": 2.33,
+    "NSL:bukit-gombak:choa-chu-kang": 4.17,
+    "NSL:choa-chu-kang:yew-tee": 2.5,
+    "NSL:yew-tee:kranji": 4.83,
+    "NSL:kranji:marsiling": 2.67,
+    "NSL:marsiling:woodlands": 2.67,
+    "NSL:woodlands:admiralty": 2.83,
+    "NSL:admiralty:sembawang": 3.33,
+    "NSL:sembawang:canberra": 2.5,
+    "NSL:canberra:yishun": 2.83,
     "NSL:yishun:khatib": 2.5,
-    "NSL:khatib:yio-chu-kang": 5.5,
-    "NSL:yio-chu-kang:ang-mo-kio": 2,
-    "NSL:ang-mo-kio:bishan": 3,
-    "NSL:bishan:braddell": 2,
-    "NSL:braddell:toa-payoh": 1.5,
-    "NSL:toa-payoh:novena": 3,
-    "NSL:novena:newton": 2,
+    "NSL:khatib:yio-chu-kang": 5.33,
+    "NSL:yio-chu-kang:ang-mo-kio": 2.5,
+    "NSL:ang-mo-kio:bishan": 3.5,
+    "NSL:bishan:braddell": 2.33,
+    "NSL:braddell:toa-payoh": 2.17,
+    "NSL:toa-payoh:novena": 2.5,
+    "NSL:novena:newton": 2.33,
     "NSL:newton:orchard": 2.5,
-    "NSL:orchard:somerset": 2,
-    "NSL:somerset:dhoby-ghaut": 1.5,
-    "NSL:dhoby-ghaut:city-hall": 2,
-    "NSL:city-hall:raffles-place": 2,
-    "NSL:raffles-place:marina-bay": 2,
-    "NSL:marina-bay:marina-south-pier": 2.5,
-    "EWL:pasir-ris:tampines": 3,
-    "EWL:tampines:simei": 2.5,
-    "EWL:simei:tanah-merah": 4,
+    "NSL:orchard:somerset": 2.33,
+    "NSL:somerset:dhoby-ghaut": 2,
+    "NSL:dhoby-ghaut:city-hall": 2.33,
+    "NSL:city-hall:raffles-place": 2.33,
+    "NSL:raffles-place:marina-bay": 2.33,
+    "NSL:marina-bay:marina-south-pier": 1.83,
+    "EWL:pasir-ris:tampines": 2.5,
+    "EWL:tampines:simei": 2.67,
+    "EWL:simei:tanah-merah": 3.33,
     "EWL:tanah-merah:bedok": 3,
     "EWL:bedok:kembangan": 3,
-    "EWL:kembangan:eunos": 2,
-    "EWL:eunos:paya-lebar": 2.5,
-    "EWL:paya-lebar:aljunied": 2.5,
-    "EWL:aljunied:kallang": 2.5,
-    "EWL:kallang:lavender": 2,
-    "EWL:lavender:bugis": 2.5,
-    "EWL:bugis:city-hall": 2.5,
-    "EWL:city-hall:raffles-place": 2.5,
+    "EWL:kembangan:eunos": 2.33,
+    "EWL:eunos:paya-lebar": 2.33,
+    "EWL:paya-lebar:aljunied": 2.33,
+    "EWL:aljunied:kallang": 2.67,
+    "EWL:kallang:lavender": 2.33,
+    "EWL:lavender:bugis": 2.33,
+    "EWL:bugis:city-hall": 2.33,
+    "EWL:city-hall:raffles-place": 2.33,
     "EWL:raffles-place:tanjong-pagar": 2.5,
-    "EWL:tanjong-pagar:outram-park": 2,
-    "EWL:outram-park:tiong-bahru": 3,
-    "EWL:tiong-bahru:redhill": 2.5,
+    "EWL:tanjong-pagar:outram-park": 2.33,
+    "EWL:outram-park:tiong-bahru": 2.83,
+    "EWL:tiong-bahru:redhill": 2.33,
     "EWL:redhill:queenstown": 2.5,
-    "EWL:queenstown:commonwealth": 2,
-    "EWL:commonwealth:buona-vista": 2.5,
-    "EWL:buona-vista:dover": 2,
-    "EWL:dover:clementi": 3,
+    "EWL:queenstown:commonwealth": 2.33,
+    "EWL:commonwealth:buona-vista": 2.33,
+    "EWL:buona-vista:dover": 2.67,
+    "EWL:dover:clementi": 2.83,
     "EWL:clementi:jurong-east": 4.5,
     "EWL:jurong-east:chinese-garden": 2.5,
-    "EWL:chinese-garden:lakeside": 2,
-    "EWL:lakeside:boon-lay": 3,
-    "EWL:boon-lay:pioneer": 2.5,
-    "EWL:pioneer:joo-koon": 3,
-    "EWL:joo-koon:gul-circle": 3,
-    "EWL:gul-circle:tuas-crescent": 3,
-    "EWL:tuas-crescent:tuas-west-road": 2,
-    "EWL:tuas-west-road:tuas-link": 2,
-    "CGL:tanah-merah:expo": 3,
+    "EWL:chinese-garden:lakeside": 2.33,
+    "EWL:lakeside:boon-lay": 2.83,
+    "EWL:boon-lay:pioneer": 2.17,
+    "EWL:pioneer:joo-koon": 3.33,
+    "EWL:joo-koon:gul-circle": 3.17,
+    "EWL:gul-circle:tuas-crescent": 2.67,
+    "EWL:tuas-crescent:tuas-west-road": 2.33,
+    "EWL:tuas-west-road:tuas-link": 1.67,
+    "CGL:tanah-merah:expo": 2.83,
     "CGL:expo:changi-airport": 5,
-    "NEL:harbourfront:outram-park": 4,
+    "NEL:harbourfront:outram-park": 3.5,
     "NEL:outram-park:chinatown": 2,
-    "NEL:chinatown:clarke-quay": 1,
-    "NEL:clarke-quay:dhoby-ghaut": 3,
-    "NEL:dhoby-ghaut:little-india": 2,
+    "NEL:chinatown:clarke-quay": 1.67,
+    "NEL:clarke-quay:dhoby-ghaut": 2.33,
+    "NEL:dhoby-ghaut:little-india": 2.17,
     "NEL:little-india:farrer-park": 2,
-    "NEL:farrer-park:boon-keng": 2,
-    "NEL:boon-keng:potong-pasir": 2,
-    "NEL:potong-pasir:woodleigh": 2,
-    "NEL:woodleigh:serangoon": 2,
-    "NEL:serangoon:kovan": 3,
+    "NEL:farrer-park:boon-keng": 2.17,
+    "NEL:boon-keng:potong-pasir": 2.5,
+    "NEL:potong-pasir:woodleigh": 1.83,
+    "NEL:woodleigh:serangoon": 2.33,
+    "NEL:serangoon:kovan": 2.67,
     "NEL:kovan:hougang": 2.5,
-    "NEL:hougang:buangkok": 2.5,
+    "NEL:hougang:buangkok": 2.17,
     "NEL:buangkok:sengkang": 2,
-    "NEL:sengkang:punggol": 2.5,
-    "NEL:punggol:punggol-coast": 3,
-    "CCL:promenade:nicoll-highway": 2,
-    "CCL:nicoll-highway:stadium": 2,
+    "NEL:sengkang:punggol": 2.83,
+    "NEL:punggol:punggol-coast": 2.17,
+    "CCL:promenade:nicoll-highway": 2.17,
+    "CCL:nicoll-highway:stadium": 2.33,
     "CCL:stadium:mountbatten": 2,
-    "CCL:mountbatten:dakota": 2,
-    "CCL:dakota:paya-lebar": 2.5,
-    "CCL:paya-lebar:macpherson": 2.5,
-    "CCL:macpherson:tai-seng": 2,
-    "CCL:tai-seng:bartley": 2,
-    "CCL:bartley:serangoon": 3,
-    "CCL:serangoon:lorong-chuan": 2,
+    "CCL:mountbatten:dakota": 1.83,
+    "CCL:dakota:paya-lebar": 2.67,
+    "CCL:paya-lebar:macpherson": 2.67,
+    "CCL:macpherson:tai-seng": 2.5,
+    "CCL:tai-seng:bartley": 2.67,
+    "CCL:bartley:serangoon": 2.83,
+    "CCL:serangoon:lorong-chuan": 2.17,
     "CCL:lorong-chuan:bishan": 3,
-    "CCL:bishan:marymount": 3,
-    "CCL:marymount:caldecott": 3,
-    "CCL:caldecott:botanic-gardens": 5,
-    "CCL:botanic-gardens:farrer-road": 2,
+    "CCL:bishan:marymount": 2.83,
+    "CCL:marymount:caldecott": 2.5,
+    "CCL:caldecott:botanic-gardens": 5.17,
+    "CCL:botanic-gardens:farrer-road": 2.33,
     "CCL:farrer-road:holland-village": 2.5,
-    "CCL:holland-village:buona-vista": 2,
-    "CCL:buona-vista:one-north": 2.5,
-    "CCL:one-north:kent-ridge": 2,
-    "CCL:kent-ridge:haw-par-villa": 3,
-    "CCL:haw-par-villa:pasir-panjang": 2,
-    "CCL:pasir-panjang:labrador-park": 2,
+    "CCL:holland-village:buona-vista": 2.33,
+    "CCL:buona-vista:one-north": 2.33,
+    "CCL:one-north:kent-ridge": 2.17,
+    "CCL:kent-ridge:haw-par-villa": 2.67,
+    "CCL:haw-par-villa:pasir-panjang": 2.33,
+    "CCL:pasir-panjang:labrador-park": 2.33,
     "CCL:labrador-park:telok-blangah": 2,
     "CCL:telok-blangah:harbourfront": 3,
-    "CCL:harbourfront:keppel": 3,
+    "CCL:harbourfront:keppel": 2.67,
     "CCL:keppel:cantonment": 2,
-    "CCL:cantonment:prince-edward-road": 2,
-    "CCL:prince-edward-road:marina-bay": 3,
-    "CCL:marina-bay:bayfront": 2,
-    "CCL:bayfront:promenade": 2,
-    "CCL:dhoby-ghaut:bras-basah": 2,
+    "CCL:cantonment:prince-edward-road": 2.33,
+    "CCL:prince-edward-road:marina-bay": 2.5,
+    "CCL:marina-bay:bayfront": 2.5,
+    "CCL:bayfront:promenade": 2.33,
+    "CCL:dhoby-ghaut:bras-basah": 1.67,
     "CCL:bras-basah:esplanade": 2,
-    "CCL:esplanade:promenade": 2,
-    "DTL:bukit-panjang:cashew": 2,
-    "DTL:cashew:hillview": 1,
-    "DTL:hillview:hume": 2,
+    "CCL:esplanade:promenade": 2.83,
+    "DTL:bukit-panjang:cashew": 1.67,
+    "DTL:cashew:hillview": 1.67,
+    "DTL:hillview:hume": 1.83,
     "DTL:hume:beauty-world": 2.5,
     "DTL:beauty-world:king-albert-park": 2,
-    "DTL:king-albert-park:sixth-avenue": 2,
+    "DTL:king-albert-park:sixth-avenue": 2.17,
     "DTL:sixth-avenue:tan-kah-kee": 2,
-    "DTL:tan-kah-kee:botanic-gardens": 2,
-    "DTL:botanic-gardens:stevens": 2.5,
-    "DTL:stevens:newton": 2,
+    "DTL:tan-kah-kee:botanic-gardens": 1.83,
+    "DTL:botanic-gardens:stevens": 2.17,
+    "DTL:stevens:newton": 2.5,
     "DTL:newton:little-india": 2.5,
     "DTL:little-india:rochor": 1.5,
-    "DTL:rochor:bugis": 2,
+    "DTL:rochor:bugis": 1.67,
     "DTL:bugis:promenade": 2,
-    "DTL:promenade:bayfront": 2,
-    "DTL:bayfront:downtown": 2,
-    "DTL:downtown:telok-ayer": 1,
+    "DTL:promenade:bayfront": 2.17,
+    "DTL:bayfront:downtown": 1.83,
+    "DTL:downtown:telok-ayer": 1.5,
     "DTL:telok-ayer:chinatown": 1.5,
-    "DTL:chinatown:fort-canning": 2.5,
-    "DTL:fort-canning:bencoolen": 1,
-    "DTL:bencoolen:jalan-besar": 2,
+    "DTL:chinatown:fort-canning": 2.17,
+    "DTL:fort-canning:bencoolen": 1.83,
+    "DTL:bencoolen:jalan-besar": 1.67,
     "DTL:jalan-besar:bendemeer": 2,
-    "DTL:bendemeer:geylang-bahru": 2,
-    "DTL:geylang-bahru:mattar": 2.5,
-    "DTL:mattar:macpherson": 2,
-    "DTL:macpherson:ubi": 1.5,
-    "DTL:ubi:kaki-bukit": 2,
-    "DTL:kaki-bukit:bedok-north": 2,
-    "DTL:bedok-north:bedok-reservoir": 2.5,
+    "DTL:bendemeer:geylang-bahru": 2.17,
+    "DTL:geylang-bahru:mattar": 2.33,
+    "DTL:mattar:macpherson": 1.83,
+    "DTL:macpherson:ubi": 1.83,
+    "DTL:ubi:kaki-bukit": 1.83,
+    "DTL:kaki-bukit:bedok-north": 1.83,
+    "DTL:bedok-north:bedok-reservoir": 2.33,
     "DTL:bedok-reservoir:tampines-west": 2.5,
-    "DTL:tampines-west:tampines": 2,
-    "DTL:tampines:tampines-east": 2,
-    "DTL:tampines-east:upper-changi": 3.5,
-    "DTL:upper-changi:expo": 1,
+    "DTL:tampines-west:tampines": 2.17,
+    "DTL:tampines:tampines-east": 2.17,
+    "DTL:tampines-east:upper-changi": 3.17,
+    "DTL:upper-changi:expo": 2,
+    "DTL:expo:xilin": 1.83,
+    "DTL:xilin:sungei-bedok": 1.83,
     "TEL:woodlands-north:woodlands": 2,
-    "TEL:woodlands:woodlands-south": 3,
-    "TEL:woodlands-south:springleaf": 4,
-    "TEL:springleaf:lentor": 3,
-    "TEL:lentor:mayflower": 3,
+    "TEL:woodlands:woodlands-south": 2.33,
+    "TEL:woodlands-south:springleaf": 4.67,
+    "TEL:springleaf:lentor": 3.17,
+    "TEL:lentor:mayflower": 2.5,
     "TEL:mayflower:bright-hill": 2,
-    "TEL:bright-hill:upper-thomson": 2,
+    "TEL:bright-hill:upper-thomson": 2.17,
     "TEL:upper-thomson:caldecott": 3,
-    "TEL:caldecott:stevens": 4,
-    "TEL:stevens:napier": 2.5,
-    "TEL:napier:orchard-boulevard": 2,
+    "TEL:caldecott:stevens": 4.33,
+    "TEL:stevens:napier": 2.67,
+    "TEL:napier:orchard-boulevard": 1.83,
     "TEL:orchard-boulevard:orchard": 2,
-    "TEL:orchard:great-world": 2,
-    "TEL:great-world:havelock": 1.5,
+    "TEL:orchard:great-world": 2.17,
+    "TEL:great-world:havelock": 1.67,
     "TEL:havelock:outram-park": 2,
-    "TEL:outram-park:maxwell": 2,
-    "TEL:maxwell:shenton-way": 2,
-    "TEL:shenton-way:marina-bay": 1,
-    "TEL:marina-bay:gardens-by-the-bay": 3,
-    "TEL:gardens-by-the-bay:tanjong-rhu": 4,
-    "TEL:tanjong-rhu:katong-park": 3,
-    "TEL:katong-park:tanjong-katong": 2,
+    "TEL:outram-park:maxwell": 1.67,
+    "TEL:maxwell:shenton-way": 1.83,
+    "TEL:shenton-way:marina-bay": 1.67,
+    "TEL:marina-bay:gardens-by-the-bay": 3.17,
+    "TEL:gardens-by-the-bay:tanjong-rhu": 3.83,
+    "TEL:tanjong-rhu:katong-park": 2.33,
+    "TEL:katong-park:tanjong-katong": 2.17,
     "TEL:tanjong-katong:marine-parade": 2,
-    "TEL:marine-parade:marine-terrace": 2,
-    "TEL:marine-terrace:siglap": 2,
-    "TEL:siglap:bayshore": 2,
-    "BPL:choa-chu-kang:south-view": 1,
-    "BPL:south-view:keat-hong": 2,
-    "BPL:keat-hong:teck-whye": 1,
-    "BPL:teck-whye:phoenix": 1,
-    "BPL:phoenix:bukit-panjang": 2,
-    "BPL:bukit-panjang:petir": 1,
-    "BPL:petir:pending": 2,
-    "BPL:pending:bangkit": 1,
-    "BPL:bangkit:fajar": 2,
-    "BPL:fajar:segar": 2,
-    "BPL:segar:jelapang": 2,
-    "BPL:jelapang:senja": 1,
-    "BPL:senja:bukit-panjang": 2,
+    "TEL:marine-parade:marine-terrace": 2.17,
+    "TEL:marine-terrace:siglap": 2.33,
+    "TEL:siglap:bayshore": 2.17,
+    "TEL:bayshore:bedok-south": 1.83,
+    "TEL:bedok-south:sungei-bedok": 1.83,
+    "BPL:choa-chu-kang:south-view": 1.67,
+    "BPL:south-view:keat-hong": 1.67,
+    "BPL:keat-hong:teck-whye": 1.67,
+    "BPL:teck-whye:phoenix": 1.67,
+    "BPL:phoenix:bukit-panjang": 1.67,
+    "BPL:bukit-panjang:petir": 1.67,
+    "BPL:petir:pending": 1.67,
+    "BPL:pending:bangkit": 1.67,
+    "BPL:bangkit:fajar": 1.67,
+    "BPL:fajar:segar": 1.67,
+    "BPL:segar:jelapang": 1.67,
+    "BPL:jelapang:senja": 1.67,
+    "BPL:senja:bukit-panjang": 1.67,
     "SKL:sengkang:compassvale": 2,
-    "SKL:compassvale:rumbia": 1,
-    "SKL:rumbia:bakau": 1,
-    "SKL:bakau:kangkar": 1,
-    "SKL:kangkar:ranggung": 2,
-    "SKL:ranggung:sengkang": 3,
-    "SKL:sengkang:cheng-lim": 2,
-    "SKL:cheng-lim:farmway": 1,
-    "SKL:farmway:kupang": 1,
-    "SKL:kupang:thanggam": 1,
-    "SKL:thanggam:fernvale": 1,
-    "SKL:fernvale:layar": 1,
-    "SKL:layar:tongkang": 1,
-    "SKL:tongkang:renjong": 1,
+    "SKL:compassvale:rumbia": 1.67,
+    "SKL:rumbia:bakau": 1.67,
+    "SKL:bakau:kangkar": 1.67,
+    "SKL:kangkar:ranggung": 2.67,
+    "SKL:ranggung:sengkang": 3.67,
+    "SKL:sengkang:cheng-lim": 2.67,
+    "SKL:cheng-lim:farmway": 1.67,
+    "SKL:farmway:kupang": 1.67,
+    "SKL:kupang:thanggam": 1.67,
+    "SKL:thanggam:fernvale": 1.67,
+    "SKL:fernvale:layar": 1.67,
+    "SKL:layar:tongkang": 1.67,
+    "SKL:tongkang:renjong": 1.67,
     "SKL:renjong:sengkang": 3,
     "PGL:punggol:cove": 3,
-    "PGL:cove:meridian": 1,
-    "PGL:meridian:coral-edge": 1,
-    "PGL:coral-edge:riviera": 1,
-    "PGL:riviera:kadaloor": 1,
-    "PGL:kadaloor:oasis": 1,
-    "PGL:oasis:damai": 1,
-    "PGL:damai:punggol": 2,
-    "PGL:punggol:sam-kee": 2,
-    "PGL:sam-kee:teck-lee": 1,
-    "PGL:teck-lee:punggol-point": 1,
-    "PGL:punggol-point:samudera": 1,
-    "PGL:samudera:nibong": 1,
-    "PGL:nibong:sumang": 1,
-    "PGL:sumang:soo-teck": 1,
+    "PGL:cove:meridian": 1.67,
+    "PGL:meridian:coral-edge": 1.67,
+    "PGL:coral-edge:riviera": 1.67,
+    "PGL:riviera:kadaloor": 1.67,
+    "PGL:kadaloor:oasis": 1.67,
+    "PGL:oasis:damai": 1.67,
+    "PGL:damai:punggol": 2.67,
+    "PGL:punggol:sam-kee": 2.67,
+    "PGL:sam-kee:teck-lee": 1.67,
+    "PGL:teck-lee:punggol-point": 1.67,
+    "PGL:punggol-point:samudera": 1.67,
+    "PGL:samudera:nibong": 1.67,
+    "PGL:nibong:sumang": 1.67,
+    "PGL:sumang:soo-teck": 1.67,
     "PGL:soo-teck:punggol": 3
   },
   "headways": [
-    {"line": "NSL", "peak": [2, 5], "offPeak": [5, 5], "source": "https://www.lta.gov.sg/map/mrt/NSL/NS16.html"},
-    {"line": "EWL", "peak": [2, 5], "offPeak": [5, 5], "source": "https://www.lta.gov.sg/map/mrt/EWL/EW5.html"},
-    {"line": "EWL", "peak": [4, 6], "offPeak": [10, 10], "source": "https://www.lta.gov.sg/map/mrt/EWL/EW31.html", "section": "Joo Koon to Tuas Link"},
-    {"line": "CGL", "peak": [7, 9], "offPeak": [12, 12], "source": "https://www.lta.gov.sg/map/mrt/EWL/CG2.html"},
-    {"line": "NEL", "peak": [2, 3.5], "offPeak": [4, 5.75], "source": "https://www.lta.gov.sg/map/mrt/NEL/NE10.html"},
-    {"line": "CCL", "peak": [2, 4], "offPeak": [5, 6], "source": "https://www.lta.gov.sg/map/mrt/CCL/CC30.html"},
-    {"line": "DTL", "peak": [3, 3], "offPeak": [5, 5], "source": "https://www.lta.gov.sg/map/mrt/DTL/DT17.html"},
-    {"line": "TEL", "peak": [3, 3], "offPeak": [6, 6], "source": "https://www.lta.gov.sg/map/mrt/TEL/TE1.html"},
-    {"line": "BPL", "peak": [5, 6], "offPeak": [6, 7], "source": "https://www.lta.gov.sg/map/mrt/BPL/BP2.html"},
-    {"line": "BPL", "peak": [20, 20], "offPeak": [20, 20], "source": "https://www.lta.gov.sg/map/mrt/BPL/BP10.html", "section": "Bukit Panjang loop, per direction"},
-    {"line": "SKL", "peak": [3, 4], "offPeak": [5, 6], "source": "https://www.lta.gov.sg/map/mrt/STL/SE2.html"},
-    {"line": "PGL", "peak": [3, 5], "offPeak": [4, 7], "source": "https://www.lta.gov.sg/map/mrt/PTL/PE2.html"}
+    {
+      "line": "NSL",
+      "peak": [
+        2,
+        3
+      ],
+      "offPeak": [
+        4.5,
+        5.5
+      ]
+    },
+    {
+      "line": "EWL",
+      "peak": [
+        2,
+        3
+      ],
+      "offPeak": [
+        5,
+        5.5
+      ]
+    },
+    {
+      "line": "CGL",
+      "peak": [
+        9,
+        12
+      ],
+      "offPeak": [
+        9,
+        12
+      ]
+    },
+    {
+      "line": "NEL",
+      "peak": [
+        2,
+        2
+      ],
+      "offPeak": [
+        5,
+        5.5
+      ]
+    },
+    {
+      "line": "CCL",
+      "peak": [
+        2,
+        2
+      ],
+      "offPeak": [
+        2.5,
+        5.5
+      ]
+    },
+    {
+      "line": "DTL",
+      "peak": [
+        2.5,
+        2.5
+      ],
+      "offPeak": [
+        5.5,
+        5.5
+      ]
+    },
+    {
+      "line": "TEL",
+      "peak": [
+        3,
+        3
+      ],
+      "offPeak": [
+        6,
+        6
+      ]
+    },
+    {
+      "line": "BPL",
+      "peak": [
+        1.5,
+        3.5
+      ],
+      "offPeak": [
+        2,
+        5.5
+      ]
+    },
+    {
+      "line": "SKL",
+      "peak": [
+        3,
+        4.5
+      ],
+      "offPeak": [
+        3.5,
+        5.5
+      ]
+    },
+    {
+      "line": "PGL",
+      "peak": [
+        3,
+        5.5
+      ],
+      "offPeak": [
+        4.5,
+        5.5
+      ]
+    }
   ],
-  "firstLast": {
-    "jurong-east": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:16", "sat": "05:16", "sun": "05:35"}, "last": {"weekday": "22:46", "sat": "22:46", "sun": "22:46"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "22:53", "sat": "22:53", "sun": "22:53"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:28", "sat": "23:28", "sun": "23:28"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:42", "sat": "05:42", "sun": "06:12"}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:14", "sat": "05:14", "sun": "05:44"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}}
-    ],
-    "bukit-batok": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:19", "sat": "05:19", "sun": "05:38"}, "last": {"weekday": "22:50", "sat": "22:50", "sun": "22:50"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:45", "sat": "05:45", "sun": "06:08"}, "last": {"weekday": "00:55", "sat": "00:55", "sun": "00:55"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "22:56", "sat": "22:56", "sun": "22:56"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:31", "sat": "23:31", "sun": "23:31"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}}
-    ],
-    "bukit-gombak": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:21", "sat": "05:21", "sun": "05:40"}, "last": {"weekday": "22:52", "sat": "22:52", "sun": "22:52"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:06"}, "last": {"weekday": "00:52", "sat": "00:52", "sun": "00:52"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "22:58", "sat": "22:58", "sun": "22:58"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:33", "sat": "23:33", "sun": "23:33"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}}
-    ],
-    "choa-chu-kang": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:25", "sat": "05:25", "sun": "05:44"}, "last": {"weekday": "22:55", "sat": "22:55", "sun": "22:55"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:03"}, "last": {"weekday": "00:49", "sat": "00:49", "sun": "00:49"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:01", "sat": "23:01", "sun": "23:01"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}}
-    ],
-    "yew-tee": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:27", "sat": "05:27", "sun": "05:46"}, "last": {"weekday": "22:58", "sat": "22:58", "sun": "22:58"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:37", "sat": "05:37", "sun": "06:00"}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:04", "sat": "23:04", "sun": "23:04"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}}
-    ],
-    "kranji": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:22", "sat": "05:22", "sun": "05:38"}, "last": {"weekday": "23:06", "sat": "23:06", "sun": "23:06"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:07"}, "last": {"weekday": "00:41", "sat": "00:41", "sun": "00:41"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:09", "sat": "23:09", "sun": "23:09"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:45", "sat": "23:45", "sun": "23:45"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:34", "sat": "00:34", "sun": "00:34"}}
-    ],
-    "marsiling": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:24", "sat": "05:24", "sun": "05:41"}, "last": {"weekday": "23:09", "sat": "23:09", "sun": "23:09"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:41", "sat": "05:40", "sun": "06:04"}, "last": {"weekday": "00:38", "sat": "00:38", "sun": "00:38"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:12", "sat": "23:12", "sun": "23:12"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:37", "sat": "00:37", "sun": "00:37"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:55", "sat": "00:55", "sun": "00:55"}}
-    ],
-    "woodlands": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:27", "sat": "05:27", "sun": "05:45"}, "last": {"weekday": "23:12", "sat": "23:12", "sun": "23:12"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:38", "sat": "05:38", "sun": "05:58"}, "last": {"weekday": "00:36", "sat": "00:36", "sun": "00:36"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:15", "sat": "23:15", "sun": "23:15"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:39", "sat": "00:39", "sun": "00:39"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:52", "sat": "00:52", "sun": "00:52"}},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:38", "sat": "05:38", "sun": "05:58"}, "last": {"weekday": "23:33", "sat": "23:33", "sun": "23:33"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:39", "sat": "05:39", "sun": "05:59"}, "last": {"weekday": "00:42", "sat": "00:42", "sun": "00:42"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:38", "sat": "23:38", "sun": "23:38"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "23:44", "sat": "23:44", "sun": "23:44"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"}
-    ],
-    "admiralty": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:30", "sat": "05:30", "sun": "05:48"}, "last": {"weekday": "23:16", "sat": "23:16", "sun": "23:16"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:35", "sat": "05:34", "sun": "05:58"}, "last": {"weekday": "00:33", "sat": "00:33", "sun": "00:33"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:18", "sat": "23:18", "sun": "23:18"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:42", "sat": "00:42", "sun": "00:42"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:49", "sat": "00:49", "sun": "00:49"}}
-    ],
-    "sembawang": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:34", "sat": "05:34", "sun": "05:52"}, "last": {"weekday": "23:19", "sat": "23:19", "sun": "23:19"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:31", "sat": "05:30", "sun": "05:54"}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:21", "sat": "23:21", "sun": "23:21"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:57", "sat": "23:57", "sun": "23:57"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}}
-    ],
-    "canberra": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:35", "sat": "05:35"}, "last": {}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:29", "sat": "05:29", "sun": "05:52"}, "last": {}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:48", "sat": "00:48", "sun": "00:48"}}
-    ],
-    "yishun": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:24", "sat": "05:24", "sun": "05:57"}, "last": {"weekday": "23:23", "sat": "23:23", "sun": "23:23"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:27", "sat": "05:26", "sun": "05:50"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:25", "sat": "23:25", "sun": "23:25"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "00:01", "sat": "00:01", "sun": "00:01"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:42", "sat": "00:42", "sun": "00:42"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:50", "sat": "00:50", "sun": "00:50"}}
-    ],
-    "khatib": [
-      {"line": "NSL", "towards": "yishun", "first": {"weekday": "05:16", "sat": "05:16"}, "last": {}},
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:26", "sat": "05:26", "sun": "05:59"}, "last": {"weekday": "23:25", "sat": "23:25", "sun": "23:25"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:25", "sat": "05:24", "sun": "05:48"}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:28", "sat": "23:28", "sun": "23:28"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:39", "sat": "00:39", "sun": "00:39"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:53", "sat": "00:53", "sun": "00:53"}}
-    ],
-    "yio-chu-kang": [
-      {"line": "NSL", "towards": "yishun", "first": {"weekday": "05:10", "sat": "05:10"}, "last": {}},
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:31", "sat": "05:31", "sun": "06:04"}, "last": {"weekday": "23:31", "sat": "23:31", "sun": "23:31"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:20", "sat": "05:19", "sun": "05:43"}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:33", "sat": "23:33", "sun": "23:33"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:34", "sat": "00:34", "sun": "00:34"}},
-      {"line": "NSL", "towards": "ang-mo-kio", "first": {}, "last": {"weekday": "00:58", "sat": "00:58", "sun": "00:58"}}
-    ],
-    "ang-mo-kio": [
-      {"line": "NSL", "towards": "yishun", "first": {"weekday": "05:07", "sat": "05:07"}, "last": {}},
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:34", "sat": "05:34", "sun": "06:07"}, "last": {"weekday": "23:34", "sat": "23:34", "sun": "23:34"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:17", "sat": "05:16", "sun": "05:40"}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:36", "sat": "23:36", "sun": "23:36"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:32", "sat": "00:32", "sun": "00:32"}}
-    ],
-    "bishan": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:37", "sat": "05:37", "sun": "06:02"}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:08", "sat": "06:22", "sun": "06:30"}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:39", "sat": "23:39", "sun": "23:39"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:23", "sat": "05:23", "sun": "05:46"}, "last": {"weekday": "23:18", "sat": "23:18", "sun": "23:18"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:07"}, "last": {"weekday": "23:20", "sat": "23:20", "sun": "23:20"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:35", "sat": "23:35", "sun": "23:35"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:34", "sat": "00:34", "sun": "00:34"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:35", "sat": "00:35", "sun": "00:35"}}
-    ],
-    "braddell": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:39", "sat": "05:39", "sun": "06:05"}, "last": {"weekday": "23:39", "sat": "23:39", "sun": "23:39"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:06", "sat": "06:20", "sun": "06:27"}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:41", "sat": "23:41", "sun": "23:41"}},
-      {"line": "NSL", "towards": "toa-payoh", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}}
-    ],
-    "toa-payoh": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:41", "sat": "05:41", "sun": "06:06"}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:04", "sat": "06:18", "sun": "06:25"}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:43", "sat": "23:43", "sun": "23:43"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:24", "sat": "00:24", "sun": "00:24"}}
-    ],
-    "novena": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:44", "sat": "05:44", "sun": "06:09"}, "last": {"weekday": "23:43", "sat": "23:43", "sun": "23:43"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:01", "sat": "06:15", "sun": "06:22"}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}}
-    ],
-    "newton": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:46", "sat": "05:46", "sun": "06:11"}, "last": {"weekday": "23:45", "sat": "23:45", "sun": "23:45"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "05:59", "sat": "06:13", "sun": "06:20"}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:11"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}, "validTo": "2026-12-25"}
-    ],
-    "orchard": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:49", "sat": "05:49", "sun": "06:14"}, "last": {"weekday": "23:47", "sat": "23:47", "sun": "23:47"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:11", "sat": "06:11", "sun": "06:36"}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:55", "sat": "05:55", "sun": "06:15"}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:52", "sat": "05:52", "sun": "06:12"}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}, "validTo": "2026-12-25"}
-    ],
-    "somerset": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:16"}, "last": {"weekday": "23:49", "sat": "23:49", "sun": "23:49"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:09", "sat": "06:09", "sun": "06:34"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}}
-    ],
-    "dhoby-ghaut": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:52", "sat": "05:52", "sun": "06:17"}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:07", "sat": "06:07", "sun": "06:32"}, "last": {"weekday": "23:57", "sat": "23:57", "sun": "23:57"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:54", "sat": "23:54", "sun": "23:54"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}},
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "06:06", "sat": "06:06", "sun": "06:26"}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:53", "sat": "05:53", "sun": "06:13"}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}},
-      {"line": "CCL", "towards": "prince-edward-road", "first": {"weekday": "05:37"}, "last": {}},
-      {"line": "CCL", "towards": "stadium", "first": {"sat": "05:37", "sun": "06:05"}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}}
-    ],
-    "city-hall": [
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:20"}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}},
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:30"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:24"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:01", "sat": "06:01", "sun": "06:29"}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}}
-    ],
-    "raffles-place": [
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:03", "sat": "06:03", "sun": "06:28"}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "05:57", "sat": "05:57", "sun": "06:22"}, "last": {"weekday": "23:54", "sat": "23:54", "sun": "23:54"}},
-      {"line": "NSL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:26"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:27"}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}}
-    ],
-    "marina-bay": [
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:01", "sat": "06:01", "sun": "06:26"}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}},
-      {"line": "NSL", "towards": "marina-south-pier", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:29"}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:07", "sat": "00:07", "sun": "00:07"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:23"}, "last": {"weekday": "22:48", "sat": "22:48", "sun": "22:48"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:23"}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:16", "sat": "23:16", "sun": "23:16"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:33", "sat": "23:33", "sun": "23:33"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:22"}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "06:01", "sat": "06:01", "sun": "06:21"}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}, "validTo": "2026-12-25"}
-    ],
-    "marina-south-pier": [
-      {"line": "NSL", "towards": "jurong-east", "first": {"weekday": "06:10", "sat": "06:10", "sun": "06:38"}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}},
-      {"line": "NSL", "towards": "kranji", "first": {}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}}
-    ],
-    "pasir-ris": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:28", "sat": "05:28", "sun": "05:54"}, "last": {"weekday": "23:23", "sat": "23:23", "sun": "23:23"}}
-    ],
-    "tampines": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:31", "sat": "05:31", "sun": "05:57"}, "last": {"weekday": "23:26", "sat": "23:26", "sun": "23:26"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:22", "sat": "05:22", "sun": "05:48"}, "last": {"weekday": "00:39", "sat": "00:39", "sun": "00:39"}},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:01"}, "last": {"weekday": "23:47", "sat": "23:47", "sun": "23:47"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:16", "sat": "06:16", "sun": "06:36"}, "last": {"weekday": "00:36", "sat": "00:36", "sun": "00:36"}, "validTo": "2026-12-25"}
-    ],
-    "simei": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:34", "sat": "05:34", "sun": "06:00"}, "last": {"weekday": "23:29", "sat": "23:29", "sun": "23:29"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:19", "sat": "05:19", "sun": "05:45"}, "last": {"weekday": "00:37", "sat": "00:37", "sun": "00:37"}}
-    ],
-    "tanah-merah": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:37", "sat": "05:37", "sun": "06:03"}, "last": {"weekday": "23:33", "sat": "23:33", "sun": "23:33"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:16", "sat": "05:16", "sun": "05:42"}, "last": {"weekday": "00:33", "sat": "00:33", "sun": "00:33"}},
-      {"line": "CGL", "towards": "changi-airport", "first": {"weekday": "05:20", "sat": "05:20", "sun": "05:47"}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}}
-    ],
-    "bedok": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:06"}, "last": {"weekday": "23:36", "sat": "23:36", "sun": "23:36"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:19", "sat": "06:19", "sun": "06:47"}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}}
-    ],
-    "kembangan": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:09"}, "last": {"weekday": "23:39", "sat": "23:39", "sun": "23:39"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:16", "sat": "06:16", "sun": "06:44"}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}}
-    ],
-    "eunos": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:45", "sat": "05:45", "sun": "06:11"}, "last": {"weekday": "23:41", "sat": "23:41", "sun": "23:41"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:14", "sat": "06:14", "sun": "06:42"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}}
-    ],
-    "paya-lebar": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:47", "sat": "05:47", "sun": "06:13"}, "last": {"weekday": "23:43", "sat": "23:43", "sun": "23:43"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:12", "sat": "06:12", "sun": "06:40"}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:33", "sat": "05:33", "sun": "06:07"}, "last": {"weekday": "23:03", "sat": "23:03", "sun": "23:03"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:07"}, "last": {"weekday": "23:35", "sat": "23:35", "sun": "23:35"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:32", "sat": "23:32", "sun": "23:32"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:49", "sat": "23:49", "sun": "23:49"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:49", "sat": "23:49", "sun": "23:49"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}}
-    ],
-    "aljunied": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:49", "sat": "05:49", "sun": "06:15"}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:10", "sat": "06:10", "sun": "06:38"}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}}
-    ],
-    "kallang": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:17"}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:07", "sat": "06:07", "sun": "06:35"}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}}
-    ],
-    "lavender": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:20"}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:33"}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}}
-    ],
-    "bugis": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:22"}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "06:03", "sat": "06:03", "sun": "06:31"}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:57", "sat": "05:57", "sun": "06:17"}, "last": {"weekday": "00:01", "sat": "00:01", "sun": "00:01"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:03", "sat": "06:03", "sun": "06:32"}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"}
-    ],
-    "tanjong-pagar": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:28"}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:24"}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}}
-    ],
-    "outram-park": [
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:30"}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}},
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:22"}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}},
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "06:12", "sat": "06:12", "sun": "06:32"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:48", "sat": "05:48", "sun": "06:08"}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:07", "sat": "06:07", "sun": "06:27"}, "last": {"weekday": "00:07", "sat": "00:07", "sun": "00:07"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}, "validTo": "2026-12-25"}
-    ],
-    "tiong-bahru": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:52", "sat": "05:52", "sun": "06:20"}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:07", "sat": "06:07", "sun": "06:33"}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}}
-    ],
-    "redhill": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:49", "sat": "05:49", "sun": "06:17"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:09", "sat": "06:09", "sun": "06:35"}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}}
-    ],
-    "queenstown": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:47", "sat": "05:47", "sun": "06:15"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:12", "sat": "06:12", "sun": "06:38"}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}}
-    ],
-    "commonwealth": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:45", "sat": "05:45", "sun": "06:13"}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:14", "sat": "06:14", "sun": "06:40"}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}}
-    ],
-    "buona-vista": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:11"}, "last": {"weekday": "23:51", "sat": "23:51", "sun": "23:51"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:16", "sat": "06:16", "sun": "06:42"}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:39", "sat": "05:39", "sun": "06:01"}, "last": {"weekday": "23:03", "sat": "23:03", "sun": "23:03"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:03"}, "last": {"weekday": "23:34", "sat": "23:34", "sun": "23:34"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:18", "sat": "23:18", "sun": "23:18"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:18", "sat": "00:18", "sun": "00:18"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}}
-    ],
-    "dover": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:08"}, "last": {"weekday": "23:49", "sat": "23:49", "sun": "23:49"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:18", "sat": "06:18", "sun": "06:44"}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}}
-    ],
-    "clementi": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:38", "sat": "05:38", "sun": "06:06"}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "06:21", "sat": "06:21", "sun": "06:47"}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}}
-    ],
-    "chinese-garden": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:39", "sat": "05:39", "sun": "06:09"}, "last": {"weekday": "23:39", "sat": "23:39", "sun": "23:39"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:16", "sat": "05:16", "sun": "05:46"}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}}
-    ],
-    "lakeside": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:37", "sat": "05:37", "sun": "06:07"}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:18", "sat": "05:18", "sun": "05:48"}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}}
-    ],
-    "boon-lay": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:34", "sat": "05:34", "sun": "06:04"}, "last": {"weekday": "23:34", "sat": "23:34", "sun": "23:34"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:21", "sat": "05:21", "sun": "05:51"}, "last": {"weekday": "00:32", "sat": "00:32", "sun": "00:32"}}
-    ],
-    "pioneer": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:32", "sat": "05:32", "sun": "06:02"}, "last": {"weekday": "23:32", "sat": "23:32", "sun": "23:32"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:23", "sat": "05:23", "sun": "05:53"}, "last": {"weekday": "00:35", "sat": "00:35", "sun": "00:35"}}
-    ],
-    "joo-koon": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:29", "sat": "05:29", "sun": "05:59"}, "last": {"weekday": "23:29", "sat": "23:29", "sun": "23:29"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:27", "sat": "05:27", "sun": "05:57"}, "last": {"weekday": "00:38", "sat": "00:38", "sun": "00:38"}}
-    ],
-    "gul-circle": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:26", "sat": "05:26", "sun": "05:56"}, "last": {"weekday": "23:26", "sat": "23:26", "sun": "23:26"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:30", "sat": "05:30", "sun": "06:00"}, "last": {"weekday": "00:41", "sat": "00:41", "sun": "00:41"}}
-    ],
-    "tuas-crescent": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:23", "sat": "05:23", "sun": "05:53"}, "last": {"weekday": "23:23", "sat": "23:23", "sun": "23:23"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:32", "sat": "05:32", "sun": "06:02"}, "last": {"weekday": "00:44", "sat": "00:44", "sun": "00:44"}}
-    ],
-    "tuas-west-road": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:21", "sun": "05:51"}, "last": {"weekday": "23:21", "sat": "23:21", "sun": "23:21"}},
-      {"line": "EWL", "towards": "tuas-link", "first": {"weekday": "05:35", "sat": "05:35", "sun": "06:05"}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}}
-    ],
-    "tuas-link": [
-      {"line": "EWL", "towards": "pasir-ris", "first": {"weekday": "05:19", "sat": "05:19", "sun": "05:49"}, "last": {"weekday": "23:19", "sat": "23:19", "sun": "23:19"}}
-    ],
-    "expo": [
-      {"line": "CGL", "towards": "changi-airport", "first": {"weekday": "05:23", "sat": "05:23", "sun": "05:50"}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "CGL", "towards": "tanah-merah", "first": {"weekday": "05:36", "sat": "05:36", "sun": "06:04"}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}},
-      {"line": "CGL", "towards": "Tanah Merah (last connection to Tuas Link)", "first": {}, "last": {"weekday": "23:23", "sat": "23:23", "sun": "23:23"}},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:54"}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}, "validTo": "2026-12-25"}
-    ],
-    "changi-airport": [
-      {"line": "CGL", "towards": "tanah-merah", "first": {"weekday": "05:31", "sat": "05:31", "sun": "05:59"}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}},
-      {"line": "CGL", "towards": "Tanah Merah (last connection to Tuas Link)", "first": {}, "last": {"weekday": "23:18", "sat": "23:18", "sun": "23:18"}}
-    ],
-    "harbourfront": [
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:47", "sat": "05:47", "sun": "06:07"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:30", "sat": "05:30", "sun": "05:51"}, "last": {"weekday": "22:47", "sat": "22:47", "sun": "22:47"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:47", "sat": "05:47", "sun": "06:12"}, "last": {"weekday": "23:51", "sat": "23:51", "sun": "23:51"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:02", "sat": "23:02", "sun": "23:02"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}}
-    ],
-    "chinatown": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "06:10", "sat": "06:10", "sun": "06:30"}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:49", "sat": "05:49", "sun": "06:09"}, "last": {"weekday": "00:01", "sat": "00:01", "sun": "00:01"}},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:08", "sat": "06:08", "sun": "06:28"}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:10", "sat": "06:10", "sun": "06:28"}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"}
-    ],
-    "clarke-quay": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "06:08", "sat": "06:08", "sun": "06:28"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:11"}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}}
-    ],
-    "little-india": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:24"}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "00:07", "sat": "00:07", "sun": "00:07"}},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:53", "sat": "05:53", "sun": "06:13"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:06", "sat": "06:06", "sun": "06:30"}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}, "validTo": "2026-12-25"}
-    ],
-    "farrer-park": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:22"}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:57", "sat": "05:57", "sun": "06:17"}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}}
-    ],
-    "boon-keng": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:20"}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:19"}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}}
-    ],
-    "potong-pasir": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:18"}, "last": {"weekday": "23:44", "sat": "23:44", "sun": "23:44"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:22"}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}}
-    ],
-    "woodleigh": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:24"}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}}
-    ],
-    "serangoon": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:14"}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "06:06", "sat": "06:06", "sun": "06:26"}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:18", "sat": "05:18", "sun": "05:41"}, "last": {"weekday": "23:13", "sat": "23:13", "sun": "23:13"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:45", "sat": "05:45", "sun": "06:11"}, "last": {"weekday": "23:25", "sat": "23:25", "sun": "23:25"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:41", "sat": "23:41", "sun": "23:41"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:40", "sat": "00:40", "sun": "00:40"}}
-    ],
-    "kovan": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:11"}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "06:08", "sat": "06:08", "sun": "06:28"}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}}
-    ],
-    "hougang": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:49", "sat": "05:49", "sun": "06:09"}, "last": {"weekday": "23:35", "sat": "23:35", "sun": "23:35"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "06:11", "sat": "06:11", "sun": "06:31"}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}}
-    ],
-    "buangkok": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:46", "sat": "05:46", "sun": "06:06"}, "last": {"weekday": "23:32", "sat": "23:32", "sun": "23:32"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "06:13", "sat": "06:13", "sun": "06:33"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}}
-    ],
-    "sengkang": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:44", "sat": "05:44", "sun": "06:04"}, "last": {"weekday": "23:30", "sat": "23:30", "sun": "23:30"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:33", "sat": "05:33", "sun": "05:53"}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}},
-      {"line": "SKL", "towards": "East Loop", "first": {"weekday": "05:25", "sat": "05:25", "sun": "05:45"}, "last": {"weekday": "00:35", "sat": "00:35", "sun": "00:35"}},
-      {"line": "SKL", "towards": "West Loop", "first": {"weekday": "05:18", "sat": "05:18", "sun": "05:38"}, "last": {"weekday": "00:37", "sat": "00:37", "sun": "00:37"}}
-    ],
-    "punggol": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:42", "sat": "05:42", "sun": "06:02"}, "last": {"weekday": "23:28", "sat": "23:28", "sun": "23:28"}},
-      {"line": "NEL", "towards": "punggol-coast", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:56"}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}},
-      {"line": "PGL", "towards": "East Loop", "first": {"weekday": "05:20", "sat": "05:20", "sun": "05:40"}, "last": {"weekday": "00:38", "sat": "00:38", "sun": "00:38"}},
-      {"line": "PGL", "towards": "West Loop", "first": {"weekday": "05:18", "sat": "05:18", "sun": "05:38"}, "last": {"weekday": "00:40", "sat": "00:40", "sun": "00:40"}}
-    ],
-    "punggol-coast": [
-      {"line": "NEL", "towards": "harbourfront", "first": {"weekday": "05:39", "sat": "05:39", "sun": "05:59"}, "last": {"weekday": "23:25", "sat": "23:25", "sun": "23:25"}}
-    ],
-    "promenade": [
-      {"line": "CCL", "towards": "prince-edward-road", "first": {"weekday": "05:42"}, "last": {}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:28"}, "last": {"weekday": "22:52", "sat": "22:52", "sun": "22:52"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:18"}, "last": {"weekday": "23:45", "sat": "23:45", "sun": "23:45"}},
-      {"line": "CCL", "towards": "stadium", "first": {"sat": "05:42", "sun": "06:10"}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:21", "sat": "23:21", "sun": "23:21"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:38", "sat": "23:38", "sun": "23:38"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:20"}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:17", "sat": "06:17", "sun": "06:35"}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}, "validTo": "2026-12-25"}
-    ],
-    "nicoll-highway": [
-      {"line": "CCL", "towards": "prince-edward-road", "first": {"weekday": "05:44"}, "last": {}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:30"}, "last": {"weekday": "22:54", "sat": "22:54", "sun": "22:54"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:48", "sat": "05:48", "sun": "06:15"}, "last": {"weekday": "23:43", "sat": "23:43", "sun": "23:43"}},
-      {"line": "CCL", "towards": "stadium", "first": {"sat": "05:44", "sun": "06:12"}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:23", "sat": "23:23", "sun": "23:23"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}}
-    ],
-    "stadium": [
-      {"line": "CCL", "towards": "prince-edward-road", "first": {"weekday": "05:47"}, "last": {}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "06:07", "sat": "06:07", "sun": "06:33"}, "last": {"weekday": "22:56", "sat": "22:56", "sun": "22:56"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:46", "sat": "05:46", "sun": "06:13"}, "last": {"weekday": "23:41", "sat": "23:41", "sun": "23:41"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:25", "sat": "23:25", "sun": "23:25"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}}
-    ],
-    "mountbatten": [
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:29", "sat": "05:29", "sun": "06:03"}, "last": {"weekday": "22:58", "sat": "22:58", "sun": "22:58"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:44", "sat": "05:44", "sun": "06:11"}, "last": {"weekday": "23:39", "sat": "23:39", "sun": "23:39"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:27", "sat": "23:27", "sun": "23:27"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:44", "sat": "23:44", "sun": "23:44"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:21", "sat": "00:21", "sun": "00:21"}}
-    ],
-    "dakota": [
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:31", "sat": "05:31", "sun": "06:04"}, "last": {"weekday": "23:00", "sat": "23:00", "sun": "23:00"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:09"}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:29", "sat": "23:29", "sun": "23:29"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}}
-    ],
-    "macpherson": [
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:36", "sat": "05:36", "sun": "06:10"}, "last": {"weekday": "23:05", "sat": "23:05", "sun": "23:05"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:38", "sat": "05:38", "sun": "06:04"}, "last": {"weekday": "23:32", "sat": "23:32", "sun": "23:32"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:34", "sat": "23:34", "sun": "23:34"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:47", "sat": "23:47", "sun": "23:47"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:51", "sat": "23:51", "sun": "23:51"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:24", "sat": "00:24", "sun": "00:24"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:14"}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:03", "sat": "06:03", "sun": "06:23"}, "last": {"weekday": "00:24", "sat": "00:24", "sun": "00:24"}, "validTo": "2026-12-25"}
-    ],
-    "tai-seng": [
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:38", "sat": "05:38", "sun": "06:12"}, "last": {"weekday": "23:07", "sat": "23:07", "sun": "23:07"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:35", "sat": "05:35", "sun": "06:02"}, "last": {"weekday": "23:30", "sat": "23:30", "sun": "23:30"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:36", "sat": "23:36", "sun": "23:36"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:44", "sat": "23:44", "sun": "23:44"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:24", "sat": "00:24", "sun": "00:24"}}
-    ],
-    "bartley": [
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:16", "sat": "05:16", "sun": "05:38"}, "last": {"weekday": "23:10", "sat": "23:10", "sun": "23:10"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:47", "sat": "05:47", "sun": "06:14"}, "last": {"weekday": "23:28", "sat": "23:28", "sun": "23:28"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:38", "sat": "23:38", "sun": "23:38"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}}
-    ],
-    "lorong-chuan": [
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:20", "sat": "05:20", "sun": "05:43"}, "last": {"weekday": "23:15", "sat": "23:15", "sun": "23:15"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:42", "sat": "05:42", "sun": "06:09"}, "last": {"weekday": "23:23", "sat": "23:23", "sun": "23:23"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:43", "sat": "23:43", "sun": "23:43"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:31", "sat": "00:31", "sun": "00:31"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:37", "sat": "00:37", "sun": "00:37"}}
-    ],
-    "marymount": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:36", "sat": "05:36", "sun": "06:04"}, "last": {"weekday": "23:17", "sat": "23:17", "sun": "23:17"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:26", "sat": "05:26", "sun": "05:49"}, "last": {"weekday": "23:20", "sat": "23:20", "sun": "23:20"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:32", "sat": "23:32", "sun": "23:32"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:32", "sat": "00:32", "sun": "00:32"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:37", "sat": "00:37", "sun": "00:37"}}
-    ],
-    "caldecott": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:34", "sat": "05:34", "sun": "06:02"}, "last": {"weekday": "23:15", "sat": "23:15", "sun": "23:15"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:29", "sat": "05:29", "sun": "05:51"}, "last": {"weekday": "23:23", "sat": "23:23", "sun": "23:23"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:29", "sat": "23:29", "sun": "23:29"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:51", "sat": "23:51", "sun": "23:51"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:07", "sat": "00:07", "sun": "00:07"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:48", "sat": "05:48", "sun": "06:08"}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:52", "sat": "05:52", "sun": "06:12"}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}, "validTo": "2026-12-25"}
-    ],
-    "botanic-gardens": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:46", "sat": "05:46", "sun": "06:08"}, "last": {"weekday": "23:10", "sat": "23:10", "sun": "23:10"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:34", "sat": "05:34", "sun": "05:56"}, "last": {"weekday": "23:28", "sat": "23:28", "sun": "23:28"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:25", "sat": "23:25", "sun": "23:25"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:46", "sat": "05:46", "sun": "06:06"}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:21"}, "last": {"weekday": "00:32", "sat": "00:32", "sun": "00:32"}, "validTo": "2026-12-25"}
-    ],
-    "farrer-road": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:05"}, "last": {"weekday": "23:08", "sat": "23:08", "sun": "23:08"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:58"}, "last": {"weekday": "23:30", "sat": "23:30", "sun": "23:30"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:22", "sat": "23:22", "sun": "23:22"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}}
-    ],
-    "holland-village": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:41", "sat": "05:41", "sun": "06:03"}, "last": {"weekday": "23:05", "sat": "23:05", "sun": "23:05"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:38", "sat": "05:38", "sun": "06:01"}, "last": {"weekday": "23:32", "sat": "23:32", "sun": "23:32"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:19", "sat": "23:19", "sun": "23:19"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "00:18", "sat": "00:18", "sun": "00:18"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}}
-    ],
-    "one-north": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:37", "sat": "05:37", "sun": "05:58"}, "last": {"weekday": "23:01", "sat": "23:01", "sun": "23:01"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:05"}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:15", "sat": "23:15", "sun": "23:15"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:54", "sat": "23:54", "sun": "23:54"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}}
-    ],
-    "kent-ridge": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:35", "sat": "05:35", "sun": "05:57"}, "last": {"weekday": "22:59", "sat": "22:59", "sun": "22:59"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:35", "sat": "05:35", "sun": "06:00"}, "last": {"weekday": "23:39", "sat": "23:39", "sun": "23:39"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:13", "sat": "23:13", "sun": "23:13"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}}
-    ],
-    "haw-par-villa": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:32", "sat": "05:32", "sun": "05:54"}, "last": {"weekday": "22:56", "sat": "22:56", "sun": "22:56"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:38", "sat": "05:38", "sun": "06:02"}, "last": {"weekday": "23:41", "sat": "23:41", "sun": "23:41"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:10", "sat": "23:10", "sun": "23:10"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:49", "sat": "23:49", "sun": "23:49"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}}
-    ],
-    "pasir-panjang": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:30", "sat": "05:30", "sun": "05:52"}, "last": {"weekday": "22:54", "sat": "22:54", "sun": "22:54"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:04"}, "last": {"weekday": "23:43", "sat": "23:43", "sun": "23:43"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:08", "sat": "23:08", "sun": "23:08"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:47", "sat": "23:47", "sun": "23:47"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}}
-    ],
-    "labrador-park": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:34", "sat": "05:34", "sun": "05:55"}, "last": {"weekday": "22:52", "sat": "22:52", "sun": "22:52"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:42", "sat": "05:42", "sun": "06:07"}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:06", "sat": "23:06", "sun": "23:06"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:45", "sat": "23:45", "sun": "23:45"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}}
-    ],
-    "telok-blangah": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:32", "sat": "05:32", "sun": "05:53"}, "last": {"weekday": "22:50", "sat": "22:50", "sun": "22:50"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:44", "sat": "05:44", "sun": "06:08"}, "last": {"weekday": "23:47", "sat": "23:47", "sun": "23:47"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "23:04", "sat": "23:04", "sun": "23:04"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:43", "sat": "23:43", "sun": "23:43"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}}
-    ],
-    "keppel": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:30"}, "last": {"weekday": "22:44", "sat": "22:44", "sun": "22:44"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:49", "sat": "05:49", "sun": "06:14"}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "22:57", "sat": "22:57", "sun": "22:57"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}}
-    ],
-    "cantonment": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "06:03", "sat": "06:03", "sun": "06:28"}, "last": {"weekday": "22:43", "sat": "22:43", "sun": "22:43"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:16"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "22:55", "sat": "22:55", "sun": "22:55"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:35", "sat": "23:35", "sun": "23:35"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "23:57", "sat": "23:57", "sun": "23:57"}}
-    ],
-    "prince-edward-road": [
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "06:01", "sat": "06:01", "sun": "06:25"}, "last": {"weekday": "22:40", "sat": "22:40", "sun": "22:40"}},
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:19"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "22:53", "sat": "22:53", "sun": "22:53"}},
-      {"line": "CCL", "towards": "mountbatten", "first": {}, "last": {"weekday": "23:33", "sat": "23:33", "sun": "23:33"}},
-      {"line": "CCL", "towards": "bartley", "first": {}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}}
-    ],
-    "bayfront": [
-      {"line": "CCL", "towards": "Anticlockwise", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:26"}, "last": {"weekday": "22:50", "sat": "22:50", "sun": "22:50"}},
-      {"line": "CCL", "towards": "Clockwise", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:20"}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}},
-      {"line": "CCL", "towards": "pasir-panjang", "first": {}, "last": {"weekday": "23:18", "sat": "23:18", "sun": "23:18"}},
-      {"line": "CCL", "towards": "one-north", "first": {}, "last": {"weekday": "23:35", "sat": "23:35", "sun": "23:35"}},
-      {"line": "CCL", "towards": "marina-bay", "first": {}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}},
-      {"line": "CCL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}},
-      {"line": "CCL", "towards": "tai-seng", "first": {}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:22"}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:15", "sat": "06:15", "sun": "06:33"}, "last": {"weekday": "00:18", "sat": "00:18", "sun": "00:18"}, "validTo": "2026-12-25"}
-    ],
-    "bras-basah": [
-      {"line": "CCL", "towards": "prince-edward-road", "first": {"weekday": "05:38"}, "last": {}},
-      {"line": "CCL", "towards": "stadium", "first": {"sat": "05:38", "sun": "06:06"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}},
-      {"line": "CCL", "towards": "dhoby-ghaut", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:19"}, "last": {"weekday": "00:01", "sat": "00:01", "sun": "00:01"}}
-    ],
-    "esplanade": [
-      {"line": "CCL", "towards": "prince-edward-road", "first": {"weekday": "05:40"}, "last": {}},
-      {"line": "CCL", "towards": "dhoby-ghaut", "first": {"weekday": "05:57", "sat": "05:57", "sun": "06:17"}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}},
-      {"line": "CCL", "towards": "stadium", "first": {"sat": "05:40", "sun": "06:08"}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}}
-    ],
-    "bukit-panjang": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:30", "sat": "05:30", "sun": "05:50"}, "last": {"weekday": "23:35", "sat": "23:35", "sun": "23:35"}, "validTo": "2026-12-25"},
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "04:59", "sat": "04:59", "sun": "05:18"}, "last": {"weekday": "01:02", "sat": "01:02", "sun": "01:02"}},
-      {"line": "BPL", "towards": "choa-chu-kang", "first": {}, "last": {"weekday": "00:47", "sat": "00:47", "sun": "00:47"}}
-    ],
-    "cashew": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:32", "sat": "05:32", "sun": "05:52"}, "last": {"weekday": "23:37", "sat": "23:37", "sun": "23:37"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:14", "sat": "06:14", "sun": "06:35"}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}, "validTo": "2026-12-25"}
-    ],
-    "hillview": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:34", "sat": "05:34", "sun": "05:54"}, "last": {"weekday": "23:38", "sat": "23:38", "sun": "23:38"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:13", "sat": "06:13", "sun": "06:33"}, "last": {"weekday": "00:45", "sat": "00:45", "sun": "00:45"}, "validTo": "2026-12-25"}
-    ],
-    "hume": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:35", "sat": "05:35", "sun": "05:55"}, "last": {"weekday": "23:40", "sat": "23:40", "sun": "23:40"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:11", "sat": "06:11", "sun": "06:31"}, "last": {"weekday": "00:43", "sat": "00:43", "sun": "00:43"}, "validTo": "2026-12-25"}
-    ],
-    "beauty-world": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:37", "sat": "05:37", "sun": "05:57"}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:08", "sat": "06:08", "sun": "06:29"}, "last": {"weekday": "00:40", "sat": "00:40", "sun": "00:40"}, "validTo": "2026-12-25"}
-    ],
-    "king-albert-park": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:39", "sat": "05:39", "sun": "05:59"}, "last": {"weekday": "23:44", "sat": "23:44", "sun": "23:44"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:06", "sat": "06:06", "sun": "06:27"}, "last": {"weekday": "00:38", "sat": "00:38", "sun": "00:38"}, "validTo": "2026-12-25"}
-    ],
-    "sixth-avenue": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:42", "sat": "05:42", "sun": "06:02"}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:24"}, "last": {"weekday": "00:36", "sat": "00:36", "sun": "00:36"}, "validTo": "2026-12-25"}
-    ],
-    "tan-kah-kee": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:44", "sat": "05:44", "sun": "06:04"}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:23"}, "last": {"weekday": "00:34", "sat": "00:34", "sun": "00:34"}, "validTo": "2026-12-25"}
-    ],
-    "stevens": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:48", "sat": "05:48", "sun": "06:08"}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:18"}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:51", "sat": "05:51", "sun": "06:11"}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:19"}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:31", "sat": "00:31", "sun": "00:31"}, "validTo": "2026-12-25"}
-    ],
-    "rochor": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:55", "sat": "05:55", "sun": "06:15"}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:34"}, "last": {"weekday": "00:24", "sat": "00:24", "sun": "00:24"}, "validTo": "2026-12-25"}
-    ],
-    "downtown": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:24"}, "last": {"weekday": "00:07", "sat": "00:07", "sun": "00:07"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:13", "sat": "06:13", "sun": "06:31"}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}, "validTo": "2026-12-25"}
-    ],
-    "telok-ayer": [
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:06", "sat": "06:06", "sun": "06:26"}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:11", "sat": "06:11", "sun": "06:29"}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}, "validTo": "2026-12-25"}
-    ],
-    "fort-canning": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:08", "sat": "06:08", "sun": "06:26"}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:10", "sat": "06:10", "sun": "06:30"}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}, "validTo": "2026-12-25"}
-    ],
-    "bencoolen": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:06", "sat": "06:06", "sun": "06:24"}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:12", "sat": "06:12", "sun": "06:31"}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}, "validTo": "2026-12-25"}
-    ],
-    "jalan-besar": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:22"}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:13", "sat": "06:13", "sun": "06:33"}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}, "validTo": "2026-12-25"}
-    ],
-    "bendemeer": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:20"}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:15", "sat": "06:15", "sun": "06:35"}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}, "validTo": "2026-12-25"}
-    ],
-    "geylang-bahru": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:18"}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:19"}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}, "validTo": "2026-12-25"}
-    ],
-    "mattar": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:16"}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:01", "sat": "06:01", "sun": "06:21"}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"}
-    ],
-    "ubi": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:12"}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:25"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}, "validTo": "2026-12-25"}
-    ],
-    "kaki-bukit": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:52", "sat": "05:52", "sun": "06:10"}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:07", "sat": "06:07", "sun": "06:27"}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}, "validTo": "2026-12-25"}
-    ],
-    "bedok-north": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:50", "sat": "05:50", "sun": "06:08"}, "last": {"weekday": "23:54", "sat": "23:54", "sun": "23:54"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:09", "sat": "06:09", "sun": "06:29"}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}, "validTo": "2026-12-25"}
-    ],
-    "bedok-reservoir": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:48", "sat": "05:48", "sun": "06:06"}, "last": {"weekday": "23:51", "sat": "23:51", "sun": "23:51"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:11", "sat": "06:11", "sun": "06:31"}, "last": {"weekday": "00:31", "sat": "00:31", "sun": "00:31"}, "validTo": "2026-12-25"}
-    ],
-    "tampines-west": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:45", "sat": "05:45", "sun": "06:03"}, "last": {"weekday": "23:49", "sat": "23:49", "sun": "23:49"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:13", "sat": "06:13", "sun": "06:33"}, "last": {"weekday": "00:34", "sat": "00:34", "sun": "00:34"}, "validTo": "2026-12-25"}
-    ],
-    "tampines-east": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:41", "sat": "05:41", "sun": "05:59"}, "last": {"weekday": "23:45", "sat": "23:45", "sun": "23:45"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:18", "sat": "06:18", "sun": "06:38"}, "last": {"weekday": "00:38", "sat": "00:38", "sun": "00:38"}, "validTo": "2026-12-25"}
-    ],
-    "upper-changi": [
-      {"line": "DTL", "towards": "bukit-panjang", "first": {"weekday": "05:38", "sat": "05:38", "sun": "05:56"}, "last": {"weekday": "23:41", "sat": "23:41", "sun": "23:41"}, "validTo": "2026-12-25"},
-      {"line": "DTL", "towards": "expo", "first": {"weekday": "06:21", "sat": "06:21", "sun": "06:41"}, "last": {"weekday": "00:41", "sat": "00:41", "sun": "00:41"}, "validTo": "2026-12-25"}
-    ],
-    "woodlands-north": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:56"}, "last": {"weekday": "23:30", "sat": "23:30", "sun": "23:30"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:36", "sat": "23:36", "sun": "23:36"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}, "validTo": "2026-12-25"}
-    ],
-    "woodlands-south": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:00"}, "last": {"weekday": "23:35", "sat": "23:35", "sun": "23:35"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:56"}, "last": {"weekday": "00:40", "sat": "00:40", "sun": "00:40"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:41", "sat": "23:41", "sun": "23:41"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "23:47", "sat": "23:47", "sun": "23:47"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}, "validTo": "2026-12-25"}
-    ],
-    "springleaf": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:38", "sat": "05:38", "sun": "05:58"}, "last": {"weekday": "23:39", "sat": "23:39", "sun": "23:39"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:24"}, "last": {"weekday": "00:35", "sat": "00:35", "sun": "00:35"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:45", "sat": "23:45", "sun": "23:45"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "23:51", "sat": "23:51", "sun": "23:51"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "23:57", "sat": "23:57", "sun": "23:57"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}, "validTo": "2026-12-25"}
-    ],
-    "lentor": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:41", "sat": "05:41", "sun": "06:01"}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:01", "sat": "06:01", "sun": "06:21"}, "last": {"weekday": "00:32", "sat": "00:32", "sun": "00:32"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "23:54", "sat": "23:54", "sun": "23:54"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:18", "sat": "00:18", "sun": "00:18"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:38", "sat": "00:38", "sun": "00:38"}, "validTo": "2026-12-25"}
-    ],
-    "mayflower": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:44", "sat": "05:44", "sun": "06:04"}, "last": {"weekday": "23:45", "sat": "23:45", "sun": "23:45"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:19"}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:51", "sat": "23:51", "sun": "23:51"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "23:57", "sat": "23:57", "sun": "23:57"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:21", "sat": "00:21", "sun": "00:21"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:36", "sat": "00:36", "sun": "00:36"}, "validTo": "2026-12-25"}
-    ],
-    "bright-hill": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:45", "sat": "05:45", "sun": "06:05"}, "last": {"weekday": "23:47", "sat": "23:47", "sun": "23:47"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:57", "sat": "05:57", "sun": "06:17"}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:53", "sat": "23:53", "sun": "23:53"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:34", "sat": "00:34", "sun": "00:34"}, "validTo": "2026-12-25"}
-    ],
-    "upper-thomson": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:48", "sat": "05:48", "sun": "06:08"}, "last": {"weekday": "23:49", "sat": "23:49", "sun": "23:49"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:14"}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "23:55"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:01"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:07"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:32", "sat": "00:32", "sun": "00:32"}, "validTo": "2026-12-25"}
-    ],
-    "napier": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:14"}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}, "validTo": "2026-12-25"}
-    ],
-    "orchard-boulevard": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "00:01", "sat": "00:01", "sun": "00:01"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:54", "sat": "05:54", "sun": "06:14"}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:18", "sat": "00:18", "sun": "00:18"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}, "validTo": "2026-12-25"}
-    ],
-    "great-world": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:57", "sat": "05:57", "sun": "06:17"}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:10", "sat": "06:10", "sun": "06:30"}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}, "validTo": "2026-12-25"}
-    ],
-    "havelock": [
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:19"}, "last": {"weekday": "00:07", "sat": "00:07", "sun": "00:07"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:09", "sat": "06:09", "sun": "06:29"}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:18", "sat": "00:18", "sun": "00:18"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:21", "sat": "00:21", "sun": "00:21"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "outram-park", "first": {}, "last": {"weekday": "00:24", "sat": "00:24", "sun": "00:24"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}, "validTo": "2026-12-25"}
-    ],
-    "maxwell": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:06", "sat": "06:06", "sun": "06:26"}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:18"}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:21", "sat": "00:21", "sun": "00:21"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}, "validTo": "2026-12-25"}
-    ],
-    "shenton-way": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:24"}, "last": {"weekday": "00:03", "sat": "00:03", "sun": "00:03"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:59", "sat": "05:59", "sun": "06:19"}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:09", "sat": "00:09", "sun": "00:09"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:15", "sat": "00:15", "sun": "00:15"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:21", "sat": "00:21", "sun": "00:21"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}, "validTo": "2026-12-25"}
-    ],
-    "gardens-by-the-bay": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:20"}, "last": {"weekday": "23:59", "sat": "23:59", "sun": "23:59"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "05:57", "sat": "05:57", "sun": "06:17"}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:05", "sat": "00:05", "sun": "00:05"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:11", "sat": "00:11", "sun": "00:11"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"}
-    ],
-    "tanjong-rhu": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:04", "sat": "06:04", "sun": "06:24"}, "last": {"weekday": "23:55", "sat": "23:55", "sun": "23:55"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:20"}, "last": {"weekday": "00:21", "sat": "00:21", "sun": "00:21"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "00:01", "sat": "00:01", "sun": "00:01"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:07", "sat": "00:07", "sun": "00:07"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:13", "sat": "00:13", "sun": "00:13"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}, "validTo": "2026-12-25"}
-    ],
-    "katong-park": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:02", "sat": "06:02", "sun": "06:22"}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "06:03", "sat": "06:03", "sun": "06:23"}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}, "validTo": "2026-12-25"}
-    ],
-    "tanjong-katong": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "06:00", "sat": "06:00", "sun": "06:20"}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:25"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:14", "sat": "00:14", "sun": "00:14"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}, "validTo": "2026-12-25"}
-    ],
-    "marine-parade": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:18"}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "06:07", "sat": "06:07", "sun": "06:27"}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "23:54", "sat": "23:54", "sun": "23:54"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:12", "sat": "00:12", "sun": "00:12"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:32", "sat": "00:32", "sun": "00:32"}, "validTo": "2026-12-25"}
-    ],
-    "marine-terrace": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "23:46", "sat": "23:46", "sun": "23:46"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "06:03", "sat": "06:03", "sun": "06:23"}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "23:52", "sat": "23:52", "sun": "23:52"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "23:58", "sat": "23:58", "sun": "23:58"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:04", "sat": "00:04", "sun": "00:04"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:10", "sat": "00:10", "sun": "00:10"}, "validTo": "2026-12-25"}
-    ],
-    "siglap": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:58", "sat": "05:58", "sun": "06:18"}, "last": {"weekday": "23:44", "sat": "23:44", "sun": "23:44"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "bayshore", "first": {"weekday": "06:05", "sat": "06:05", "sun": "06:25"}, "last": {"weekday": "00:31", "sat": "00:31", "sun": "00:31"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "23:50", "sat": "23:50", "sun": "23:50"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "23:56", "sat": "23:56", "sun": "23:56"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:02", "sat": "00:02", "sun": "00:02"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:08", "sat": "00:08", "sun": "00:08"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}, "validTo": "2026-12-25"}
-    ],
-    "bayshore": [
-      {"line": "TEL", "towards": "woodlands-north", "first": {"weekday": "05:56", "sat": "05:56", "sun": "06:16"}, "last": {"weekday": "23:42", "sat": "23:42", "sun": "23:42"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "springleaf", "first": {}, "last": {"weekday": "23:48", "sat": "23:48", "sun": "23:48"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "caldecott", "first": {}, "last": {"weekday": "23:54", "sat": "23:54", "sun": "23:54"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "orchard", "first": {}, "last": {"weekday": "00:00", "sat": "00:00", "sun": "00:00"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "gardens-by-the-bay", "first": {}, "last": {"weekday": "00:06", "sat": "00:06", "sun": "00:06"}, "validTo": "2026-12-25"},
-      {"line": "TEL", "towards": "marine-terrace", "first": {}, "last": {"weekday": "00:20", "sat": "00:20", "sun": "00:20"}, "validTo": "2026-12-25"}
-    ],
-    "south-view": [
-      {"line": "BPL", "towards": "choa-chu-kang", "first": {"weekday": "05:11", "sat": "05:11", "sun": "05:30"}, "last": {"weekday": "00:53", "sat": "00:53", "sun": "00:53"}},
-      {"line": "BPL", "towards": "bukit-panjang", "first": {"weekday": "05:14", "sat": "05:14", "sun": "05:33"}, "last": {"weekday": "00:56", "sat": "00:56", "sun": "00:56"}}
-    ],
-    "keat-hong": [
-      {"line": "BPL", "towards": "choa-chu-kang", "first": {"weekday": "05:09", "sat": "05:09", "sun": "05:28"}, "last": {"weekday": "00:51", "sat": "00:51", "sun": "00:51"}},
-      {"line": "BPL", "towards": "bukit-panjang", "first": {"weekday": "05:16", "sat": "05:16", "sun": "05:35"}, "last": {"weekday": "00:58", "sat": "00:58", "sun": "00:58"}}
-    ],
-    "teck-whye": [
-      {"line": "BPL", "towards": "choa-chu-kang", "first": {"weekday": "05:08", "sat": "05:08", "sun": "05:27"}, "last": {"weekday": "00:50", "sat": "00:50", "sun": "00:50"}},
-      {"line": "BPL", "towards": "bukit-panjang", "first": {"weekday": "05:17", "sat": "05:17", "sun": "05:36"}, "last": {"weekday": "00:59", "sat": "00:59", "sun": "00:59"}}
-    ],
-    "phoenix": [
-      {"line": "BPL", "towards": "choa-chu-kang", "first": {"weekday": "05:07", "sat": "05:07", "sun": "05:26"}, "last": {"weekday": "00:49", "sat": "00:49", "sun": "00:49"}},
-      {"line": "BPL", "towards": "bukit-panjang", "first": {"weekday": "05:18", "sat": "05:18", "sun": "05:37"}, "last": {"weekday": "01:00", "sat": "01:00", "sun": "01:00"}}
-    ],
-    "petir": [
-      {"line": "BPL", "towards": "Loop via Petir", "first": {"weekday": "05:06", "sat": "05:06", "sun": "05:25"}, "last": {"weekday": "00:56", "sat": "00:56", "sun": "00:56"}},
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "05:09", "sat": "05:09", "sun": "05:28"}, "last": {"weekday": "01:14", "sat": "01:14", "sun": "01:14"}}
-    ],
-    "pending": [
-      {"line": "BPL", "towards": "Loop via Petir", "first": {"weekday": "05:08", "sat": "05:08", "sun": "05:26"}, "last": {"weekday": "00:58", "sat": "00:58", "sun": "00:58"}},
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "05:07", "sat": "05:07", "sun": "05:26"}, "last": {"weekday": "01:12", "sat": "01:12", "sun": "01:12"}}
-    ],
-    "bangkit": [
-      {"line": "BPL", "towards": "Loop via Petir", "first": {"weekday": "05:09", "sat": "05:09", "sun": "05:27"}, "last": {"weekday": "00:59", "sat": "00:59", "sun": "00:59"}},
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "05:06", "sat": "05:06", "sun": "05:25"}, "last": {"weekday": "01:11", "sat": "01:11", "sun": "01:11"}}
-    ],
-    "fajar": [
-      {"line": "BPL", "towards": "Loop via Petir", "first": {"weekday": "05:11", "sat": "05:11", "sun": "05:29"}, "last": {"weekday": "01:01", "sat": "01:01", "sun": "01:01"}},
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "05:04", "sat": "05:04", "sun": "05:23"}, "last": {"weekday": "01:09", "sat": "01:09", "sun": "01:09"}}
-    ],
-    "segar": [
-      {"line": "BPL", "towards": "Loop via Petir", "first": {"weekday": "05:12", "sat": "05:12", "sun": "05:30"}, "last": {"weekday": "01:03", "sat": "01:03", "sun": "01:03"}},
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "05:03", "sat": "05:03", "sun": "05:22"}, "last": {"weekday": "01:07", "sat": "01:07", "sun": "01:07"}}
-    ],
-    "jelapang": [
-      {"line": "BPL", "towards": "Loop via Petir", "first": {"weekday": "05:14", "sat": "05:14", "sun": "05:32"}, "last": {"weekday": "01:05", "sat": "01:05", "sun": "01:05"}},
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "05:01", "sat": "05:01", "sun": "05:20"}, "last": {"weekday": "01:05", "sat": "01:05", "sun": "01:05"}}
-    ],
-    "senja": [
-      {"line": "BPL", "towards": "Loop via Senja", "first": {"weekday": "05:00", "sat": "05:00", "sun": "05:19"}, "last": {"weekday": "01:04", "sat": "01:04", "sun": "01:04"}},
-      {"line": "BPL", "towards": "Loop via Petir", "first": {"weekday": "05:15", "sat": "05:15", "sun": "05:33"}, "last": {"weekday": "01:06", "sat": "01:06", "sun": "01:06"}}
-    ],
-    "compassvale": [
-      {"line": "SKL", "towards": "Loop via Compassvale", "first": {"weekday": "05:26", "sat": "05:26", "sun": "05:46"}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}},
-      {"line": "SKL", "towards": "Loop via Ranggung", "first": {"weekday": "05:37", "sat": "05:37", "sun": "05:57"}, "last": {"weekday": "00:48", "sat": "00:48", "sun": "00:48"}}
-    ],
-    "rumbia": [
-      {"line": "SKL", "towards": "Loop via Compassvale", "first": {"weekday": "05:28", "sat": "05:28", "sun": "05:48"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}},
-      {"line": "SKL", "towards": "Loop via Ranggung", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:56"}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}}
-    ],
-    "bakau": [
-      {"line": "SKL", "towards": "Loop via Compassvale", "first": {"weekday": "05:30", "sat": "05:30", "sun": "05:49"}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}},
-      {"line": "SKL", "towards": "Loop via Ranggung", "first": {"weekday": "05:34", "sat": "05:34", "sun": "05:54"}, "last": {"weekday": "00:42", "sat": "00:42", "sun": "00:42"}}
-    ],
-    "kangkar": [
-      {"line": "SKL", "towards": "Loop via Compassvale", "first": {"weekday": "05:31", "sat": "05:31", "sun": "05:51"}, "last": {"weekday": "00:27", "sat": "00:27", "sun": "00:27"}},
-      {"line": "SKL", "towards": "Loop via Ranggung", "first": {"weekday": "05:33", "sat": "05:33", "sun": "05:53"}, "last": {"weekday": "00:40", "sat": "00:40", "sun": "00:40"}}
-    ],
-    "ranggung": [
-      {"line": "SKL", "towards": "Loop via Compassvale", "first": {"weekday": "05:33", "sat": "05:33", "sun": "05:53"}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}},
-      {"line": "SKL", "towards": "Loop via Ranggung", "first": {"weekday": "05:31", "sat": "05:31", "sun": "05:51"}, "last": {"weekday": "00:37", "sat": "00:37", "sun": "00:37"}}
-    ],
-    "cheng-lim": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:18", "sat": "05:18", "sun": "05:38"}, "last": {"weekday": "00:16", "sat": "00:16", "sun": "00:16"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:44", "sat": "05:44", "sun": "06:04"}, "last": {"weekday": "01:00", "sat": "01:00"}}
-    ],
-    "farmway": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:19", "sat": "05:19", "sun": "05:39"}, "last": {"weekday": "00:17", "sat": "00:17", "sun": "00:17"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:43", "sat": "05:43", "sun": "06:03"}, "last": {"weekday": "00:59", "sat": "00:59", "sun": "00:59"}}
-    ],
-    "kupang": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:20", "sat": "05:20"}, "last": {"weekday": "00:18", "sat": "00:18", "sun": "00:18"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:42", "sat": "05:42", "sun": "06:02"}, "last": {"weekday": "00:57", "sat": "00:57", "sun": "00:57"}}
-    ],
-    "thanggam": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:21", "sat": "05:21", "sun": "05:41"}, "last": {"weekday": "00:19", "sat": "00:19", "sun": "00:19"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:41", "sat": "05:41", "sun": "06:01"}, "last": {"weekday": "00:55", "sat": "00:55", "sun": "00:55"}}
-    ],
-    "fernvale": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:23", "sat": "05:23", "sun": "05:43"}, "last": {"weekday": "00:21", "sat": "00:21", "sun": "00:21"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:40", "sat": "05:40", "sun": "06:00"}, "last": {"weekday": "00:49", "sat": "00:49", "sun": "00:49"}}
-    ],
-    "layar": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:25", "sat": "05:25", "sun": "05:45"}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:38", "sat": "05:38", "sun": "05:58"}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}}
-    ],
-    "tongkang": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:26", "sat": "05:26", "sun": "05:46"}, "last": {"weekday": "00:24", "sat": "00:24", "sun": "00:24"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:56"}, "last": {"weekday": "00:45", "sat": "00:45", "sun": "00:45"}}
-    ],
-    "renjong": [
-      {"line": "SKL", "towards": "Loop via Cheng Lim", "first": {"weekday": "05:28", "sat": "05:28", "sun": "05:48"}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}},
-      {"line": "SKL", "towards": "Loop via Renjong", "first": {"weekday": "05:35", "sat": "05:35", "sun": "05:55"}, "last": {"weekday": "00:42", "sat": "00:42", "sun": "00:42"}}
-    ],
-    "cove": [
-      {"line": "PGL", "towards": "Loop via Damai", "first": {"weekday": "05:30", "sat": "05:30", "sun": "05:50"}, "last": {"weekday": "00:30", "sat": "00:30", "sun": "00:30"}},
-      {"line": "PGL", "towards": "Loop via Cove", "first": {"weekday": "05:27", "sat": "05:27", "sun": "05:47"}, "last": {"weekday": "00:40", "sat": "00:40", "sun": "00:40"}}
-    ],
-    "meridian": [
-      {"line": "PGL", "towards": "Loop via Damai", "first": {"weekday": "05:29", "sat": "05:29", "sun": "05:49"}, "last": {"weekday": "00:29", "sat": "00:29", "sun": "00:29"}},
-      {"line": "PGL", "towards": "Loop via Cove", "first": {"weekday": "05:28", "sat": "05:28", "sun": "05:48"}, "last": {"weekday": "00:43", "sat": "00:43", "sun": "00:43"}}
-    ],
-    "coral-edge": [
-      {"line": "PGL", "towards": "Loop via Damai", "first": {"weekday": "05:28", "sat": "05:28", "sun": "05:48"}, "last": {"weekday": "00:28", "sat": "00:28", "sun": "00:28"}},
-      {"line": "PGL", "towards": "Loop via Cove", "first": {"weekday": "05:30", "sat": "05:30", "sun": "05:50"}, "last": {"weekday": "00:45", "sat": "00:45", "sun": "00:45"}}
-    ],
-    "riviera": [
-      {"line": "PGL", "towards": "Loop via Damai", "first": {"weekday": "05:26", "sat": "05:26", "sun": "05:46"}, "last": {"weekday": "00:26", "sat": "00:26", "sun": "00:26"}},
-      {"line": "PGL", "towards": "Loop via Cove", "first": {"weekday": "05:31", "sat": "05:31", "sun": "05:51"}, "last": {"weekday": "00:48", "sat": "00:48", "sun": "00:48"}}
-    ],
-    "kadaloor": [
-      {"line": "PGL", "towards": "Loop via Damai", "first": {"weekday": "05:24", "sat": "05:24", "sun": "05:44"}, "last": {"weekday": "00:25", "sat": "00:25", "sun": "00:25"}},
-      {"line": "PGL", "towards": "Loop via Cove", "first": {"weekday": "05:33", "sat": "05:33", "sun": "05:53"}, "last": {"weekday": "00:51", "sat": "00:51", "sun": "00:51"}}
-    ],
-    "oasis": [
-      {"line": "PGL", "towards": "Loop via Damai", "first": {"weekday": "05:23", "sat": "05:23", "sun": "05:43"}, "last": {"weekday": "00:23", "sat": "00:23", "sun": "00:23"}},
-      {"line": "PGL", "towards": "Loop via Cove", "first": {"weekday": "05:34", "sat": "05:34", "sun": "05:54"}, "last": {"weekday": "00:53", "sat": "00:53", "sun": "00:53"}}
-    ],
-    "damai": [
-      {"line": "PGL", "towards": "Loop via Damai", "first": {"weekday": "05:22", "sat": "05:22", "sun": "05:42"}, "last": {"weekday": "00:22", "sat": "00:22", "sun": "00:22"}},
-      {"line": "PGL", "towards": "Loop via Cove", "first": {"weekday": "05:36", "sat": "05:36", "sun": "05:55"}, "last": {"weekday": "00:55", "sat": "00:55", "sun": "00:55"}}
-    ],
-    "sam-kee": [
-      {"line": "PGL", "towards": "Loop via Sam Kee", "first": {"weekday": "05:18", "sat": "05:18", "sun": "05:38"}, "last": {}},
-      {"line": "PGL", "towards": "Loop via Soo Teck", "first": {}, "last": {"weekday": "00:50", "sat": "00:50", "sun": "00:50"}}
-    ],
-    "teck-lee": [
-      {"line": "PGL", "towards": "Loop via Sam Kee", "first": {"weekday": "05:19", "sat": "05:19", "sun": "05:39"}, "last": {}},
-      {"line": "PGL", "towards": "Loop via Soo Teck", "first": {}, "last": {"weekday": "00:49", "sat": "00:49", "sun": "00:49"}}
-    ],
-    "punggol-point": [
-      {"line": "PGL", "towards": "Loop via Sam Kee", "first": {"weekday": "05:20", "sat": "05:20", "sun": "05:40"}, "last": {}},
-      {"line": "PGL", "towards": "Loop via Soo Teck", "first": {}, "last": {"weekday": "00:48", "sat": "00:48", "sun": "00:48"}}
-    ],
-    "samudera": [
-      {"line": "PGL", "towards": "Loop via Sam Kee", "first": {"weekday": "05:21", "sat": "05:21", "sun": "05:41"}, "last": {}},
-      {"line": "PGL", "towards": "Loop via Soo Teck", "first": {}, "last": {"weekday": "00:47", "sat": "00:47", "sun": "00:47"}}
-    ],
-    "nibong": [
-      {"line": "PGL", "towards": "Loop via Sam Kee", "first": {"weekday": "05:22", "sat": "05:22", "sun": "05:42"}, "last": {}},
-      {"line": "PGL", "towards": "Loop via Soo Teck", "first": {}, "last": {"weekday": "00:46", "sat": "00:46", "sun": "00:46"}}
-    ],
-    "sumang": [
-      {"line": "PGL", "towards": "Loop via Sam Kee", "first": {"weekday": "05:23", "sat": "05:23", "sun": "05:43"}, "last": {}},
-      {"line": "PGL", "towards": "Loop via Soo Teck", "first": {}, "last": {"weekday": "00:45", "sat": "00:45", "sun": "00:45"}}
-    ],
-    "soo-teck": [
-      {"line": "PGL", "towards": "Loop via Sam Kee", "first": {"weekday": "05:25", "sat": "05:25", "sun": "05:45"}, "last": {}},
-      {"line": "PGL", "towards": "Loop via Soo Teck", "first": {}, "last": {"weekday": "00:43", "sat": "00:43", "sun": "00:43"}}
+  "transfers": [
+    {
+      "station": "jurong-east",
+      "from": "NSL",
+      "to": "EWL",
+      "minutes": 0.2,
+      "note": "Cross-platform."
+    },
+    {
+      "station": "jurong-east",
+      "from": "EWL",
+      "to": "NSL",
+      "minutes": 0.2,
+      "note": "Cross-platform."
+    },
+    {
+      "station": "choa-chu-kang",
+      "from": "NSL",
+      "to": "BPL",
+      "minutes": 1.8
+    },
+    {
+      "station": "choa-chu-kang",
+      "from": "BPL",
+      "to": "NSL",
+      "minutes": 1.7
+    },
+    {
+      "station": "woodlands",
+      "from": "NSL",
+      "to": "TEL",
+      "minutes": 4.3
+    },
+    {
+      "station": "woodlands",
+      "from": "TEL",
+      "to": "NSL",
+      "minutes": 3.8
+    },
+    {
+      "station": "bishan",
+      "from": "NSL",
+      "to": "CCL",
+      "minutes": 2.5
+    },
+    {
+      "station": "bishan",
+      "from": "CCL",
+      "to": "NSL",
+      "minutes": 2.5
+    },
+    {
+      "station": "newton",
+      "from": "NSL",
+      "to": "DTL",
+      "minutes": 3.7
+    },
+    {
+      "station": "newton",
+      "from": "DTL",
+      "to": "NSL",
+      "minutes": 3.3
+    },
+    {
+      "station": "orchard",
+      "from": "NSL",
+      "to": "TEL",
+      "minutes": 3.2
+    },
+    {
+      "station": "orchard",
+      "from": "TEL",
+      "to": "NSL",
+      "minutes": 3.2
+    },
+    {
+      "station": "dhoby-ghaut",
+      "from": "NSL",
+      "to": "NEL",
+      "minutes": 3.3
+    },
+    {
+      "station": "dhoby-ghaut",
+      "from": "NEL",
+      "to": "NSL",
+      "minutes": 3.2
+    },
+    {
+      "station": "dhoby-ghaut",
+      "from": "NSL",
+      "to": "CCL",
+      "minutes": 1.7
+    },
+    {
+      "station": "dhoby-ghaut",
+      "from": "CCL",
+      "to": "NSL",
+      "minutes": 1.8
+    },
+    {
+      "station": "dhoby-ghaut",
+      "from": "NEL",
+      "to": "CCL",
+      "minutes": 1.8
+    },
+    {
+      "station": "dhoby-ghaut",
+      "from": "CCL",
+      "to": "NEL",
+      "minutes": 2
+    },
+    {
+      "station": "city-hall",
+      "from": "NSL",
+      "to": "EWL",
+      "minutes": 0.5,
+      "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."
+    },
+    {
+      "station": "city-hall",
+      "from": "EWL",
+      "to": "NSL",
+      "minutes": 0.5,
+      "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."
+    },
+    {
+      "station": "raffles-place",
+      "from": "NSL",
+      "to": "EWL",
+      "minutes": 0.5,
+      "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."
+    },
+    {
+      "station": "raffles-place",
+      "from": "EWL",
+      "to": "NSL",
+      "minutes": 0.5,
+      "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."
+    },
+    {
+      "station": "marina-bay",
+      "from": "NSL",
+      "to": "CCL",
+      "minutes": 3.2
+    },
+    {
+      "station": "marina-bay",
+      "from": "CCL",
+      "to": "NSL",
+      "minutes": 3.3
+    },
+    {
+      "station": "marina-bay",
+      "from": "NSL",
+      "to": "TEL",
+      "minutes": 5.2
+    },
+    {
+      "station": "marina-bay",
+      "from": "TEL",
+      "to": "NSL",
+      "minutes": 5.2
+    },
+    {
+      "station": "marina-bay",
+      "from": "CCL",
+      "to": "TEL",
+      "minutes": 3.7
+    },
+    {
+      "station": "marina-bay",
+      "from": "TEL",
+      "to": "CCL",
+      "minutes": 3.7
+    },
+    {
+      "station": "tampines",
+      "from": "EWL",
+      "to": "DTL",
+      "minutes": 6.3
+    },
+    {
+      "station": "tampines",
+      "from": "DTL",
+      "to": "EWL",
+      "minutes": 6
+    },
+    {
+      "station": "paya-lebar",
+      "from": "EWL",
+      "to": "CCL",
+      "minutes": 2.7
+    },
+    {
+      "station": "paya-lebar",
+      "from": "CCL",
+      "to": "EWL",
+      "minutes": 2.7
+    },
+    {
+      "station": "bugis",
+      "from": "EWL",
+      "to": "DTL",
+      "minutes": 4
+    },
+    {
+      "station": "bugis",
+      "from": "DTL",
+      "to": "EWL",
+      "minutes": 3.8
+    },
+    {
+      "station": "outram-park",
+      "from": "EWL",
+      "to": "NEL",
+      "minutes": 2.8
+    },
+    {
+      "station": "outram-park",
+      "from": "NEL",
+      "to": "EWL",
+      "minutes": 2.5
+    },
+    {
+      "station": "outram-park",
+      "from": "EWL",
+      "to": "TEL",
+      "minutes": 1.8
+    },
+    {
+      "station": "outram-park",
+      "from": "TEL",
+      "to": "EWL",
+      "minutes": 2
+    },
+    {
+      "station": "outram-park",
+      "from": "NEL",
+      "to": "TEL",
+      "minutes": 3.5
+    },
+    {
+      "station": "outram-park",
+      "from": "TEL",
+      "to": "NEL",
+      "minutes": 3.5
+    },
+    {
+      "station": "buona-vista",
+      "from": "EWL",
+      "to": "CCL",
+      "minutes": 2.8
+    },
+    {
+      "station": "buona-vista",
+      "from": "CCL",
+      "to": "EWL",
+      "minutes": 3.2
+    },
+    {
+      "station": "expo",
+      "from": "CGL",
+      "to": "DTL",
+      "minutes": 2.8
+    },
+    {
+      "station": "expo",
+      "from": "DTL",
+      "to": "CGL",
+      "minutes": 3
+    },
+    {
+      "station": "harbourfront",
+      "from": "NEL",
+      "to": "CCL",
+      "minutes": 1.8
+    },
+    {
+      "station": "harbourfront",
+      "from": "CCL",
+      "to": "NEL",
+      "minutes": 2
+    },
+    {
+      "station": "chinatown",
+      "from": "NEL",
+      "to": "DTL",
+      "minutes": 1.7
+    },
+    {
+      "station": "chinatown",
+      "from": "DTL",
+      "to": "NEL",
+      "minutes": 0.8
+    },
+    {
+      "station": "little-india",
+      "from": "NEL",
+      "to": "DTL",
+      "minutes": 3.2
+    },
+    {
+      "station": "little-india",
+      "from": "DTL",
+      "to": "NEL",
+      "minutes": 3
+    },
+    {
+      "station": "serangoon",
+      "from": "NEL",
+      "to": "CCL",
+      "minutes": 2.7
+    },
+    {
+      "station": "serangoon",
+      "from": "CCL",
+      "to": "NEL",
+      "minutes": 3.2
+    },
+    {
+      "station": "sengkang",
+      "from": "NEL",
+      "to": "SKL",
+      "minutes": 1.8
+    },
+    {
+      "station": "sengkang",
+      "from": "SKL",
+      "to": "NEL",
+      "minutes": 1.7
+    },
+    {
+      "station": "punggol",
+      "from": "NEL",
+      "to": "PGL",
+      "minutes": 1.5
+    },
+    {
+      "station": "punggol",
+      "from": "PGL",
+      "to": "NEL",
+      "minutes": 1.7
+    },
+    {
+      "station": "promenade",
+      "from": "CCL",
+      "to": "DTL",
+      "minutes": 1.5
+    },
+    {
+      "station": "promenade",
+      "from": "DTL",
+      "to": "CCL",
+      "minutes": 1.5
+    },
+    {
+      "station": "macpherson",
+      "from": "CCL",
+      "to": "DTL",
+      "minutes": 1.2
+    },
+    {
+      "station": "macpherson",
+      "from": "DTL",
+      "to": "CCL",
+      "minutes": 0.8
+    },
+    {
+      "station": "caldecott",
+      "from": "CCL",
+      "to": "TEL",
+      "minutes": 3.2
+    },
+    {
+      "station": "caldecott",
+      "from": "TEL",
+      "to": "CCL",
+      "minutes": 3.5
+    },
+    {
+      "station": "botanic-gardens",
+      "from": "CCL",
+      "to": "DTL",
+      "minutes": 3.2
+    },
+    {
+      "station": "botanic-gardens",
+      "from": "DTL",
+      "to": "CCL",
+      "minutes": 3.2
+    },
+    {
+      "station": "bayfront",
+      "from": "CCL",
+      "to": "DTL",
+      "minutes": 0.5,
+      "note": "Average: about 0.2 min on the same level, 0.8 min via the other level."
+    },
+    {
+      "station": "bayfront",
+      "from": "DTL",
+      "to": "CCL",
+      "minutes": 0.5,
+      "note": "Average: about 0.2 min on the same level, 0.8 min via the other level."
+    },
+    {
+      "station": "bukit-panjang",
+      "from": "DTL",
+      "to": "BPL",
+      "minutes": 4.5
+    },
+    {
+      "station": "bukit-panjang",
+      "from": "BPL",
+      "to": "DTL",
+      "minutes": 4.5
+    },
+    {
+      "station": "stevens",
+      "from": "DTL",
+      "to": "TEL",
+      "minutes": 1.8
+    },
+    {
+      "station": "stevens",
+      "from": "TEL",
+      "to": "DTL",
+      "minutes": 1.7
+    }
+  ],
+  "fares": {
+    "effective": "2025-12-27",
+    "source": "https://www.ptc.gov.sg/media-centre/newsroom/fare-review-exercise-2026/",
+    "adultCard": [
+      {
+        "upToKm": 3.2,
+        "cents": 128
+      },
+      {
+        "upToKm": 4.2,
+        "cents": 138
+      },
+      {
+        "upToKm": 5.2,
+        "cents": 149
+      },
+      {
+        "upToKm": 6.2,
+        "cents": 159
+      },
+      {
+        "upToKm": 7.2,
+        "cents": 168
+      },
+      {
+        "upToKm": 8.2,
+        "cents": 175
+      },
+      {
+        "upToKm": 9.2,
+        "cents": 182
+      },
+      {
+        "upToKm": 10.2,
+        "cents": 186
+      },
+      {
+        "upToKm": 11.2,
+        "cents": 190
+      },
+      {
+        "upToKm": 12.2,
+        "cents": 194
+      },
+      {
+        "upToKm": 13.2,
+        "cents": 198
+      },
+      {
+        "upToKm": 14.2,
+        "cents": 202
+      },
+      {
+        "upToKm": 15.2,
+        "cents": 207
+      },
+      {
+        "upToKm": 16.2,
+        "cents": 211
+      },
+      {
+        "upToKm": 17.2,
+        "cents": 215
+      },
+      {
+        "upToKm": 18.2,
+        "cents": 220
+      },
+      {
+        "upToKm": 19.2,
+        "cents": 224
+      },
+      {
+        "upToKm": 20.2,
+        "cents": 227
+      },
+      {
+        "upToKm": 21.2,
+        "cents": 230
+      },
+      {
+        "upToKm": 22.2,
+        "cents": 233
+      },
+      {
+        "upToKm": 23.2,
+        "cents": 236
+      },
+      {
+        "upToKm": 24.2,
+        "cents": 238
+      },
+      {
+        "upToKm": 25.2,
+        "cents": 240
+      },
+      {
+        "upToKm": 26.2,
+        "cents": 242
+      },
+      {
+        "upToKm": 27.2,
+        "cents": 243
+      },
+      {
+        "upToKm": 28.2,
+        "cents": 244
+      },
+      {
+        "upToKm": 29.2,
+        "cents": 245
+      },
+      {
+        "upToKm": 30.2,
+        "cents": 246
+      },
+      {
+        "upToKm": 31.2,
+        "cents": 247
+      },
+      {
+        "upToKm": 32.2,
+        "cents": 248
+      },
+      {
+        "upToKm": 33.2,
+        "cents": 249
+      },
+      {
+        "upToKm": 34.2,
+        "cents": 250
+      },
+      {
+        "upToKm": 35.2,
+        "cents": 251
+      },
+      {
+        "upToKm": 36.2,
+        "cents": 252
+      },
+      {
+        "upToKm": 37.2,
+        "cents": 253
+      },
+      {
+        "upToKm": 38.2,
+        "cents": 254
+      },
+      {
+        "upToKm": 39.2,
+        "cents": 255
+      },
+      {
+        "upToKm": 40.2,
+        "cents": 256
+      },
+      {
+        "upToKm": 999,
+        "cents": 257
+      }
     ]
   },
-  "firstLastSource": "https://www.lta.gov.sg/map/mrt/index.xml",
-  "transfers": [
-    {"station": "jurong-east", "from": "NSL", "to": "EWL", "minutes": 0.2, "note": "Cross-platform."},
-    {"station": "jurong-east", "from": "EWL", "to": "NSL", "minutes": 0.2, "note": "Cross-platform."},
-    {"station": "choa-chu-kang", "from": "NSL", "to": "BPL", "minutes": 1.8},
-    {"station": "choa-chu-kang", "from": "BPL", "to": "NSL", "minutes": 1.7},
-    {"station": "woodlands", "from": "NSL", "to": "TEL", "minutes": 4.3},
-    {"station": "woodlands", "from": "TEL", "to": "NSL", "minutes": 3.8},
-    {"station": "bishan", "from": "NSL", "to": "CCL", "minutes": 2.5},
-    {"station": "bishan", "from": "CCL", "to": "NSL", "minutes": 2.5},
-    {"station": "newton", "from": "NSL", "to": "DTL", "minutes": 3.7},
-    {"station": "newton", "from": "DTL", "to": "NSL", "minutes": 3.3},
-    {"station": "orchard", "from": "NSL", "to": "TEL", "minutes": 3.2},
-    {"station": "orchard", "from": "TEL", "to": "NSL", "minutes": 3.2},
-    {"station": "dhoby-ghaut", "from": "NSL", "to": "NEL", "minutes": 3.3},
-    {"station": "dhoby-ghaut", "from": "NEL", "to": "NSL", "minutes": 3.2},
-    {"station": "dhoby-ghaut", "from": "NSL", "to": "CCL", "minutes": 1.7},
-    {"station": "dhoby-ghaut", "from": "CCL", "to": "NSL", "minutes": 1.8},
-    {"station": "dhoby-ghaut", "from": "NEL", "to": "CCL", "minutes": 1.8},
-    {"station": "dhoby-ghaut", "from": "CCL", "to": "NEL", "minutes": 2.0},
-    {"station": "city-hall", "from": "NSL", "to": "EWL", "minutes": 0.5, "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."},
-    {"station": "city-hall", "from": "EWL", "to": "NSL", "minutes": 0.5, "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."},
-    {"station": "raffles-place", "from": "NSL", "to": "EWL", "minutes": 0.5, "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."},
-    {"station": "raffles-place", "from": "EWL", "to": "NSL", "minutes": 0.5, "note": "Average: about 0.2 min cross-platform, 0.8 min via the other level."},
-    {"station": "marina-bay", "from": "NSL", "to": "CCL", "minutes": 3.2},
-    {"station": "marina-bay", "from": "CCL", "to": "NSL", "minutes": 3.3},
-    {"station": "marina-bay", "from": "NSL", "to": "TEL", "minutes": 5.2},
-    {"station": "marina-bay", "from": "TEL", "to": "NSL", "minutes": 5.2},
-    {"station": "marina-bay", "from": "CCL", "to": "TEL", "minutes": 3.7},
-    {"station": "marina-bay", "from": "TEL", "to": "CCL", "minutes": 3.7},
-    {"station": "tampines", "from": "EWL", "to": "DTL", "minutes": 6.3},
-    {"station": "tampines", "from": "DTL", "to": "EWL", "minutes": 6.0},
-    {"station": "paya-lebar", "from": "EWL", "to": "CCL", "minutes": 2.7},
-    {"station": "paya-lebar", "from": "CCL", "to": "EWL", "minutes": 2.7},
-    {"station": "bugis", "from": "EWL", "to": "DTL", "minutes": 4.0},
-    {"station": "bugis", "from": "DTL", "to": "EWL", "minutes": 3.8},
-    {"station": "outram-park", "from": "EWL", "to": "NEL", "minutes": 2.8},
-    {"station": "outram-park", "from": "NEL", "to": "EWL", "minutes": 2.5},
-    {"station": "outram-park", "from": "EWL", "to": "TEL", "minutes": 1.8},
-    {"station": "outram-park", "from": "TEL", "to": "EWL", "minutes": 2.0},
-    {"station": "outram-park", "from": "NEL", "to": "TEL", "minutes": 3.5},
-    {"station": "outram-park", "from": "TEL", "to": "NEL", "minutes": 3.5},
-    {"station": "buona-vista", "from": "EWL", "to": "CCL", "minutes": 2.8},
-    {"station": "buona-vista", "from": "CCL", "to": "EWL", "minutes": 3.2},
-    {"station": "expo", "from": "CGL", "to": "DTL", "minutes": 2.8},
-    {"station": "expo", "from": "DTL", "to": "CGL", "minutes": 3.0},
-    {"station": "harbourfront", "from": "NEL", "to": "CCL", "minutes": 1.8},
-    {"station": "harbourfront", "from": "CCL", "to": "NEL", "minutes": 2.0},
-    {"station": "chinatown", "from": "NEL", "to": "DTL", "minutes": 1.7},
-    {"station": "chinatown", "from": "DTL", "to": "NEL", "minutes": 0.8},
-    {"station": "little-india", "from": "NEL", "to": "DTL", "minutes": 3.2},
-    {"station": "little-india", "from": "DTL", "to": "NEL", "minutes": 3.0},
-    {"station": "serangoon", "from": "NEL", "to": "CCL", "minutes": 2.7},
-    {"station": "serangoon", "from": "CCL", "to": "NEL", "minutes": 3.2},
-    {"station": "sengkang", "from": "NEL", "to": "SKL", "minutes": 1.8},
-    {"station": "sengkang", "from": "SKL", "to": "NEL", "minutes": 1.7},
-    {"station": "punggol", "from": "NEL", "to": "PGL", "minutes": 1.5},
-    {"station": "punggol", "from": "PGL", "to": "NEL", "minutes": 1.7},
-    {"station": "promenade", "from": "CCL", "to": "DTL", "minutes": 1.5},
-    {"station": "promenade", "from": "DTL", "to": "CCL", "minutes": 1.5},
-    {"station": "macpherson", "from": "CCL", "to": "DTL", "minutes": 1.2},
-    {"station": "macpherson", "from": "DTL", "to": "CCL", "minutes": 0.8},
-    {"station": "caldecott", "from": "CCL", "to": "TEL", "minutes": 3.2},
-    {"station": "caldecott", "from": "TEL", "to": "CCL", "minutes": 3.5},
-    {"station": "botanic-gardens", "from": "CCL", "to": "DTL", "minutes": 3.2},
-    {"station": "botanic-gardens", "from": "DTL", "to": "CCL", "minutes": 3.2},
-    {"station": "bayfront", "from": "CCL", "to": "DTL", "minutes": 0.5, "note": "Average: about 0.2 min on the same level, 0.8 min via the other level."},
-    {"station": "bayfront", "from": "DTL", "to": "CCL", "minutes": 0.5, "note": "Average: about 0.2 min on the same level, 0.8 min via the other level."},
-    {"station": "bukit-panjang", "from": "DTL", "to": "BPL", "minutes": 4.5},
-    {"station": "bukit-panjang", "from": "BPL", "to": "DTL", "minutes": 4.5},
-    {"station": "stevens", "from": "DTL", "to": "TEL", "minutes": 1.8},
-    {"station": "stevens", "from": "TEL", "to": "DTL", "minutes": 1.7}
-  ],
-  "fares": {"effective": "2025-12-27", "source": "https://www.ptc.gov.sg/media-centre/newsroom/fare-review-exercise-2026/", "adultCard": [{"upToKm": 3.2, "cents": 128}, {"upToKm": 4.2, "cents": 138}, {"upToKm": 5.2, "cents": 149}, {"upToKm": 6.2, "cents": 159}, {"upToKm": 7.2, "cents": 168}, {"upToKm": 8.2, "cents": 175}, {"upToKm": 9.2, "cents": 182}, {"upToKm": 10.2, "cents": 186}, {"upToKm": 11.2, "cents": 190}, {"upToKm": 12.2, "cents": 194}, {"upToKm": 13.2, "cents": 198}, {"upToKm": 14.2, "cents": 202}, {"upToKm": 15.2, "cents": 207}, {"upToKm": 16.2, "cents": 211}, {"upToKm": 17.2, "cents": 215}, {"upToKm": 18.2, "cents": 220}, {"upToKm": 19.2, "cents": 224}, {"upToKm": 20.2, "cents": 227}, {"upToKm": 21.2, "cents": 230}, {"upToKm": 22.2, "cents": 233}, {"upToKm": 23.2, "cents": 236}, {"upToKm": 24.2, "cents": 238}, {"upToKm": 25.2, "cents": 240}, {"upToKm": 26.2, "cents": 242}, {"upToKm": 27.2, "cents": 243}, {"upToKm": 28.2, "cents": 244}, {"upToKm": 29.2, "cents": 245}, {"upToKm": 30.2, "cents": 246}, {"upToKm": 31.2, "cents": 247}, {"upToKm": 32.2, "cents": 248}, {"upToKm": 33.2, "cents": 249}, {"upToKm": 34.2, "cents": 250}, {"upToKm": 35.2, "cents": 251}, {"upToKm": 36.2, "cents": 252}, {"upToKm": 37.2, "cents": 253}, {"upToKm": 38.2, "cents": 254}, {"upToKm": 39.2, "cents": 255}, {"upToKm": 40.2, "cents": 256}, {"upToKm": 999, "cents": 257}]},
-  "faresNext": {"effective": "2026-12-26", "source": "https://www.ptc.gov.sg/media-centre/newsroom/fare-review-exercise-2026/", "adultCard": [{"upToKm": 3.2, "cents": 140}, {"upToKm": 4.2, "cents": 151}, {"upToKm": 5.2, "cents": 162}, {"upToKm": 6.2, "cents": 172}, {"upToKm": 7.2, "cents": 181}, {"upToKm": 8.2, "cents": 188}, {"upToKm": 9.2, "cents": 195}, {"upToKm": 10.2, "cents": 199}, {"upToKm": 11.2, "cents": 203}, {"upToKm": 12.2, "cents": 207}, {"upToKm": 13.2, "cents": 211}, {"upToKm": 14.2, "cents": 215}, {"upToKm": 15.2, "cents": 220}, {"upToKm": 16.2, "cents": 224}, {"upToKm": 17.2, "cents": 228}, {"upToKm": 18.2, "cents": 233}, {"upToKm": 19.2, "cents": 237}, {"upToKm": 20.2, "cents": 240}, {"upToKm": 21.2, "cents": 243}, {"upToKm": 22.2, "cents": 246}, {"upToKm": 23.2, "cents": 249}, {"upToKm": 24.2, "cents": 251}, {"upToKm": 25.2, "cents": 253}, {"upToKm": 26.2, "cents": 255}, {"upToKm": 27.2, "cents": 256}, {"upToKm": 28.2, "cents": 257}, {"upToKm": 29.2, "cents": 258}, {"upToKm": 30.2, "cents": 259}, {"upToKm": 31.2, "cents": 260}, {"upToKm": 32.2, "cents": 261}, {"upToKm": 33.2, "cents": 262}, {"upToKm": 34.2, "cents": 263}, {"upToKm": 35.2, "cents": 264}, {"upToKm": 36.2, "cents": 265}, {"upToKm": 37.2, "cents": 266}, {"upToKm": 38.2, "cents": 267}, {"upToKm": 39.2, "cents": 268}, {"upToKm": 40.2, "cents": 269}, {"upToKm": 999, "cents": 270}]}
+  "faresNext": {
+    "effective": "2026-12-26",
+    "source": "https://www.ptc.gov.sg/media-centre/newsroom/fare-review-exercise-2026/",
+    "adultCard": [
+      {
+        "upToKm": 3.2,
+        "cents": 140
+      },
+      {
+        "upToKm": 4.2,
+        "cents": 151
+      },
+      {
+        "upToKm": 5.2,
+        "cents": 162
+      },
+      {
+        "upToKm": 6.2,
+        "cents": 172
+      },
+      {
+        "upToKm": 7.2,
+        "cents": 181
+      },
+      {
+        "upToKm": 8.2,
+        "cents": 188
+      },
+      {
+        "upToKm": 9.2,
+        "cents": 195
+      },
+      {
+        "upToKm": 10.2,
+        "cents": 199
+      },
+      {
+        "upToKm": 11.2,
+        "cents": 203
+      },
+      {
+        "upToKm": 12.2,
+        "cents": 207
+      },
+      {
+        "upToKm": 13.2,
+        "cents": 211
+      },
+      {
+        "upToKm": 14.2,
+        "cents": 215
+      },
+      {
+        "upToKm": 15.2,
+        "cents": 220
+      },
+      {
+        "upToKm": 16.2,
+        "cents": 224
+      },
+      {
+        "upToKm": 17.2,
+        "cents": 228
+      },
+      {
+        "upToKm": 18.2,
+        "cents": 233
+      },
+      {
+        "upToKm": 19.2,
+        "cents": 237
+      },
+      {
+        "upToKm": 20.2,
+        "cents": 240
+      },
+      {
+        "upToKm": 21.2,
+        "cents": 243
+      },
+      {
+        "upToKm": 22.2,
+        "cents": 246
+      },
+      {
+        "upToKm": 23.2,
+        "cents": 249
+      },
+      {
+        "upToKm": 24.2,
+        "cents": 251
+      },
+      {
+        "upToKm": 25.2,
+        "cents": 253
+      },
+      {
+        "upToKm": 26.2,
+        "cents": 255
+      },
+      {
+        "upToKm": 27.2,
+        "cents": 256
+      },
+      {
+        "upToKm": 28.2,
+        "cents": 257
+      },
+      {
+        "upToKm": 29.2,
+        "cents": 258
+      },
+      {
+        "upToKm": 30.2,
+        "cents": 259
+      },
+      {
+        "upToKm": 31.2,
+        "cents": 260
+      },
+      {
+        "upToKm": 32.2,
+        "cents": 261
+      },
+      {
+        "upToKm": 33.2,
+        "cents": 262
+      },
+      {
+        "upToKm": 34.2,
+        "cents": 263
+      },
+      {
+        "upToKm": 35.2,
+        "cents": 264
+      },
+      {
+        "upToKm": 36.2,
+        "cents": 265
+      },
+      {
+        "upToKm": 37.2,
+        "cents": 266
+      },
+      {
+        "upToKm": 38.2,
+        "cents": 267
+      },
+      {
+        "upToKm": 39.2,
+        "cents": 268
+      },
+      {
+        "upToKm": 40.2,
+        "cents": 269
+      },
+      {
+        "upToKm": 999,
+        "cents": 270
+      }
+    ]
+  }
 }

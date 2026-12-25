@@ -13,11 +13,17 @@ export function serviceDay(t: CityTime, meta: Pick<CityMeta, "holidays">): { iso
   return { iso, kind: w === 0 || meta.holidays.includes(iso) ? "sun" : w === 6 ? "sat" : "weekday" };
 }
 
-/** `old` marks an answer that rests on a timetable published before the line last changed. */
-export type Last = { at: number; old: boolean; /** minutes lost changing trains part-way along a leg */ lost?: number };
+export type Last = { at: number; /** minutes lost changing trains part-way along a leg */ lost?: number };
 const GRACE = 1; // a minute in hand at every change
 const later = (a: Last | null, b: Last | null) => (!a ? b : !b ? a : b.at > a.at ? b : a);
 const ride = (n: Network, line: string, ids: string[]) => ids.slice(1).reduce((t, id, i) => t + edgeBetween(n, line, ids[i], id)!.minutes, 0);
+const rides = new WeakMap<Service, number[]>();
+/** Minutes from boarding to each stop ahead. */
+function rideTimes(n: Network, from: string, s: Service) {
+  let out = rides.get(s);
+  if (!out) { let gone = 0; rides.set(s, (out = s.path.map((id, i) => (gone += edgeBetween(n, s.line, i ? s.path[i - 1] : from, id)!.minutes)))); }
+  return out;
+}
 /** How many stops of the way from `stations[0]` this train covers. */
 const covers = (s: Service, stations: string[]) => { let k = 0; while (k < s.path.length && s.path[k] === stations[k + 1]) k++; return k; };
 
@@ -25,40 +31,40 @@ const covers = (s: Service, stations: string[]) => { let k = 0; while (k < s.pat
 export function lastAlong(n: Network, line: string, stations: string[], kind: DayKind, iso: string): Last | null {
   let best: Last | null = null;
   for (const s of services(n, kind, iso).get(stations[0]) ?? []) {
-    if (s.line !== line || s.last === undefined) continue;
+    if (s.line !== line) continue;
     const k = covers(s, stations);
-    if (k === stations.length - 1) best = later(best, { at: s.last, old: s.old });
+    if (k === stations.length - 1) best = later(best, { at: s.last });
     else if (k && k === s.path.length) {
       const on = lastAlong(n, line, stations.slice(k), kind, iso);
-      if (on) best = later(best, { at: Math.min(s.last, on.at - ride(n, line, stations.slice(0, k + 1)) - changeMinutes(n, stations[k], line, line) - GRACE), old: s.old || on.old, lost: (on.lost ?? 0) + changeMinutes(n, stations[k], line, line) + GRACE });
+      if (on) best = later(best, { at: Math.min(s.last, on.at - ride(n, line, stations.slice(0, k + 1)) - changeMinutes(n, stations[k], line, line) - GRACE), lost: (on.lost ?? 0) + changeMinutes(n, stations[k], line, line) + GRACE });
     }
   }
   return best;
 }
 
-/** Latest minute you can board the first train and still make every change. Null if any leg is unpublished. */
+/** Latest minute you can board the first train and still make every change. Null if no train runs a leg that day. */
 export function lastDeparture(n: Network, route: Route, kind: DayKind, iso: string): Last | null {
-  let elapsed = 0, at = Infinity, old = false;
+  let elapsed = 0, at = Infinity;
   for (let i = 0; i < route.legs.length; i++) {
     const leg = route.legs[i], last = lastAlong(n, leg.line, leg.stations, kind, iso);
     if (!last) return null;
     if (i) elapsed += changeMinutes(n, leg.stations[0], route.legs[i - 1].line, leg.line) + GRACE;
-    at = Math.min(at, last.at - elapsed); old ||= last.old;
+    at = Math.min(at, last.at - elapsed);
     elapsed += leg.minutes + (last.lost ?? 0);
   }
-  return { at: Math.floor(at), old };
+  return { at: Math.floor(at) };
 }
 
 /** First train that sets off the right way and goes as far as this leg does. */
 export function firstAlong(n: Network, line: string, stations: string[], kind: DayKind, iso: string): number | null {
-  const going = (services(n, kind, iso).get(stations[0]) ?? []).filter((s) => s.line === line && s.first !== undefined && covers(s, stations));
+  const going = (services(n, kind, iso).get(stations[0]) ?? []).filter((s) => s.line === line && covers(s, stations));
   const whole = going.filter((s) => covers(s, stations) === stations.length - 1), use = whole.length ? whole : going;
-  return use.length ? Math.min(...use.map((s) => s.first!)) : null;
+  return use.length ? Math.min(...use.map((s) => s.first)) : null;
 }
 
 /**
  * The way that still works latest at night, which is often not the quickest one. Works backwards from
- * the destination: the latest you can stand on each platform and still get there on published trains.
+ * the destination: the latest you can stand on each platform and still get there on scheduled trains.
  */
 export function latestTrip(n: Network, from: string, to: string, kind: DayKind, iso: string, avoid = new Set<string>()): { last: Last; route: Route } | null {
   type Best = Last & { path: string[]; next?: string };
@@ -68,15 +74,15 @@ export function latestTrip(n: Network, from: string, to: string, kind: DayKind, 
     for (const [a, list] of all) {
       if (a === to) continue;
       for (const s of list) {
-        if (s.last === undefined || avoid.has(s.line)) continue;
-        let gone = 0, prev = a;
+        if (avoid.has(s.line)) continue;
+        const minutes = rideTimes(n, a, s);
         for (let i = 0; i < s.path.length; i++) {
-          const e = s.path[i];
-          gone += edgeBetween(n, s.line, prev, e)!.minutes; prev = e;
-          let got: Best | null = e === to ? { at: s.last, old: s.old, path: s.path.slice(0, i + 1) } : null;
+          const e = s.path[i], gone = minutes[i];
+          if (e === a) break;
+          let got: Best | null = e === to ? { at: s.last, path: s.path.slice(0, i + 1) } : null;
           if (!got) for (const [line, b] of best.get(e) ?? []) {
             const at = Math.min(s.last, b.at - gone - changeMinutes(n, e, s.line, line) - GRACE);
-            if (!got || at > got.at) got = { at, old: s.old || b.old, path: s.path.slice(0, i + 1), next: line };
+            if (!got || at > got.at) got = { at, path: s.path.slice(0, i + 1), next: line };
           }
           if (got) {
             const here = best.get(a) ?? new Map<string, Best>(), was = here.get(s.line);
@@ -95,7 +101,7 @@ export function latestTrip(n: Network, from: string, to: string, kind: DayKind, 
     parts.push({ line, stations: [id, ...b.path] });
     id = b.path[b.path.length - 1]; line = b.next;
   }
-  return { last: { at: Math.floor(start[1].at), old: start[1].old }, route: assemble(n, parts, iso) };
+  return { last: { at: Math.floor(start[1].at) }, route: assemble(n, parts, iso) };
 }
 export const clockOf = (m: number) => { const x = ((Math.round(m) % 1440) + 1440) % 1440; return `${String(Math.floor(x / 60)).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`; };
 export const minutesLeft = (last: number, t: CityTime) => last - serviceNow(t);

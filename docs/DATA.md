@@ -42,10 +42,7 @@ Track geometry between consecutive branch stations, in branch order, simplified 
 type Ops = {
   asOf: string; sources: string[]
   runMinutes: Record<"LINE:fromId:toId", number>   // in branch order, ride + dwell
-  headways: { line: string; peak: [number, number]; offPeak: [number, number]; source: string }[] // minutes
-  firstLast: Record<stationId, { line: string; towards: string /* station id or label */;
-    first: { weekday?: string; sat?: string; sun?: string }; last: { weekday?: string; sat?: string; sun?: string } }[]>
-  firstLastSource?: string
+  headways: { line: string; peak: [number, number]; offPeak: [number, number] }[] // minutes
   transfers: { station: string; from: string; to: string; minutes: number; note?: string }[]  // line ids
   fares: { effective: string; source: string; adultCard: { upToKm: number; cents: number }[] }
 }
@@ -76,4 +73,10 @@ type Notice = { id: string; title: string; body: string; lines: string[]; statio
 - `CityMeta.opensAt`: the minute of the day a new station admits passengers. Until then it counts as shut.
 - `CityMeta.lateNights`: rough extra minutes on announced late nights. Only the drawn trains use it.
 
-First and last trains are answered in `src/lib/services.ts`, which turns every timetable row into the stations its trains call at. Rows past their `validTo` are still used, and the reader is told the times are from before the line was extended. **To do after 26 December 2026:** replace the Downtown and Thomson-East Coast rows with the new timetable.
+## timetable.json
+
+Every train of a weekday, Saturday and Sunday (or holiday), built by `scripts/build-timetable.mjs`; do not edit it by hand. The type is `Timetable` in `src/lib/timetable.ts`. A `days` key can also be a date, for a night with special hours: it replaces the usual timetable that day for the lines it contains. The script also writes `runMinutes` and `headways` in `ops.json`.
+
+`src/lib/services.ts` answers first and last trains from it, `departures` in `src/lib/timetable.ts` the next trains, and `src/lib/trains.ts` draws them.
+
+**To do before 31 December 2026:** run the script again and check that New Year's Eve is included.

@@ -1,3 +1,4 @@
+import type { Timetable } from "./timetable";
 import type { Line, LngLat, Ops, Station, Stop } from "./types";
 
 export type Edge = {
@@ -11,7 +12,7 @@ export type Network = {
   /** station id -> edges touching it */
   touching: Map<string, Edge[]>;
   shapes: Record<string, LngLat[]>;
-  ops: Ops;
+  ops: Ops; timetable: Timetable;
 };
 
 const R = 6371;
@@ -44,7 +45,7 @@ export function fuzzyDate(x?: string) {
 }
 export const stopOn = (s: Station, line: string): Stop | undefined => s.stops.find((x) => x.line === line);
 
-export function buildNetwork(d: { lines: Line[]; stations: Station[]; shapes: Record<string, LngLat[]>; ops: Ops }): Network {
+export function buildNetwork(d: { lines: Line[]; stations: Station[]; shapes: Record<string, LngLat[]>; ops: Ops; timetable: Timetable }): Network {
   const station = new Map(d.stations.map((s) => [s.id, s]));
   const line = new Map(d.lines.map((l) => [l.id, l]));
   const edges: Edge[] = [];
@@ -68,7 +69,7 @@ export function buildNetwork(d: { lines: Line[]; stations: Station[]; shapes: Re
       }
     }
   }
-  return { lines: d.lines, line, stations: d.stations, station, edges, edge, touching, shapes: d.shapes, ops: d.ops };
+  return { lines: d.lines, line, stations: d.stations, station, edges, edge, touching, shapes: d.shapes, ops: d.ops, timetable: d.timetable };
 }
 
 export function edgeBetween(n: Network, line: string, a: string, b: string) {

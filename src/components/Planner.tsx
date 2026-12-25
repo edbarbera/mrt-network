@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { plate } from "@/engine/palette";
 import { opening, serviceNow } from "@/lib/clock";
-import { clockOf, duration, firstAlong, lastDeparture, latestTrip, minutesLeft, serviceDay } from "@/lib/lastTrain";
+import { clockOf, duration, firstAlong, lastDeparture, latestTrip, minutesLeft, serviceDay, type Last } from "@/lib/lastTrain";
 import { isOpen, km } from "@/lib/network";
 import { assemble, fareCents, findRoute, type Route } from "@/lib/router";
 import type { Notice } from "@/lib/types";
@@ -107,7 +107,7 @@ function Suggestions({ pick }: { pick: (a: string, b: string) => void }) {
   );
 }
 
-function Summary({ route, from, to, last, later, swapped, extended }: { route: Route; from: string; to: string; last: { at: number; old: boolean } | null; /** when another way still works well after this one */ later?: number; swapped: boolean; extended?: Notice }) {
+function Summary({ route, from, to, last, later, swapped, extended }: { route: Route; from: string; to: string; last: Last | null; /** when another way still works well after this one */ later?: number; swapped: boolean; extended?: Notice }) {
   const { network, meta, today } = useCity(), now = useNow(meta.timezone, 15_000), feed = useApp((s) => s.live?.weather), w = feed?.data?.stations;
   if (!network || !now) return null;
   const day = serviceDay(now, meta), left = last && minutesLeft(last.at, now), leg = route.legs[0];
@@ -130,11 +130,11 @@ function Summary({ route, from, to, last, later, swapped, extended }: { route: R
       <p className="note num">
         {early ? <>Too early. The first train this way is around <b>{clockOf(first)}</b>.</>
           : extended ? <><b>Trains run later than usual tonight.</b> {last && <>This trip usually ends about {clockOf(last.at)}. </>}{extended.body} <a href={extended.source} target="_blank" rel="noreferrer">Official notice</a></>
-          : !last ? <>The last train for this trip is not published here. {lta} if it is late.</>
-          : left! < 0 ? (last.old ? <>Probably too late. The last train that made this trip left about <b>{clockOf(last.at)}</b> on the timetable from before the line was extended. {lta}.</> : <>Too late for this trip tonight. The last train that makes it left about <b>{clockOf(last.at)}</b>.</>)
-          : <>Last train that makes this trip: about <b>{clockOf(last.at)}</b>{left! < 240 && <>, in {duration(left!)}</>}. {left! < 45 && <b style={{ color: "var(--bad)" }}>Go now rather than later. </b>}{later !== undefined && <>Another way works until about {clockOf(later)}. </>}{last.old && <>That is the timetable from before the line was extended, so it may have moved. {lta}.</>}</>}
+          : !last ? <>No train is scheduled the whole way tonight. {lta} before you set out.</>
+          : left! < 0 ? <>Too late for this trip tonight. The last train that makes it left about <b>{clockOf(last.at)}</b>.</>
+          : <>Last train that makes this trip: about <b>{clockOf(last.at)}</b>{left! < 240 && <>, in {duration(left!)}</>}. {left! < 45 && <b style={{ color: "var(--bad)" }}>Go now rather than later. </b>}{later !== undefined && <>Another way works until about {clockOf(later)}. </>}</>}
       </p>
-      <p className="source">Times include an average wait and walking between platforms. Estimated from published times, so leave a margin.</p>
+      <p className="source">Times include an average wait and walking between platforms. Last trains come from LTA&rsquo;s timetable. Leave a margin.</p>
     </section>
   );
 }

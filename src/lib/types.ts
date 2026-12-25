@@ -15,17 +15,10 @@ export type Station = {
   id: string; name: string; names: { zh?: string; ta?: string; ms?: string };
   lat: number; lng: number; stops: Stop[]; exits: Exit[]; depthM?: number; wiki?: string;
 };
-export type FirstLast = {
-  line: string; towards: string;
-  validTo?: string;
-  first: { weekday?: string; sat?: string; sun?: string };
-  last: { weekday?: string; sat?: string; sun?: string };
-};
 export type Ops = {
   asOf: string; sources: string[];
   runMinutes: Record<string, number>;
-  headways: { line: string; peak: [number, number]; offPeak: [number, number]; source: string }[];
-  firstLast: Record<string, FirstLast[]>; firstLastSource?: string;
+  headways: { line: string; peak: [number, number]; offPeak: [number, number] }[];
   transfers: { station: string; from: string; to: string; minutes: number; note?: string }[];
   fares: Fares; faresNext?: Fares;
 };

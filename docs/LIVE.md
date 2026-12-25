@@ -67,7 +67,11 @@ Each call returns `Link`, a file URL that expires after 15 minutes.
 
 The capitalisation of `RealTime` and `Realtime` differs between the two paths in the guide. Copy it exactly.
 
-`GTFSScheduleTrain` is the best next step for this project. It should replace the run minutes and first/last trains in `ops.json` under an open licence, and cover Bedok South, Sungei Bedok and Xilin. Its contents have not been inspected.
+`GTFSScheduleTrain` is the timetable the app runs on, packed by `scripts/build-timetable.mjs`. Seen on 26 December 2026: the answer is `value[0].link`, a 4.7 MB ZIP dated 23 December with about 25,000 trips. Things to know:
+- Holiday weeks bend the day flags in `calendar.txt`, so the script goes by the service name (`WD`, `WE`, `PH`).
+- Nights with special hours appear as services valid for one date (`..._XMAS_EVE`), and only shortly before. New Year's Eve was not in it yet.
+- Circle Line trains are cut into laps that share a `block_id`. The app joins them again.
+- Compared with the times on LTA's station pages: East West Line last trains agree within a minute at all 192 checks, and Thomson-East Coast at all 507 that could be compared. Bukit Panjang LRT differs most: its last trains are about 50 minutes earlier in the file than on the pages.
 
 ### Real-time train arrivals
 There is no such API. In January 2026 the Ministry of Transport [said](https://www.mot.gov.sg/news-resources/newsroom/proposal-to-publish-real-time-train-arrival-data-on-lta-datamall/) LTA does not provide the data online because trains are frequent. The later trip-update feed covers disruptions only. Moving trains on the map must be labelled as simulated or timetable-based.
@@ -171,6 +175,6 @@ No keyless source with clear permission was found. Use `TrainServiceAlerts` with
 | SBS Transit website | Terms page could not be read. Treat as link only |
 | LTA RSS | None found; two likely addresses returned 404 |
 
-## Licence risk in ops.json
+## Licence of train times
 
-First/last trains, headways and the run minutes derived from them were read from LTA and SBS Transit web pages, not from an open dataset. LTA's site terms ask for written permission to republish. Replace them with `GTFSScheduleTrain`, or get permission, before a public launch.
+Train times, running times and frequencies come from `GTFSScheduleTrain` under the Singapore Open Data Licence, with the credit on `/sg/about`. Until 26 December 2026 they were read from LTA and SBS Transit web pages; none of that is used any more.

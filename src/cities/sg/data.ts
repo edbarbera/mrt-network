@@ -5,5 +5,6 @@ import lines from "./lines.json";
 import ops from "./ops.json";
 import shapes from "./shapes.json";
 import stations from "./stations.json";
+import timetable from "./timetable.json";
 
-export const data = { lines, stations, shapes, ops, land, diagram } as unknown as CityData;
+export const data = { lines, stations, shapes, ops, timetable, land, diagram } as unknown as CityData;

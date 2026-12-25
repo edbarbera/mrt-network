@@ -15,11 +15,11 @@ export function MapCaption() {
   const now = useNow(meta.timezone, 5000);
   const [count, setCount] = useState(0);
   const day = now && serviceDay(now, meta), nightIso = day?.iso, kind = day?.kind;
-  const runs = useMemo(() => (network && today && nightIso && kind ? makeRuns(network, today, { kind, late: meta.lateNights[nightIso] }) : null), [network, today, nightIso, kind, meta]);
+  const runs = useMemo(() => (network && today && nightIso && kind ? makeRuns(network, today, { kind, iso: nightIso, late: meta.lateNights[nightIso] }) : null), [network, today, nightIso, kind, meta]);
   useEffect(() => { if (runs && now && network) setCount(trainsAt(network, runs, now).length); }, [runs, now, network]);
   if ((date && date !== today) || marks) return null;
   // Up close the title would sit on the names, but drawn trains still have to say what they are.
-  if (close) return trains ? <div className="over caption close"><p className="small">Trains are estimated from the timetable.</p></div> : null;
+  if (close) return trains ? <div className="over caption close"><p className="small">Trains are drawn from the timetable, not tracked.</p></div> : null;
   const from = network?.station.get(origin)?.name;
   const title = { loop: "The Loop", island: "The Island", minutes: from ? `Minutes from ${from}` : "Minutes", depth: "Depth" }[view];
   const body = {
@@ -35,7 +35,7 @@ export function MapCaption() {
       <b>{title}</b>
       <p className={view === "depth" ? "small keep" : "small"}>{body}</p>
       {layer === "heat" || layer === "rain" ? <p className="small keep">{layer === "heat" ? "Air temperature" : "Rain in the last 5 minutes"} from NEA sensors{at ? `, ${at}` : ""}.</p>
-        : trains && st && (st.running ? <p className="small num keep">{count} trains, estimated from the timetable.</p>
+        : trains && st && (st.running ? <p className="small num keep">{count} trains, drawn from the timetable.</p>
           : <p className="small num keep">The network is asleep. First trains in about {st.startsIn! >= 60 ? `${Math.floor(st.startsIn! / 60)} h ` : ""}{st.startsIn! % 60} min.</p>)}
     </div>
   );

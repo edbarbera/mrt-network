@@ -5,9 +5,10 @@ import { diagramPositions } from "@/engine/diagram";
 import { makeLayouts } from "@/engine/layouts";
 import { cityTime } from "./clock";
 import { clockOf, firstAlong, lastAlong, lastDeparture, latestTrip, serviceDay } from "./lastTrain";
-import { buildNetwork, fuzzyDate, isOpen, networkDate } from "./network";
+import { buildNetwork, edgeBetween, fuzzyDate, isOpen, networkDate } from "./network";
 import { fareCents, findRoute, minutesFrom } from "./router";
-import { services } from "./services";
+import { services, waysFrom } from "./services";
+import { departures, tripsOn } from "./timetable";
 import { makeRuns, trainsAt } from "./trains";
 
 const n = buildNetwork(data), iso = "2026-12-25", route = (a: string, b: string, o = {}) => findRoute(n, a, b, { iso, ...o })!;
@@ -76,19 +77,20 @@ describe("last trains", () => {
     expect(serviceDay(at("2026-12-25T12:00:00+08:00"), cities.sg).kind).toBe("sun");
     expect(serviceDay(at("2026-12-26T12:00:00+08:00"), cities.sg).kind).toBe("sat");
   });
-  const day = "2026-12-22", last = (a: string, b: string, when = day) => { const x = lastDeparture(n, route(a, b, { iso: when }), "weekday", when); return x && clockOf(x.at); };
-  it("knows which stations every published row serves", () => {
-    const known = services(n, "weekday", day), lost: string[] = [];
-    for (const [id, rows] of Object.entries(n.ops.firstLast)) for (const r of rows) {
-      if (/last connection|East Loop|West Loop/.test(r.towards) || !(r.first.weekday || r.last.weekday)) continue;
-      if (!known.get(id)?.some((s) => s.line === r.line && s.towards === r.towards)) lost.push(`${id} ${r.line} ${r.towards}`);
+  const day = "2026-12-29", last = (a: string, b: string, when = day) => { const x = lastDeparture(n, route(a, b, { iso: when }), "weekday", when); return x && clockOf(x.at); };
+  it("follows real track, and never runs a station past itself", () => {
+    for (const kind of ["weekday", "sat", "sun"] as const) for (const [id, list] of services(n, kind, day)) for (const s of list) {
+      [id, ...s.path].forEach((x, i, all) => { if (i) expect(edgeBetween(n, s.line, all[i - 1], x), `${s.line} ${id} ${all[i - 1]} ${x}`).toBeDefined(); });
+      expect(s.path.slice(0, -1)).not.toContain(id);
+      expect(s.last).toBeGreaterThanOrEqual(s.first);
     }
-    expect(lost).toEqual([]);
-    for (const [id, list] of known) for (const s of list) [id, ...s.path].forEach((x, i, all) => { if (i) expect(n.edge.has(`${s.line}:${all[i - 1]}:${x}`) || n.edge.has(`${s.line}:${x}:${all[i - 1]}`), `${id} ${s.towards}`).toBe(true); });
   });
-  it("matches the published time on a direct trip, ignoring trains that stop short", () => {
-    expect(last("bishan", "marina-south-pier")).toBe("23:37");
-    expect(last("bishan", "toa-payoh")).toBe("00:15");
+  it("covers every open station in both directions, new ones included", () => {
+    for (const kind of ["weekday", "sat", "sun"] as const) for (const e of n.edges) if (!e.future) for (const [a, b] of [[e.from, e.to], [e.to, e.from]]) expect(services(n, kind, day).get(a)?.some((s) => s.line === e.line && s.path[0] === b), `${kind} ${e.line} ${a} ${b}`).toBe(true);
+  });
+  it("gives the last train on a direct trip, ignoring trains that stop short", () => {
+    expect(last("bishan", "marina-south-pier")).toBe("23:34");
+    expect(last("bishan", "toa-payoh")).toBe("00:16");
   });
   it("counts part-way trains round the Circle Line, in the direction they go", () => {
     expect(last("promenade", "paya-lebar")).toBe("00:14");
@@ -112,10 +114,29 @@ describe("last trains", () => {
       if (q) expect(l!.last.at, `${a} ${b}`).toBeGreaterThanOrEqual(q.at);
     }
   });
-  it("keeps the old timetable after a line grows, and says so", () => {
-    const r = findRoute(n, "ubi", "bedok-north", { iso: "2026-12-28" })!, x = lastDeparture(n, r, "weekday", "2026-12-28")!;
-    expect(x.old).toBe(true);
-    expect(lastDeparture(n, r, "weekday", day)!.old).toBe(false);
+  it("names where trains go tonight, and lists those that stop short", () => {
+    const ways = (id: string, when = day, kind: "weekday" | "sat" = "weekday") => waysFrom(n, id, kind, when, when).map((w) => `${w.line} ${w.label} ${clockOf(w.main.last)}`);
+    expect(ways("orchard")).toContain("TEL Sungei Bedok 00:03");
+    expect(ways("orchard", "2026-12-25", "sat")).toContain("TEL Bayshore 00:03"); // the same trains, before the doors open at noon
+    expect(ways("dhoby-ghaut")).toContain("CCL Stadium 23:56");
+    expect(ways("rumbia").every((x) => / via (Bakau|Compassvale) /.test(x))).toBe(true);
+    expect(ways("bukit-panjang").filter((x) => x.startsWith("BPL"))).toEqual(["BPL Choa Chu Kang 23:56", "BPL Loop via Petir 23:43", "BPL Loop via Senja 23:41"]);
+    expect(waysFrom(n, "bishan", "weekday", day, day).find((w) => w.next === "braddell")!.rest.map((r) => `${r.label} ${clockOf(r.service.last)}`)).toContain("Toa Payoh 00:16");
+  });
+  it("lists the next trains in order, carrying on round the Circle Line", () => {
+    const all = departures(n, "bishan", "weekday", day);
+    expect(all.length).toBeGreaterThan(900);
+    all.forEach((d, i) => { if (i) expect(d.at).toBeGreaterThanOrEqual(all[i - 1].at); });
+    const noon = all.filter((d) => d.line === "CCL" && d.at > 720 && d.at < 780 && d.path[0] === "marymount");
+    expect(noon.length).toBeGreaterThan(9);
+    expect(noon.filter((d) => d.path.at(-1) === "bishan" && d.path.length === 30).length).toBeGreaterThan(noon.length / 2);
+  });
+  it("uses the special timetable of a date for the lines it names, and the usual one for the rest", () => {
+    const own = data.timetable, r = own.runs.findIndex(([p]) => own.paths[p].line === "NEL"), special = buildNetwork({ ...data, timetable: { ...own, days: { ...own.days, "2026-12-31": [[r, 9000, 60]] } } });
+    const trips = tripsOn(special, "weekday", "2026-12-31"), count = (l: string, t = trips) => t.filter((x) => x.run.path.line === l).length;
+    expect(count("NEL")).toBe(2);
+    expect(count("NSL")).toBe(count("NSL", tripsOn(n, "weekday", day)));
+    expect(tripsOn(special, "weekday", "2027-01-04").length).toBe(tripsOn(n, "weekday", day).length);
   });
   it("reads LRT loops", () => {
     expect(last("fernvale", "sengkang")).not.toBeNull();
@@ -124,7 +145,7 @@ describe("last trains", () => {
   });
   it("gives the first train for the direction asked", () => {
     expect(clockOf(firstAlong(n, "DTL", ["upper-changi", "expo"], "sun", day)!)).toBe("06:41");
-    expect(clockOf(firstAlong(n, "DTL", ["upper-changi", "tampines-east"], "sun", day)!)).toBe("05:56");
+    expect(clockOf(firstAlong(n, "DTL", ["upper-changi", "tampines-east"], "sun", day)!)).toBe("05:55");
   });
   it("is limited by the tightest connection", () => {
     const r = route("tampines", "harbourfront"), all = lastDeparture(n, r, "weekday", day)!;
@@ -134,6 +155,17 @@ describe("last trains", () => {
 
 describe("trains", () => {
   const runs = makeRuns(n, iso);
+  it("turns trains back before a station that has not opened", () => {
+    const reach = (when: string) => new Set(makeRuns(n, when, { kind: "sat", iso: "2026-12-26" }).flatMap((r) => r.track.stations));
+    expect(reach("2026-12-25").has("sungei-bedok")).toBe(false);
+    expect(reach("2026-12-25").has("bayshore")).toBe(true);
+    expect(reach("2026-12-26").has("sungei-bedok")).toBe(true);
+  });
+  it("carries a train on round the loop without it blinking out", () => {
+    const laps = runs.filter((r) => r.line === "CCL" && r.on !== undefined);
+    expect(laps.length).toBeGreaterThan(400);
+    for (const r of laps) expect(r.on! - r.end).toBeLessThanOrEqual(3);
+  });
   it("runs by day and rests at night", () => {
     expect(trainsAt(n, runs, at("2026-12-23T12:00:00+08:00")).length).toBeGreaterThan(80);
     expect(trainsAt(n, runs, at("2026-12-23T03:30:00+08:00")).length).toBe(0);

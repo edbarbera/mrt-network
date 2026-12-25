@@ -37,7 +37,7 @@ export function MapStage() {
   const skyNow = s.sky && s.sky !== "auto" ? s.sky : clock ? sky(clock.minutes) : "day";
 
   const nightIso = clock && serviceDay(clock, meta).iso, kind = clock && serviceDay(clock, meta).kind;
-  const night = useMemo(() => (nightIso && kind ? { kind, late: meta.lateNights[nightIso] } : undefined), [nightIso, kind, meta]);
+  const night = useMemo(() => (nightIso && kind ? { kind, iso: nightIso, late: meta.lateNights[nightIso] } : undefined), [nightIso, kind, meta]);
 
   useEffect(() => { document.documentElement.dataset.sky = skyNow; }, [skyNow]);
 

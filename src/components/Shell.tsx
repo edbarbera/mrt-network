@@ -120,7 +120,7 @@ function Tools() {
             <fieldset><legend>Show at each station</legend>
               {layers.map(([k, l]) => <label key={k}><input type="radio" name="layer" checked={layer === k} disabled={k === "crowd" && (!crowd || crowd === "off")} onChange={() => set({ layer: k })} />{l}</label>)}
             </fieldset>
-            <label><input type="checkbox" checked={trains} onChange={(e) => set({ trains: e.target.checked })} />Trains (timetable estimate)</label>
+            <label><input type="checkbox" checked={trains} onChange={(e) => set({ trains: e.target.checked })} />Trains (from the timetable)</label>
             <fieldset><legend>Station names</legend>
               <div className="row" style={{ flexWrap: "wrap", gap: 0, justifyContent: "flex-start", columnGap: 16 }}>
                 {meta.langs.map((l) => <label key={l}><input type="radio" name="lang" checked={lang === l} onChange={() => { set({ lang: l }); memory.write("lang", l); }} /><span lang={l}>{LANGS[l]}</span></label>)}

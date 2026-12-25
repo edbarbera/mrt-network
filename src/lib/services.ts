@@ -1,113 +1,64 @@
-import { serviceMinutes } from "./clock";
-import { edgeBetween, type Network } from "./network";
-import type { FirstLast } from "./types";
+import { isOpen, type Network } from "./network";
+import { ahead, tripsOn, type DayKind, type Path } from "./timetable";
 
-export type DayKind = "weekday" | "sat" | "sun";
+export type { DayKind };
 /**
- * One row of the published timetable, turned into the stations its trains call at.
+ * All the trains from one station that go the same way as far as the same place: when the first and the last of them leave.
  * Everything about first and last trains is asked of `path`, never of the name on the front of the train.
  */
-export type Service = { line: string; towards: string; path: string[]; first?: number; last?: number; /** the row was published for an earlier timetable */ old: boolean };
+export type Service = { line: string; path: string[]; sign?: string; first: number; last: number };
 
-const KINDS: DayKind[] = ["weekday", "sat", "sun"];
-const run = (n: Network, line: string, a: string, b: string) => edgeBetween(n, line, a, b)?.minutes ?? 0;
-
-const area = (n: Network, ids: string[]) => ids.reduce((sum, id, i) => {
-  const a = n.station.get(id)!, b = n.station.get(ids[(i + 1) % ids.length])!;
-  return sum + (a.lng * b.lat - b.lng * a.lat);
-}, 0);
-/** Is the order the stations are listed in clockwise on a map? */
-export const listedClockwise = (n: Network, ring: string[]) => area(n, ring) < 0;
-
-const isLoop = (b: string[]) => b[0] === b[b.length - 1];
-/** Every station after `id` going round in one direction, ending just before `id` again. */
-const round = (ring: string[], id: string, dir: 1 | -1) => {
-  const i = ring.indexOf(id);
-  return ring.slice(1).map((_, k) => ring[(((i + dir * (k + 1)) % ring.length) + ring.length) % ring.length]);
-};
-
-const time = (r: FirstLast | undefined, which: "first" | "last") => r && KINDS.map((k) => r[which][k]).find(Boolean);
-/**
- * A train that stops part-way round a loop could be going either way. The same train is due at the next
- * station a run time later, so the neighbours' timetables give the direction away. Undefined if they do not.
- */
-function wayRound(n: Network, line: string, ring: string[], id: string, row: FirstLast): 1 | -1 | undefined {
-  const at = (s: string, w: "first" | "last") => { const t = time(n.ops.firstLast[s]?.find((r) => r.line === line && r.towards === row.towards), w); return t ? serviceMinutes(t) : undefined; };
-  const i = ring.indexOf(id), near = (d: number) => ring[(i + d + ring.length) % ring.length];
-  const miss = (dir: 1 | -1) => {
-    const out: number[] = [], next = near(dir), prev = near(-dir);
-    for (const w of ["last", "first"] as const) {
-      const here = at(id, w), a = next === row.towards ? undefined : at(next, w), b = at(prev, w);
-      if (here === undefined) continue;
-      if (a !== undefined) out.push(Math.abs(a - here - run(n, line, id, next)));
-      if (b !== undefined) out.push(Math.abs(here - b - run(n, line, prev, id)));
-    }
-    return Math.min(Infinity, ...out);
-  };
-  const f = miss(1), b = miss(-1);
-  if (Math.min(f, b) > 2 || Math.abs(f - b) < 0.75) return undefined;
-  return f < b ? 1 : -1;
-}
-
-function pathsOf(n: Network, id: string, row: FirstLast): string[] | null {
-  const branches = n.line.get(row.line)?.branches ?? [];
-  const via = row.towards.match(/^Loop via (.+)$/)?.[1];
-  if (via) {
-    for (const b of branches) {
-      if (!isLoop(b) || !b.includes(id)) continue;
-      const order = [b, [...b].reverse()].find((x) => n.station.get(x[1])!.name === via);
-      if (order) return order.slice(order.indexOf(id) + 1);
-    }
-    return null;
-  }
-  for (const b of branches) {
-    if (isLoop(b)) continue;
-    const i = b.indexOf(id), t = b.indexOf(row.towards);
-    if (i >= 0 && t >= 0 && i !== t) return t > i ? b.slice(i + 1, t + 1) : b.slice(t, i).reverse();
-  }
-  const big = branches.find((b) => isLoop(b) && b.includes(id)) ?? branches.find(isLoop);
-  if (!big) return null;
-  const ring = big.slice(0, -1);
-  if (ring.includes(id)) {
-    if (row.towards === "Clockwise" || row.towards === "Anticlockwise") return round(ring, id, (row.towards === "Clockwise") === listedClockwise(n, ring) ? 1 : -1);
-    if (!ring.includes(row.towards) || row.towards === id) return null;
-    const dir = wayRound(n, row.line, ring, id, row);
-    if (!dir) return null;
-    const all = round(ring, id, dir);
-    return all.slice(0, all.indexOf(row.towards) + 1);
-  }
-  // On a spur, heading for the ring: trains join it in the one direction they do not have to reverse for.
-  const spur = branches.find((b) => !isLoop(b) && b.includes(id) && ring.includes(b[b.length - 1]));
-  if (!spur || !ring.includes(row.towards)) return null;
-  const join = spur[spur.length - 1], barred = n.line.get(row.line)!.apart?.[join]?.flat() ?? [], i = ring.indexOf(join);
-  const dir = barred.includes(ring[(i + 1) % ring.length]) ? -1 : 1, all = [join, ...round(ring, join, dir)];
-  return [...spur.slice(spur.indexOf(id) + 1, -1), ...all.slice(0, all.indexOf(row.towards) + 1)];
-}
-
-const memo = new WeakMap<Network, Map<string, Map<string, Service[]>>>();
+const memo = new WeakMap<object, Map<string, Service[]>>();
 export function services(n: Network, kind: DayKind, iso: string): Map<string, Service[]> {
-  const mine = memo.get(n) ?? new Map<string, Map<string, Service[]>>();
-  memo.set(n, mine);
-  const known = mine.get(`${kind}:${iso}`);
+  const trips = tripsOn(n, kind, iso), known = memo.get(trips);
   if (known) return known;
+  // Trains that run alike differ only in when, so look at each way of running once.
+  const alike = new Map<Path, Map<Path | undefined, [number, number][]>>();
+  for (const { run, start, then } of trips) {
+    const next = then?.run.path, mine = alike.get(run.path) ?? new Map<Path | undefined, [number, number][]>();
+    alike.set(run.path, mine);
+    let span = mine.get(next);
+    if (!span) mine.set(next, (span = run.path.stops.slice(1).map((): [number, number] => [Infinity, -Infinity])));
+    span.forEach((s, i) => { const t = start + run.at[i]; if (t < s[0]) s[0] = t; if (t > s[1]) s[1] = t; });
+  }
+  const found = new Map<string, Map<string, Service>>();
+  for (const [path, nexts] of alike) for (const [next, span] of nexts) span.forEach(([first, last], i) => {
+    const way = ahead(path, i, next), id = path.stops[i], key = `${path.line}|${way}`, mine = found.get(id) ?? new Map<string, Service>(), had = mine.get(key);
+    found.set(id, mine);
+    if (had) { had.first = Math.min(had.first, first); had.last = Math.max(had.last, last); } else mine.set(key, { line: path.line, path: way, sign: path.sign, first, last });
+  });
   const out = new Map<string, Service[]>();
-  for (const [id, rows] of Object.entries(n.ops.firstLast)) for (const r of rows) {
-    const path = pathsOf(n, id, r);
-    if (!path?.length) continue;
-    const f = r.first[kind], l = r.last[kind];
-    if (!f && !l) continue;
-    out.set(id, [...(out.get(id) ?? []), { line: r.line, towards: r.towards, path, first: f ? serviceMinutes(f) : undefined, last: l ? serviceMinutes(l) : undefined, old: !!r.validTo && r.validTo < iso }]);
+  for (const [id, mine] of found) {
+    const all = [...mine.values()].map((s) => ({ ...s, first: Math.floor(s.first), last: Math.floor(s.last) }));
+    // A train that stops short adds nothing when one that goes further runs both as early and as late.
+    out.set(id, all.filter((s) => !all.some((x) => x !== s && x.line === s.line && x.path.length > s.path.length && x.first <= s.first && x.last >= s.last && s.path.every((p, i) => x.path[i] === p))));
   }
-  // Where a loop or spur begins, signs give one time for the whole loop. The first stop along says when each way left.
-  for (const l of n.lines) for (const [hub, groups] of Object.entries(l.apart ?? {})) for (const next of new Set(groups.flat())) {
-    const minutes = run(n, l.id, hub, next);
-    for (const s of out.get(next) ?? []) {
-      if (s.line !== l.id || s.path[0] === hub) continue;
-      if ((out.get(hub) ?? []).some((x) => x.line === l.id && x.path[0] === next && x.last !== undefined)) continue;
-      if (s.path.includes(hub) && s.path.indexOf(hub) < s.path.length - 1) continue;
-      out.set(hub, [...(out.get(hub) ?? []), { ...s, path: [next, ...s.path], first: s.first && Math.floor(s.first - minutes), last: s.last && Math.floor(s.last - minutes) }]);
-    }
-  }
-  mine.set(`${kind}:${iso}`, out);
+  memo.set(trips, out);
   return out;
+}
+
+/** Where a train is heading, as a reader would look for it on the platform today. */
+export function heading(n: Network, id: string, s: { line: string; path: string[]; sign?: string }, asOf: string): string {
+  const end = [...s.path].reverse().find((x) => isOpen(n.station.get(x)!, asOf)) ?? s.path[s.path.length - 1];
+  if (end === id) return s.sign ? `${s.sign}, all the way round` : `Loop via ${n.station.get(s.path[0])!.name}`;
+  return n.station.get(end)!.name;
+}
+
+/** One way off the platform: the furthest that trains still go at the end of the night, then those that leave later but stop short, or that go further but finish earlier. */
+export type Way = { line: string; next: string; label: string; /** the direction as signs give it, for a list of trains that do not all go equally far */ board: string; full: number; first: number; main: Service; rest: { label: string; service: Service }[] };
+const EVENING = 240, LATE = 120; // minutes before the final train within which the furthest one counts as the usual last train
+export function waysFrom(n: Network, id: string, kind: DayKind, iso: string, asOf: string): Way[] {
+  const groups = new Map<string, Service[]>();
+  for (const s of services(n, kind, iso).get(id) ?? []) if (isOpen(n.station.get(s.path[0])!, asOf)) groups.set(`${s.line}:${s.path[0]}`, [...(groups.get(`${s.line}:${s.path[0]}`) ?? []), s]);
+  const ways = [...groups.values()].map((all): Way => {
+    const final = Math.max(...all.map((s) => s.last)), main = all.filter((s) => s.last >= final - LATE).sort((a, b) => b.path.length - a.path.length)[0], label = heading(n, id, main, asOf);
+    const rest = new Map<string, Service>();
+    for (const s of all) { const to = heading(n, id, s, asOf), had = rest.get(to); if (to !== label && (s.last > main.last || (s.path.length > main.path.length && s.last > main.last - EVENING)) && (!had || s.last > had.last)) rest.set(to, s); }
+    const lap = all.find((s) => s.sign && s.path[s.path.length - 1] === id);
+    return { line: main.line, next: main.path[0], label, board: lap?.sign ?? label, full: lap ? lap.path.length - 1 : main.path.length, first: Math.min(...all.map((s) => s.first)), main, rest: [...rest].map(([label, service]) => ({ label, service })).sort((a, b) => a.service.last - b.service.last) };
+  });
+  // Both ways round a loop can end at the same place.
+  for (const w of ways) if (ways.some((x) => x !== w && x.line === w.line && x.main.path[x.main.path.length - 1] === w.main.path[w.main.path.length - 1]) && w.main.path.length > 1 && !w.label.includes(" via ") && !w.main.sign) w.label = w.board = `${w.label} via ${n.station.get(w.next)!.name}`;
+  const order = n.lines.map((l) => l.id);
+  return ways.sort((a, b) => order.indexOf(a.line) - order.indexOf(b.line) || a.label.localeCompare(b.label));
 }

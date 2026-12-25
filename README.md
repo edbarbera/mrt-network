@@ -19,13 +19,16 @@ a stamp for every station; a daily puzzle; and a sound mode that plays the timet
 
 ```bash
 pnpm install
-cp .env.example .env.local   # optional, see below
+cp .env.example .env         # optional, see below
 pnpm dev                     # http://localhost:3000
 ```
 
 `pnpm test`, `pnpm typecheck`, `pnpm build`. With the app running, `node scripts/drive.mjs` drives the main flows in Chrome,
 `node scripts/drive-times.mjs` checks awkward moments (last trains, New Year's Eve, a noon opening) by faking the clock,
 `node scripts/shot.mjs name=/sg/bishan@390x844~night` takes screenshots, and `node scripts/share.mjs` redraws the share image.
+
+`node scripts/build-timetable.mjs` fetches LTA's official timetable of every train again (it needs `LTA_ACCOUNT_KEY` in `.env`). Run it when a line
+grows, and a few days before nights with special hours, such as New Year's Eve.
 
 ## Keys
 
@@ -45,7 +48,7 @@ per station; anything not placed by hand is positioned from geography.
 
 ## Before a public launch
 
-- LTA's site terms restrict republishing first and last train times. Ask, or switch to DataMall's own timetable data.
+- Keep the LTA DataMall credit on `/sg/about`: the timetable licence requires it.
 - Check the name "Alight" for trademarks.
 - Track and coastline are from OpenStreetMap (ODbL) and need the credit shown on `/sg/about`.
 

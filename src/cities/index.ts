@@ -1,4 +1,5 @@
 import type { Diagram } from "@/engine/diagram";
+import type { Timetable } from "@/lib/timetable";
 import type { Land, Line, LngLat, Ops, Station } from "@/lib/types";
 
 /** Light facts about each city, safe to import anywhere. Heavy data loads per city, on demand. */
@@ -10,7 +11,7 @@ export const cities: Record<string, CityMeta> = {
     opensAt: { "2026-12-26": 720 },
     lateNights: { "2026-12-24": { minutes: 75, not: ["CGL", "BPL"] }, "2026-12-31": { minutes: 130, not: ["CGL", "BPL"] } } },
 };
-export type CityData = { lines: Line[]; stations: Station[]; shapes: Record<string, LngLat[]>; ops: Ops; land: Land; diagram: Diagram };
+export type CityData = { lines: Line[]; stations: Station[]; shapes: Record<string, LngLat[]>; ops: Ops; timetable: Timetable; land: Land; diagram: Diagram };
 export const loaders: Record<string, () => Promise<CityData>> = {
   sg: () => import("./sg/data").then((m) => m.data),
 };

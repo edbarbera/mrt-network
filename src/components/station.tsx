@@ -3,9 +3,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Stamp } from "@/stamps/Stamp";
-import { opening, serviceMinutes, serviceNow } from "@/lib/clock";
-import { duration, serviceDay } from "@/lib/lastTrain";
+import { formatDate, opening, serviceNow } from "@/lib/clock";
+import { clockOf, duration, serviceDay } from "@/lib/lastTrain";
 import { codesOf } from "@/lib/network";
+import { heading, waysFrom } from "@/lib/services";
+import { departures } from "@/lib/timetable";
 import type { Notice, Place } from "@/lib/types";
 import { useAlbum } from "@/lib/useAlbum";
 import { useCity, useNow } from "@/state/city";
@@ -59,44 +61,65 @@ export function StationNow({ id, opens }: { id: string; opens?: string }) {
 }
 
 export function StationTrains({ id, notices, opens }: { id: string; notices: Notice[]; opens?: string }) {
-  const { network, meta, asOf } = useCity(), now = useNow(meta.timezone, 15_000);
+  const { network, meta, asOf } = useCity(), now = useNow(meta.timezone, 15_000), alerts = useApp((s) => s.live?.alerts.data?.alerts);
   const [all, setAll] = useState(false);
   const day = now && serviceDay(now, meta), iso = day?.iso, kind = day?.kind;
-  const rows = useMemo(() => {
-    if (!network || !iso || !kind) return [];
-    return (network.ops.firstLast[id] ?? []).map((r) => {
-      const to = network.station.get(r.towards)?.name ?? r.towards, connects = /last connection/i.test(r.towards);
-      return { ...r, l: r.last[kind], f: r.first[kind], to, old: !!r.validTo && r.validTo < iso, connects, main: connects || Object.values(r.first).some(Boolean) };
-    }).filter((r) => r.l || r.f)
-      // Rows that only say when the first train leaves go last: this list is read at night.
-      .sort((a, b) => Number(!a.l) - Number(!b.l));
-  }, [network, id, iso, kind]);
+  const ways = useMemo(() => (network && iso && kind && asOf ? waysFrom(network, id, kind, iso, asOf) : []), [network, id, iso, kind, asOf]);
   if (opens && asOf && opens > asOf) return null;
-  if (!network || !now || !iso) return <section className="section" style={{ minHeight: 160 }}><h2 className="h2">Last trains tonight</h2></section>;
-  const main = rows.filter((r) => r.main), shown = all || !main.length ? rows : main, t = serviceNow(now), short = rows.length - main.length;
-  const extended = lateNotice(notices, iso, [...new Set(rows.map((r) => r.line))]), later = new Set(extended ? notices.filter((n) => n.hours === "later" && n.from <= iso && n.to >= iso).flatMap((n) => n.lines) : []);
+  if (!network || !now || !iso || !kind) return <section className="section" style={{ minHeight: 300 }}><h2 className="h2">Next trains</h2></section>;
+  const t = serviceNow(now), lines = [...new Set(ways.map((w) => w.line))], short = ways.reduce((n, w) => n + w.rest.length, 0);
+  const extended = lateNotice(notices, iso, lines), later = new Set(extended ? notices.filter((n) => n.hours === "later" && n.from <= iso && n.to >= iso).flatMap((n) => n.lines) : []);
+  const leaving = departures(network, id, kind, iso).filter((d) => d.at >= t - 0.5), hit = alerts?.find((a) => lines.includes(a.line));
+  const chip = (id: string) => { const l = network.line.get(id)!; return <Codes codes={[{ code: l.short, color: l.color }]} />; };
+  const lastRow = (key: string, line: string, label: string, at: number, first?: number) => {
+    const left = at - t, runsOn = later.has(line);
+    return (
+      <li key={key} className="row">
+        <span>{chip(line)} {label}</span>
+        <span className="num" style={{ textAlign: "right" }}><b>{clockOf(at)}</b>{left > 0 && left < 180 && <span className="small" style={{ color: left < 30 && !runsOn ? "var(--bad)" : "var(--ink-2)" }}> in {duration(left)}</span>}{left <= 0 && <span className="small muted">{runsOn ? " usually" : " gone"}</span>}{first !== undefined && <span className="small muted" style={{ display: "block" }}>first {clockOf(first)}</span>}</span>
+      </li>
+    );
+  };
   return (
-    <section className="section">
-      <h2 className="h2">Last trains tonight</h2>
-      {extended && <p className="note"><b>Trains run later than this tonight.</b> The times below are the usual ones. {extended.body}</p>}
-      {rows.length ? (
+    <>
+      <section className="section">
+        <h2 className="h2">Next trains</h2>
+        {hit && <p className="note"><b>{network.line.get(hit.line)!.name} has a disruption.</b> Do not count on these times.</p>}
         <ul className="rows">
-          {shown.map((r, i) => {
-            const line = network.line.get(r.line)!, left = r.l ? serviceMinutes(r.l) - t : null, runsOn = later.has(r.line);
+          {ways.map((w) => {
+            const coming = leaving.filter((d) => d.line === w.line && d.path[0] === w.next).slice(0, 3), lap = w.board !== w.label;
+            // The row is named after the next train, and a later one says so if it goes somewhere else.
+            const far = lap || !coming.length ? w.full : coming[0].path.length, label = far === w.full ? w.board : heading(network, id, coming[0], asOf);
+            const next = coming.map((d) => {
+              const to = d.path.length === w.full ? w.label : heading(network, id, d, asOf);
+              return { at: d.at, in: Math.max(0, Math.floor(d.at - t)), odd: d.path.length < far ? `ends ${to}` : !lap && d.path.length > far ? `on to ${to}` : "" };
+            });
+            const soon = next.length > 0 && next[0].in < 60;
             return (
-              <li key={i} className="row">
-                <span><Codes codes={[{ code: line.short, color: line.color }]} /> {r.to}</span>
-                <span className="num" style={{ textAlign: "right" }}>{r.l && <b>{r.l}</b>}{left !== null && left > 0 && left < 180 && <span className="small" style={{ color: left < 30 && !runsOn ? "var(--bad)" : "var(--ink-2)" }}> in {duration(left)}</span>}{left !== null && left <= 0 && <span className="small muted">{runsOn ? " usually" : " gone"}</span>}{r.f && <span className="small muted" style={{ display: "block" }}>{r.l ? "first" : "first train only,"} {r.f}</span>}</span>
+              <li key={`${w.line}:${w.next}`} className="row">
+                <span style={{ flex: "none", maxWidth: "60%" }}>{chip(w.line)} {label}</span>
+                <span className="num" style={{ textAlign: "right" }}>
+                  {!next.length ? <span className="small muted">{later.has(w.line) ? "running late tonight" : "finished"}</span>
+                    : !soon ? <span className="small muted">first {clockOf(next[0].at)}</span>
+                    : <><b>{next[0].in ? `${next[0].in} min` : "now"}</b>{next[0].odd && <span className="small muted"> ({next[0].odd})</span>}{next.length > 1 && <span className="small muted" style={{ display: "block" }}>then {next.slice(1).map((x) => `${x.in}${x.odd && ` (${x.odd})`}`).join(", ")}</span>}</>}
+                </span>
               </li>
             );
           })}
         </ul>
-      ) : <p className="muted">No published times for this station yet.</p>}
-      {short > 0 && main.length > 0 && <button className="linkish small" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}>{all ? "Hide trains that stop short" : `Show ${short} more that stop short of the end of the line`}</button>}
-      {rows.some((r) => r.old) && <p className="small"><b>{[...new Set(rows.filter((r) => r.old).map((r) => network.line.get(r.line)!.name))].join(" and ")}:</b> these times are from before the line was extended. New ones are not published here yet, so check at the station.</p>}
-      <p className="source">Published times from LTA and SBS Transit, as of {network.ops.asOf}. Leave a margin.</p>
-      <NoticeList items={notices} />
-    </section>
+        <p className="source">Scheduled by LTA, not live positions. Trains can run early or late.</p>
+      </section>
+      <section className="section">
+        <h2 className="h2">Last trains tonight</h2>
+        {extended && <p className="note"><b>Trains run later than this tonight.</b> The times below are the usual ones. {extended.body}</p>}
+        <ul className="rows">
+          {ways.flatMap((w) => [lastRow(`${w.line}:${w.next}`, w.line, w.label, w.main.last, w.first), ...(all ? w.rest.map((r) => lastRow(`${w.line}:${w.next}:${r.label}`, w.line, r.label, r.service.last)) : [])])}
+        </ul>
+        {short > 0 && <button className="linkish small" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}>{all ? "Show the usual last trains only" : `Show ${short} more for other destinations`}</button>}
+        <p className="source">From LTA&rsquo;s timetable of {formatDate(network.timetable.accessed)}. Leave a margin.</p>
+        <NoticeList items={notices} />
+      </section>
+    </>
   );
 }
 
