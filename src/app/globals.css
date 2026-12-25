@@ -82,6 +82,45 @@ summary::marker { color: var(--ink-2); font-size: .8em; }
 .source { font-size: .75rem; color: var(--ink-2); }
 .pill { display: inline-block; font-size: .75rem; font-weight: 600; padding: 2px 7px; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-2); }
 
+/* Train status: a quiet line, or a solid block when something is wrong */
+.status { margin-top: 14px; }
+.status-head { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px; }
+.status-head svg { flex: none; color: var(--good); }
+.status-head h2 { font-size: .9375rem; font-weight: 700; line-height: 1.4; }
+.status-head .source { margin-left: auto; }
+.status-body { margin-top: 8px; }
+.status-body li { background: var(--wash); padding: 10px 14px; }
+.status-body li + li { border-top: 1px solid var(--rule); }
+.status[data-bad] { border: 1.5px solid var(--bad); border-radius: 2px; }
+.status[data-bad] .status-head { background: var(--bad); color: var(--paper); padding: 10px 14px; }
+.status[data-bad] :is(.status-head svg, .status-head .source) { color: inherit; }
+.status[data-bad] .status-body { margin: 0; }
+.status[data-bad] .status-body li { background: none; }
+
+/* Notices: one closed row, set apart from everything else */
+.notices { margin-top: 14px; border: 1px solid var(--rule); border-radius: 2px; }
+.section + .notices { margin-top: 28px; }
+.notices summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 10px 14px; cursor: pointer; list-style: none; transition: background .16s; }
+.notices summary::-webkit-details-marker { display: none; }
+.notices summary:hover { background: var(--wash); }
+.notices summary svg { flex: none; color: var(--ink-2); }
+.notices summary > svg:last-child { width: 16px; height: 16px; transition: rotate .16s; }
+.notices details[open] > summary > svg:last-child, .notices[open] > summary > svg:last-child { rotate: 180deg; }
+.notices .grow { flex: 1; min-width: 0; }
+.notices .hint { display: block; color: var(--ink-2); }
+.notices[data-today] > summary .hint { color: var(--warn); font-weight: 600; }
+.notices[data-today] > summary > svg:first-child { color: var(--warn); }
+.notices section { border-top: 1px solid var(--rule); padding: 12px 0 6px; }
+.notices h3 { padding: 0 14px 4px; font-weight: 600; }
+.notices li summary { font-weight: 600; font-size: .875rem; line-height: 1.35; }
+.notices li p { padding: 0 40px 12px 14px; }
+
+/* Lines, two to a row */
+.lines { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.lines a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .8125rem; font-weight: 600; line-height: 1.2; text-decoration: none; border-top: 1px solid var(--rule); }
+.lines a:hover { text-decoration: underline; }
+.lines .codes { flex: none; }
+
 /* Full timetable: hours down the side, minutes across */
 .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .picks button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 2px; font-size: .8125rem; font-weight: 600; line-height: 1.2; transition: background .16s; }

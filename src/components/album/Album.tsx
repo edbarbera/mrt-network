@@ -9,6 +9,7 @@ import { useAlbum } from "@/lib/useAlbum";
 import { Stamp } from "@/stamps/Stamp";
 import { useCity } from "@/state/city";
 import { set } from "@/state/store";
+import { PlacesForNow, type Pick } from "../today";
 import { engineRef } from "../MapStage";
 import { useDark } from "../play/useDark";
 import { OpenStamp } from "./OpenStamp";
@@ -23,7 +24,7 @@ function sheetsOf(n: Network, today: string): Sheet[] {
   })).filter((s) => s.stations.length);
 }
 
-export function Album() {
+export function Album({ picks }: { picks: Pick[] }) {
   const { network, asOf: today, meta } = useCity();
   const asked = useSearchParams().get("stamp") ?? undefined;
   const album = useAlbum(), dark = useDark();
@@ -54,13 +55,14 @@ export function Album() {
 
   if (!network || !today) return <><h1 className="display">Stamp album</h1><p className="small muted" style={{ marginTop: 6 }}>Fetching the sheets.</p></>;
   if (here) return <OpenStamp key={here} station={network.station.get(here)!} network={network} today={today} mark={album.get(here)} close={close} />;
-  return <Sheets network={network} today={today} album={album} show={show} from={back.current} city={meta.id} />;
+  return <Sheets picks={picks} network={network} today={today} album={album} show={show} from={back.current} city={meta.id} />;
 }
 
-function Sheets({ network, today, album, show, from, city }: { network: Network; today: string; album: Stamps; show: (id: string) => void; from?: string; city: string }) {
+function Sheets({ picks, network, today, album, show, from, city }: { picks: Pick[]; network: Network; today: string; album: Stamps; show: (id: string) => void; from?: string; city: string }) {
   const sheets = useMemo(() => sheetsOf(network, today), [network, today]);
   const total = useMemo(() => new Set(sheets.flatMap((s) => s.stations.map((x) => x.id))), [sheets]);
   const have = [...album.keys()].filter((id) => total.has(id)).length;
+  const toGet = useMemo(() => picks.filter((p) => total.has(p.id) && !album.has(p.id)), [picks, total, album]);
   const root = useRef<HTMLDivElement>(null);
   // Coming back from a stamp puts you where you left off.
   useEffect(() => {
@@ -73,6 +75,7 @@ function Sheets({ network, today, album, show, from, city }: { network: Network;
     <div ref={root}>
       <h1 className="display">Stamp album</h1>
       <p className="num" style={{ marginTop: 6 }}>{have ? `${have} of ${total.size} stations postmarked.` : `${total.size} stations, none postmarked yet. Open one to postmark it.`}</p>
+      <PlacesForNow picks={toGet} />
       <nav className={css.jump} aria-label="Sheets">
         {sheets.map(({ line, stations }) => (
           <button key={line.id} onClick={() => { const el = document.getElementById(`sheet-${line.id}`); el?.scrollIntoView({ block: "start" }); el?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }}>

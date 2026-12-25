@@ -91,16 +91,16 @@ export function Timetable({ id, opens, notices }: { id: string; opens?: string; 
             })}
           </div>
           <p className="source">From LTA&rsquo;s timetable of {formatDate(network.timetable.accessed)}. Scheduled, not live: trains can run early or late.</p>
-          <NoticeList items={notices} />
         </section>
       )}
+      <NoticeList items={notices} />
     </>
   );
 }
 
 function Calls({ id, x, title, on }: { id: string; x: Leaving; title: string; on: string }) {
   const { network, meta } = useCity(), el = useRef<HTMLDivElement>(null);
-  useEffect(() => el.current?.scrollIntoView({ block: "nearest" }), [x]);
+  useEffect(() => { el.current?.scrollIntoView({ block: "nearest" }); }, [x]);
   const stops = calls(x.train).filter((c) => isOpen(network!.station.get(c.id)!, on));
   return (
     <div ref={el} className="tt-calls" role="region" aria-label={`Stops of the ${title}`}>

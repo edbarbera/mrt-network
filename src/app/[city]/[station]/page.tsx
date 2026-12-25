@@ -5,7 +5,7 @@ import { cities } from "@/cities";
 import { facts, lines, noticesAt, stations, stories, timeline } from "@/cities/content";
 import { Codes } from "@/components/Codes";
 import { MapSync } from "@/components/MapSync";
-import { Places, StationActions, StationNow, StationStamp, StationTrains } from "@/components/station";
+import { Places, StationActions, StationAlerts, StationNow, StationStamp, StationTrains } from "@/components/station";
 import { formatDate } from "@/lib/clock";
 
 type Props = { params: Promise<{ city: string; station: string }> };
@@ -44,8 +44,9 @@ export default async function StationPage({ params }: Props) {
       </div>
       {story && <p style={{ fontSize: "1.0625rem", lineHeight: 1.4, marginTop: 14 }}>{story.hook}</p>}
       <StationActions id={s.id} opens={opened[0]?.opened} />
-      <StationNow id={s.id} opens={opened[0]?.opened} />
+      <StationAlerts id={s.id} opens={opened[0]?.opened} />
       {opened.length > 0 && <StationTrains id={s.id} notices={own} opens={opened[0].opened} />}
+      <StationNow id={s.id} opens={opened[0]?.opened} />
       {story && story.see.length > 0 && <Places title="Get off for" items={story.see} filter />}
       {story && story.eat.length > 0 && <Places title="Eat" items={story.eat} />}
       {story?.origin && <section className="section"><h2 className="h2">The name</h2><p>{story.origin}</p></section>}

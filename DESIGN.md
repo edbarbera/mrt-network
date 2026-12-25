@@ -41,6 +41,10 @@ Shape: paper is square-cornered (2px). Controls are 2px. Only postmarks, station
 real stamps and on the outer edge of the main sheet. No drop shadows except the main sheet: 0 12px 32px rgb(8 30 50 / .18).
 Spacing: 4px base; 8 12 16 24 32 48.
 
+Panel order: what you came to do, then whether trains run, then everything else. Normal service is one quiet line; a disruption
+is a solid --bad block in the same place. Planned notices stay folded in one bordered row, which names a change only when it
+affects today.
+
 Motion: one authored moment, the map morph (900 ms, exponential out) and the postmark thump (220 ms). UI state changes 160 ms.
 prefers-reduced-motion: morphs cut, trains step once a second, no thump.
 

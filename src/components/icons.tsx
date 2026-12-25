@@ -22,6 +22,10 @@ export const Icon = {
   swap: () => <I><path d="M6 3v13M3 13l3 3 3-3M14 17V4M11 7l3-3 3 3" /></I>,
   arrow: () => <I><path d="M3 10h13M11 5l5 5-5 5" /></I>,
   close: () => <I><path d="m5 5 10 10M15 5 5 15" /></I>,
+  chevron: () => <I><path d="m5 7.5 5 5 5-5" /></I>,
+  check: () => <I><circle cx="10" cy="10" r="8" /><path d="m6.5 10.2 2.4 2.4 4.6-5" /></I>,
+  alert: () => <I><path d="M10 2.5 18.5 17h-17ZM10 8v4M10 14.4v.1" /></I>,
+  notice: () => <I><path d="M4 2.5h12v15H4ZM7 6.5h6M7 10h6M7 13.5h3" /></I>,
   pin: () => <I><path d="M10 18s6-5.5 6-10a6 6 0 0 0-12 0c0 4.5 6 10 6 10Z" /><circle cx="10" cy="8" r="2" /></I>,
   share: () => <I><path d="M10 12V2.5M6.5 5.5 10 2l3.5 3.5M4 9v8h12V9" /></I>,
 };

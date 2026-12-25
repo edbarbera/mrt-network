@@ -39,11 +39,18 @@ export function StationActions({ id, opens }: { id: string; opens?: string }) {
   );
 }
 
-export function StationNow({ id, opens }: { id: string; opens?: string }) {
-  const { meta, asOf } = useCity(), live = useApp((s) => s.live);
-  const w = live?.weather.data?.stations[id], crowd = live?.crowd.data?.[id], lifts = live?.lifts.data?.filter((l) => l.station === id) ?? [];
+/** What could spoil a trip here, said before anything else: not open yet, or a lift out. */
+export function StationAlerts({ id, opens }: { id: string; opens?: string }) {
+  const { meta, asOf } = useCity(), lifts = useApp((s) => s.live?.lifts.data)?.filter((l) => l.station === id) ?? [];
   if (opens && asOf && opens > asOf) return <p className="note" style={{ marginTop: 16 }}>Not open yet. The first passengers board on {opening(opens, meta.opensAt)}, and trips to here can be planned from then.</p>;
   if (!opens) return <p className="note" style={{ marginTop: 16 }}>Not open yet.</p>;
+  return lifts.map((l, i) => <p key={i} className="note" style={{ marginTop: 16 }}><b>Lift out of service.</b> {l.text}</p>);
+}
+
+export function StationNow({ id, opens }: { id: string; opens?: string }) {
+  const { meta, asOf } = useCity(), live = useApp((s) => s.live);
+  const w = live?.weather.data?.stations[id], crowd = live?.crowd.data?.[id];
+  if (!opens || (asOf && opens > asOf)) return null;
   return (
     <section className="section">
       <h2 className="h2">Up at street level</h2>
@@ -54,7 +61,6 @@ export function StationNow({ id, opens }: { id: string; opens?: string }) {
         </p>
       ) : <p className="muted">{live ? "No reading nearby right now." : "Reading the nearest weather station."}</p>}
       {crowd && <p>Platform crowding: <b>{crowd}</b>. <span className="source">LTA, {clockAt(live?.crowd.at, meta.timezone)}</span></p>}
-      {lifts.map((l, i) => <p key={i} className="note"><b>Lift out of service.</b> {l.text}</p>)}
       {w && <p className="source num">Nearest NEA sensors{live?.weather.at && `, ${clockAt(live.weather.at, meta.timezone)}`}{live?.weather.state === "stale" && " (old reading)"}</p>}
     </section>
   );
@@ -118,8 +124,8 @@ export function StationTrains({ id, notices, opens }: { id: string; notices: Not
         {short > 0 && <button className="linkish small" style={{ justifySelf: "start" }} onClick={() => setAll(!all)}>{all ? "Show the usual last trains only" : `Show ${short} more for other destinations`}</button>}
         {ways.length > 0 && <Link className="small" style={{ justifySelf: "start", padding: "4px 0" }} href={`/${meta.id}/${id}/timetable`} scroll={false}>Full timetable</Link>}
         <p className="source">From LTA&rsquo;s timetable of {formatDate(network.timetable.accessed)}. Leave a margin.</p>
-        <NoticeList items={notices} />
       </section>
+      <NoticeList items={notices} />
     </>
   );
 }
