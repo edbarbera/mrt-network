@@ -44,7 +44,9 @@ Each affected line is a separate cluster. A minor delay can appear as a message 
 `GET /PCDRealTime?TrainLine=EWL`, every 10 minutes. `TrainLine` is required: one call per line.
 Codes: `CCL CEL CGL DTL EWL NEL NSL BPL SLRT PLRT TEL`. These differ from the alert codes.
 Fields: `Station` (`EW13`), `StartTime`, `EndTime` (ISO, +08:00), `CrowdLevel` (`l`, `m`, `h`, `NA`).
-All 11 lines take 11 calls per 10 minutes.
+The app asks for 10 lines and skips `CEL`. Seen with a real key on 26 December 2026: `CEL` still answers, but only with readings from
+11 July 2026, the day before it joined `CCL`; and stations that are not open (Mount Pleasant, Marina South, Founders' Memorial, and
+the three opening that day) are reported as `h`, so the app leaves out any station until it opens.
 
 ### PCDForecast
 `GET /PCDForecast?TrainLine=NSL`, every 24 hours. Same line codes.

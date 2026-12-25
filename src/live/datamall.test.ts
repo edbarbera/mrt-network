@@ -82,13 +82,40 @@ test("crowd: levels are mapped, NA and unknown stations are left out", () => {
 test("crowd: an interchange takes its busiest line and a failed line is named", async () => {
   fetchMock.mockImplementation(async (url: string) => {
     const line = new URL(url).searchParams.get("TrainLine");
-    if (line === "DTL" || line === "CEL") return new Response("", { status: 500 });
+    if (line === "DTL") return new Response("", { status: 500 });
     return Response.json({ value: line === "NSL" ? [row("NS17", "l")] : line === "CCL" ? [row("CC15", "h")] : [] });
   });
   const feed = await createDataMall(stations).crowd(1000);
-  expect(fetchMock).toHaveBeenCalledTimes(11);
+  expect(fetchMock).toHaveBeenCalledTimes(10);
   expect(feed.data).toEqual({ bishan: "high" });
   expect(feed.message).toBe("No current reading: DTL");
+});
+
+test("crowd: stations not open yet are left out until the doors open", () => {
+  const soon = indexStations([{ ...stations[0]!, id: "soon", stops: [{ code: "TE30", line: "TEL", opened: "2026-12-26" }] },
+    { ...stations[0]!, id: "never", stops: [{ code: "TE10", line: "TEL" }] }] as unknown as Station[]);
+  const at = (time: string) => parseCrowd({ value: ["TE30", "TE10"].map((c) => ({ ...row(c, "h"), StartTime: `2026-12-26T${time}:00+08:00` })) }, soon).levels;
+  expect(at("11:50")).toEqual([]);
+  expect(at("12:00")).toEqual([{ station: "soon", level: "high" }]);
+});
+
+test("crowd: one line stuck in the past does not age the rest", async () => {
+  const old = (code: string) => ({ ...row(code, "h"), StartTime: "2026-07-11T23:40:00+08:00" });
+  fetchMock.mockImplementation(async (url: string) => {
+    const line = new URL(url).searchParams.get("TrainLine")!;
+    const code = ({ NSL: "NS17", CCL: "CC34" } as Record<string, string>)[line];
+    if (!code) return Response.json({ value: [] });
+    return Response.json({ value: [line === "CCL" ? old(code) : row(code, "l")] });
+  });
+  const feed = await createDataMall(stations).crowd(1000);
+  expect(feed).toMatchObject({ state: "live", data: { bishan: "low" }, message: "No current reading: CCL" });
+  expect(feed.data).not.toHaveProperty("bayfront");
+});
+
+test("lifts: capitals are eased", () => {
+  const text = (LiftDesc: string) => parseLifts({ value: [{ Line: "NSL", StationCode: "NS17", LiftDesc }] }, index)[0]!.text;
+  expect(text("EXIT D STREET LEVEL - CONCOURSE")).toBe("Exit D street level - concourse");
+  expect(text("POB Lift 1 (Exit B)")).toBe("POB Lift 1 (Exit B)");
 });
 
 test("lifts: mapped to station and line", () => {

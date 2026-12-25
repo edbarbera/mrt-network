@@ -1,4 +1,7 @@
 import type { Alert, Crowd, Feed, LiftNotice, LiveAlerts, LiveCrowd, Station } from "../../lib/types";
+import { cities } from "../../cities";
+import { cityTime } from "../../lib/clock";
+import { networkDate } from "../../lib/network";
 import { cached, freshness, type Reading } from "../cache";
 
 const BASE = "https://datamall2.mytransport.sg/ltaodataservice/";
@@ -8,7 +11,8 @@ const HOUR = 60 * MIN;
 
 /** DataMall names some lines differently, and differently again between its own APIs. */
 const LINE_IDS: Record<string, string> = { STL: "SKL", SLRT: "SKL", PTL: "PGL", PLRT: "PGL", CEL: "CCL" };
-const CROWD_LINES = ["NSL", "EWL", "CGL", "NEL", "CCL", "CEL", "DTL", "TEL", "BPL", "SLRT", "PLRT"];
+/** CEL is left out: LTA still answers for it, but with the last readings from before it joined CCL in July 2026. */
+const CROWD_LINES = ["NSL", "EWL", "CGL", "NEL", "CCL", "DTL", "TEL", "BPL", "SLRT", "PLRT"];
 
 /**
  * Codes for the same platforms. The Circle Line extension became part of the main line when stage 6 opened on
@@ -27,6 +31,8 @@ export class DataMallError extends Error {
 type Index = {
   station(code: string): Station | undefined;
   line(code: string): string | undefined;
+  /** When the platforms with this code opened. */
+  opened(code: string): string | undefined;
   byName(name: string): Station | undefined;
 };
 
@@ -34,8 +40,8 @@ const squash = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 const splitCodes = (text: string) => text.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
 
 export function indexStations(stations: Station[]): Index {
-  const codes = new Map<string, { station: Station; line: string }>();
-  for (const station of stations) for (const { code, line } of station.stops) codes.set(code, { station, line });
+  const codes = new Map<string, { station: Station; line: string; opened?: string }>();
+  for (const station of stations) for (const { code, line, opened } of station.stops) codes.set(code, { station, line, opened });
   for (const [a, b] of SAME_CODE) {
     const hit = codes.get(a) ?? codes.get(b);
     if (!hit) continue;
@@ -46,6 +52,7 @@ export function indexStations(stations: Station[]): Index {
   return {
     station: (code) => codes.get(code)?.station,
     line: (code) => codes.get(code)?.line,
+    opened: (code) => codes.get(code)?.opened,
     byName: (name) => names.get(squash(name.replace(/\s+(MRT|LRT)?\s*station$/i, ""))),
   };
 }
@@ -116,15 +123,25 @@ type LineCrowd = { at?: number; levels: { station: string; level: Crowd }[] };
 const LEVELS: Record<string, Crowd> = { l: "low", m: "moderate", h: "high" };
 const RANK: Record<Crowd, number> = { low: 0, moderate: 1, high: 2 };
 
+/** The date to judge openings by, at the moment of a reading. */
+function dateOn(at: number) {
+  const { iso, minutes } = cityTime(new Date(at), cities.sg!.timezone);
+  return networkDate(iso, minutes, cities.sg!.opensAt);
+}
+
+/** LTA also sends readings, usually "h", for stations nobody can enter yet. Those are dropped. */
 export function parseCrowd(body: any, index: Index): LineCrowd {
   if (!Array.isArray(body?.value)) throw new Error("LTA DataMall: crowd list missing");
   const starts = body.value.map((r: any) => Date.parse(r.StartTime)).filter(Number.isFinite) as number[];
+  const at = starts.length ? Math.max(...starts) : undefined;
+  const today = dateOn(at ?? Date.now());
   return {
-    at: starts.length ? Math.max(...starts) : undefined,
+    at,
     levels: body.value.flatMap((r: any) => {
       const level = LEVELS[String(r.CrowdLevel).trim().toLowerCase()];
-      const station = splitCodes(String(r.Station ?? "")).flatMap((c) => index.station(c) ?? [])[0];
-      return level && station ? [{ station: station.id, level }] : [];
+      const code = splitCodes(String(r.Station ?? "")).find((c) => index.station(c));
+      const station = code && index.station(code), opened = code && index.opened(code);
+      return level && station && opened && opened <= today ? [{ station: station.id, level }] : [];
     }),
   };
 }
@@ -137,7 +154,10 @@ export function parseLifts(body: any, index: Index): LiftNotice[] {
     if (!station) return [];
     const reported = String(r.Line ?? "").trim();
     const line = codes.flatMap((c) => index.line(c) ?? [])[0] ?? LINE_IDS[reported] ?? reported;
-    const text = [r.LiftDesc, r.LiftID].map((t) => String(t ?? "").trim()).find(Boolean) ?? "Lift under maintenance";
+    const said = [r.LiftDesc, r.LiftID].map((t) => String(t ?? "").trim()).find(Boolean) ?? "Lift under maintenance";
+    // Some lines report in capitals: "EXIT D STREET LEVEL - CONCOURSE".
+    const text = /[a-z]/.test(said) || !/\s/.test(said) ? said
+      : said.toLowerCase().replace(/^./, (c) => c.toUpperCase()).replace(/\bexit ([a-z0-9]+)\b/gi, (m, x) => `${m.slice(0, 5)}${x.toUpperCase()}`);
     return [{ station: station.id, ...(line && { line }), text }];
   });
 }
@@ -183,23 +203,25 @@ export function createDataMall(stations: Station[]) {
     async crowd(budgetMs: number): Promise<Feed<LiveCrowd>> {
       if (!accountKey()) return off;
       const lines = await Promise.all(crowd.map((c) => c.read(budgetMs)));
-      const got = lines.flatMap((r) => (r.value && r.fetchedAt ? [{ ...r, value: r.value, fetchedAt: r.fetchedAt }] : []));
+      const got = lines.flatMap((r, i) => {
+        if (!r.value || !r.fetchedAt) return [];
+        const at = r.value.at ?? r.fetchedAt;
+        return [{ line: CROWD_LINES[i]!, value: r.value, at, stale: r.stale, old: Date.now() - at > 30 * MIN }];
+      });
       if (!got.length) return failed(lines.map((r) => r.error));
+      // One line stuck in the past is a gap in the feed. Only when every line is old is the whole feed old.
+      const current = got.filter((r) => !r.old), used = current.length ? current : got;
 
       // An interchange is as crowded as its busiest line.
       const data: LiveCrowd = {};
-      for (const { value } of got) {
+      for (const { value } of used) {
         for (const { station, level } of value.levels) {
           const seen = data[station];
           if (!seen || RANK[level] > RANK[seen]) data[station] = level;
         }
       }
-      const parts = got.map((r) => {
-        const at = r.value.at ?? r.fetchedAt;
-        return { at, stale: r.stale || Date.now() - at > 30 * MIN };
-      });
-      // CEL was folded into CCL, so losing it alone is not a gap.
-      const missing = CROWD_LINES.filter((line, i) => line !== "CEL" && !lines[i]!.value).map((l) => LINE_IDS[l] ?? l);
+      const parts = used.map((r) => ({ at: r.at, stale: r.stale || r.old }));
+      const missing = CROWD_LINES.filter((line) => !used.some((r) => r.line === line)).map((l) => LINE_IDS[l] ?? l);
       return {
         ...freshness(parts), source: SOURCE, data,
         ...(missing.length && { message: `No current reading: ${missing.join(", ")}` }),

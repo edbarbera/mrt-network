@@ -61,7 +61,13 @@ export function Service({ notices, names }: { notices: Notice[]; names: Names })
         <>
           <p>{a.data.normal ? <><b style={{ color: "var(--good)" }}>Running normally</b> on every line.</> : <b style={{ color: "var(--bad)" }}>Disruption reported.</b>} <span className="small muted">{a.source}{at && `, ${at}`}</span></p>
           {a.data.alerts.map((x, i) => (
-            <div key={i} className="note"><b>{network?.line.get(x.line)?.name ?? x.line}</b>{x.stations.length > 0 && <>: {list(x.stations.map((s) => names[s] ?? s))}</>}<p className="small">{x.message}</p></div>
+            <div key={i} className="note"><b>{network?.line.get(x.line)?.name ?? x.line}</b>{x.stations.length > 0 && <>: {list(x.stations.map((s) => names[s] ?? s))}</>}<p className="small">{x.message}</p>
+              {x.freeBus && <p className="small"><b>Free buses:</b> {x.freeBus}</p>}
+              {x.shuttle && <p className="small"><b>Shuttle:</b> {x.shuttle}</p>}
+            </div>
+          ))}
+          {a.data.messages.filter((m) => !a.data!.alerts.some((x) => x.message === m.text)).slice(0, 3).map((m) => (
+            <p key={m.at + m.text} className="note small">{m.text} <span className="source">LTA, {clockAt(m.at, meta.timezone)}</span></p>
           ))}
         </>
       ) : <p className="muted">Live status is not connected here yet. Check <a href="https://www.lta.gov.sg/content/ltagov/en/map/train.html" target="_blank" rel="noreferrer">LTA&rsquo;s train service page</a> before you rely on a line.</p>}
