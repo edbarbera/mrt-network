@@ -3,7 +3,11 @@ import type { Line, LngLat, Ops, Station, Stop } from "./types";
 
 export type Edge = {
   key: string; line: string; from: string; to: string;
-  minutes: number; km: number; openFrom: string; future: boolean;
+  minutes: number; km: number; future: boolean;
+  /** Both ends open: riders can use it. */
+  openFrom: string;
+  /** Trains running on it, perhaps past a station that is still shut. Never later than openFrom; use it for drawing. */
+  trackFrom: string;
 };
 export type Network = {
   lines: Line[]; line: Map<string, Line>;
@@ -61,9 +65,10 @@ export function buildNetwork(d: { lines: Line[]; stations: Station[]; shapes: Re
         if (!a || !b) continue;
         const dist = d.shapes[key] ? Math.max(lengthOf(d.shapes[key]), km(a, b)) : km(a, b) * 1.12;
         const openFrom = [openDate(stopOn(a, l.id)), openDate(stopOn(b, l.id))].sort()[1];
+        const trackFrom = [a, b].map((s) => stopOn(s, l.id)?.passedFrom ?? openDate(stopOn(s, l.id))).sort()[1];
         // Fallback pace: about 45 km/h average between stops plus a half-minute dwell.
         const minutes = d.ops.runMinutes[key] ?? d.ops.runMinutes[`${l.id}:${to}:${from}`] ?? Math.max(1, dist / 0.75 + 0.5);
-        const e: Edge = { key, line: l.id, from, to, minutes, km: dist, openFrom, future: !stopOn(a, l.id)?.opened || !stopOn(b, l.id)?.opened };
+        const e: Edge = { key, line: l.id, from, to, minutes, km: dist, openFrom, trackFrom, future: !stopOn(a, l.id)?.opened || !stopOn(b, l.id)?.opened };
         edges.push(e); edge.set(key, e);
         for (const id of [from, to]) touching.set(id, [...(touching.get(id) ?? []), e]);
       }

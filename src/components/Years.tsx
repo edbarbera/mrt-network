@@ -32,7 +32,7 @@ export function Years({ past, future, names }: { past: Milestone[]; future: Futu
   const stats = useMemo(() => {
     if (!network) return null;
     // Planned openings count from their announced date, so the total answers "if all goes to plan".
-    const open = network.edges.filter((e) => e.openFrom <= m.date);
+    const open = network.edges.filter((e) => e.trackFrom <= m.date);
     const st = m.date <= today ? network.stations.filter((s) => isOpen(s, m.date)).length : new Set([...network.stations.filter((s) => isOpen(s, today)).map((s) => s.id), ...open.flatMap((e) => [e.from, e.to])]).size;
     return { st, km: open.reduce((t, e) => t + e.km, 0) };
   }, [network, m, today]);

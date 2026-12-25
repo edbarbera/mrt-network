@@ -25,7 +25,8 @@ pnpm dev                     # http://localhost:3000
 
 `pnpm test`, `pnpm typecheck`, `pnpm build`. With the app running, `node scripts/drive.mjs` drives the main flows in Chrome,
 `node scripts/drive-times.mjs` checks awkward moments (last trains, New Year's Eve, a noon opening) by faking the clock,
-`node scripts/shot.mjs name=/sg/bishan@390x844~night` takes screenshots, and `node scripts/share.mjs` redraws the share image.
+`node scripts/shot.mjs name=/sg/bishan@390x844~night` takes screenshots, `node scripts/labels.mjs` counts
+names that touch each other, a dot or a track, and `node scripts/share.mjs` redraws the share image.
 
 `node scripts/build-timetable.mjs` fetches LTA's official timetable of every train again (it needs `LTA_ACCOUNT_KEY` in `.env`). Run it when a line
 grows, and a few days before nights with special hours, such as New Year's Eve.

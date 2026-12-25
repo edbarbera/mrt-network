@@ -9,7 +9,11 @@ export type Line = {
   /** Some trains from these stations go no further than `to` at quiet times. */
   shuttle?: { from: string[]; to: string; note: string; source: string };
 };
-export type Stop = { code: string; line: string; opened?: string; expected?: string; level: Level };
+export type Stop = {
+  code: string; line: string; opened?: string; expected?: string; level: Level;
+  /** Only where trains ran through before the stop opened: the day they began to. */
+  passedFrom?: string;
+};
 export type Exit = { code: string; lat: number; lng: number };
 export type Station = {
   id: string; name: string; names: { zh?: string; ta?: string; ms?: string };
