@@ -1,6 +1,9 @@
 {
   "name": "alight",
   "version": "0.1.0",
+  "description": "Singapore's MRT and LRT on one living map",
+  "homepage": "https://mrt-network.vercel.app",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

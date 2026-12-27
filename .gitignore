@@ -11,3 +11,4 @@ test-results
 .shots
 .next-dev.log
 .next-build
+.vercel

@@ -1,56 +1,108 @@
-<img src="public/icon.svg" width="56" height="56" alt="">
+<div align="center">
+
+<img src="public/icon.svg" width="72" height="72" alt="">
 
 # Alight
 
-Singapore's MRT and LRT on one living map. The same network bends to the question you have:
+**Singapore's MRT and LRT on one living map.**
 
-| View | What it shows |
+### [Open the live map →](https://mrt-network.vercel.app)
+
+<a href="https://mrt-network.vercel.app"><img src="docs/media/loop.png" alt="Alight showing the whole network as a diagram built around the Circle Line"></a>
+
+</div>
+
+## One network, four shapes
+
+The map bends to the question you have, and each shape morphs into the next.
+
+| **Loop**: a diagram built on the Circle Line ring | **Island**: true positions, real track, coastline, rain |
 |---|---|
-| **Loop** | An original diagram built on the Circle Line, which became a closed ring of thirty stations in July 2026: one every 12 degrees |
-| **Island** | True positions, real track, coastline, live rain |
-| **Minutes** | Distance is travel time from any station |
-| **Depth** | Turn the island over and see what runs under it |
+| ![Loop view](docs/media/loop.png) | ![Island view](docs/media/island.png) |
+| **Minutes**: distance is travel time from any station | **Depth**: turn the island over and see what runs under it |
+| ![Minutes view](docs/media/minutes.png) | ![Depth view](docs/media/depth.png) |
 
-Around the map: station pages with name origins, sights and food, exits and last trains; a trip planner that knows the weather at the
-other end, the last departure that still makes every change, and sounds one stop before yours; the network by year from 1987 to the 2040s;
-a stamp for every station; a daily puzzle; and a sound mode that plays the timetable.
+## What else is in it
 
-## Run it
+- **Station pages** with name origins, sights and food, exits, next trains and last trains
+- **Trip planner** that knows the weather at the other end, finds the last departure that still makes every change, and sounds one stop before yours
+- **Live feeds** for train disruptions, station crowding, lift outages and weather
+- **Years**: watch the network grow from 1987 to the 2040s
+- **Stamp album**: every station is a stamp, and visiting cancels it
+- **Daily puzzle**, and a sound mode that plays the timetable
+
+| Station page | Stamp album |
+|---|---|
+| ![Toa Payoh station page](docs/media/station.png) | ![Stamp album](docs/media/album.png) |
+
+<p align="center">
+  <img src="docs/media/phone-station.png" width="260" alt="Bishan station page on a phone">
+  &nbsp;&nbsp;
+  <img src="docs/media/phone-plan.png" width="260" alt="Trip planner on a phone">
+</p>
+
+Moving trains are drawn from LTA's published timetable. They are not tracked positions.
+
+## Run it locally
+
+Needs [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io).
 
 ```bash
+git clone https://github.com/edbarbera/mrt-network.git
+cd mrt-network
 pnpm install
-cp .env.example .env         # optional, see below
-pnpm dev                     # http://localhost:3000
+cp .env.example .env    # optional
+pnpm dev                # http://localhost:3000
 ```
 
-`pnpm test`, `pnpm typecheck`, `pnpm build`. With the app running, `node scripts/drive.mjs` drives the main flows in Chrome,
-`node scripts/drive-times.mjs` checks awkward moments (last trains, New Year's Eve, a noon opening) by faking the clock,
-`node scripts/shot.mjs name=/sg/bishan@390x844~night` takes screenshots, `node scripts/labels.mjs` counts
-names that touch each other, a dot or a track, and `node scripts/share.mjs` redraws the share image.
+### API keys
 
-`node scripts/build-timetable.mjs` fetches LTA's official timetable of every train again (it needs `LTA_ACCOUNT_KEY` in `.env`). Run it when a line
-grows, and a few days before nights with special hours, such as New Year's Eve.
-
-## Keys
-
-Weather works without a key. Train disruptions, crowding and lift outages need a free [LTA DataMall](https://datamall.lta.gov.sg) key
-in `LTA_ACCOUNT_KEY`. Until then the site says those feeds are not connected. Set `NEXT_PUBLIC_SITE_URL` in production.
+The map works without any key. Disruptions, crowding and lift outages need a free
+[LTA DataMall](https://datamall.lta.gov.sg) key in `LTA_ACCOUNT_KEY`; until then the site says those feeds are not connected.
+A free [data.gov.sg](https://data.gov.sg) key in `DATA_GOV_SG_API_KEY` raises the weather rate limit.
 
 ## How it fits together
 
-- `src/cities/<city>/` is a city: plain JSON plus one diagram file. `docs/DATA.md` is the contract.
-- `src/engine/` draws the map. Every view is a set of arrays of the same shape, so any view can morph into any other.
-- `src/lib/` is the reasoning: graph, routes, clocks, last trains, simulated trains.
-- `src/live/` reads and caches public feeds on the server. `docs/LIVE.md` documents them.
-- `src/stamps/` draws the stamps.
+Built with Next.js, React and TypeScript, with the map drawn by its own engine.
 
-To add a city: add its folder, register it in `src/cities/index.ts`, and add a reader to `src/app/api/live/[city]/route.ts`. A diagram is optional
-per station; anything not placed by hand is positioned from geography.
+| Path | What lives there |
+|---|---|
+| `src/cities/<city>/` | A city: plain JSON plus one diagram file. [docs/DATA.md](docs/DATA.md) is the contract |
+| `src/engine/` | The map. Every view is a set of arrays of the same shape, so any view can morph into any other |
+| `src/lib/` | Graph, routes, clocks, last trains, simulated trains |
+| `src/live/` | Reads and caches public feeds on the server. See [docs/LIVE.md](docs/LIVE.md) |
+| `src/stamps/` | Draws the stamps |
 
-## Before a public launch
+`pnpm test`, `pnpm typecheck` and `pnpm build` check a change. With the app running:
 
-- Keep the LTA DataMall credit on `/sg/about`: the timetable licence requires it.
-- Check the name "Alight" for trademarks.
-- Track and coastline are from OpenStreetMap (ODbL) and need the credit shown on `/sg/about`.
+| Script | Does |
+|---|---|
+| `node scripts/drive.mjs` | Drives the main flows in Chrome |
+| `node scripts/drive-times.mjs` | Fakes the clock to check last trains, New Year's Eve and a noon opening |
+| `node scripts/shot.mjs name=/sg/bishan@390x844~night` | Takes screenshots |
+| `node scripts/labels.mjs` | Counts names that touch each other, a dot or a track |
+| `node scripts/share.mjs` | Redraws the share image |
+| `node scripts/build-timetable.mjs` | Fetches LTA's timetable again (needs `LTA_ACCOUNT_KEY`) |
 
-Independent project, not affiliated with LTA, SMRT or SBS Transit.
+## Add your city
+
+Add its folder under `src/cities/`, register it in `src/cities/index.ts`, and add a reader to
+`src/app/api/live/[city]/route.ts`. Diagram positions are optional per station; anything not placed by hand is positioned from
+geography.
+
+Issues and pull requests are welcome.
+
+## Data credits
+
+- Track, coastline and parks © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL
+- Train timetable, disruptions, crowding and lift outages contain information from [LTA DataMall](https://datamall.lta.gov.sg), under the [Singapore Open Data Licence version 1.0](https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html)
+- Exits, Chinese station names and weather contain information from data.gov.sg, under the [Open Data Licence](https://data.gov.sg/open-data-licence)
+- Dates and Tamil names from Wikipedia, CC BY-SA
+
+The site's [about page](https://mrt-network.vercel.app/sg/about) gives the dated attribution.
+
+## Licence
+
+Code is [MIT](LICENSE). The data keeps the licences listed above.
+
+Alight is an independent project, not affiliated with LTA, SMRT or SBS Transit.
