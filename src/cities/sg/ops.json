@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-28",
   "sources": [
     "Timetable, run minutes and headways: LTA DataMall, GTFSScheduleTrain, under the Singapore Open Data Licence version 1.0. Built by scripts/build-timetable.mjs. Headways are the middle 80% of weekday gaps between trains going the same way: peak 07:30 to 09:30, off-peak 11:00 to 16:00",
     "Transfers: community-measured platform-to-platform walks, not official, excluding waiting, https://docs.google.com/spreadsheets/d/1e-Tuf6rHBFsgsuFN7XqbFL8ec_vdRjQw via https://github.com/Vorld/singapore-gtfs",
