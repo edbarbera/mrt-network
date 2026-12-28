@@ -65,6 +65,13 @@ type Milestone = { date: string; title: string; body: string; lines: string[]; s
 type Notice = { id: string; title: string; body: string; lines: string[]; stations: string[]; from: string; to: string; source: string }
 ```
 
+## plans/<station>.json: `Plan`
+
+The map of a station and its list of floors, built by `scripts/build-station-plans.mjs`; do not edit by hand. The type is `Plan` in
+`src/lib/types.ts`. Only open stations have one, and a station without one simply shows no map. Names are placed by the script, so
+nothing overlaps at any size. Floors that read badly once shortened are written out in `FLOORS` in the script. The platforms and
+floors come from [sg-mrt](https://github.com/satviksinha/sg-mrt) at a fixed commit; its licence is in `docs/LICENSE-sg-mrt.txt`.
+
 ## Fields added for accuracy
 
 The ones in `lines.json` and `stations.json` are set in `scripts/build-network.mjs`, so a rebuild keeps them.

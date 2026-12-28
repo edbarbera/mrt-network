@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cities } from "@/cities";
-import { facts, lines, noticesAt, stations, stories, timeline } from "@/cities/content";
+import { facts, lines, noticesAt, plan, stations, stories, timeline } from "@/cities/content";
 import { Codes } from "@/components/Codes";
 import { MapSync } from "@/components/MapSync";
+import { StationMap } from "@/components/StationMap";
 import { Places, StationActions, StationAlerts, StationNow, StationStamp, StationTrains } from "@/components/station";
 import { formatDate } from "@/lib/clock";
 
@@ -30,6 +31,7 @@ export default async function StationPage({ params }: Props) {
   const mine = facts(city).filter((f) => f.stations?.includes(station));
   const past = timeline(city).filter((t) => t.stations?.includes(station) && t.stations.length <= 6);
   const own = noticesAt(city, s);
+  const map = plan(city, s.id), inks = Object.fromEntries(ls.map((l) => [l.id, { short: l.short, color: l.color }]));
   const levels = [...new Set(s.stops.filter((x) => x.opened).map((x) => x.level))];
   return (
     <>
@@ -43,9 +45,10 @@ export default async function StationPage({ params }: Props) {
         <StationStamp id={s.id} />
       </div>
       {story && <p style={{ fontSize: "1.0625rem", lineHeight: 1.4, marginTop: 14 }}>{story.hook}</p>}
-      <StationActions id={s.id} opens={opened[0]?.opened} />
+      <StationActions id={s.id} opens={opened[0]?.opened} map={!!map} />
       <StationAlerts id={s.id} opens={opened[0]?.opened} />
       {opened.length > 0 && <StationTrains id={s.id} notices={own} opens={opened[0].opened} />}
+      {map && <StationMap station={s.id} name={s.name} plan={map} lines={inks} />}
       <StationNow id={s.id} opens={opened[0]?.opened} />
       {story && story.see.length > 0 && <Places title="Get off for" items={story.see} filter />}
       {story && story.eat.length > 0 && <Places title="Eat" items={story.eat} />}

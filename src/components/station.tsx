@@ -13,6 +13,8 @@ import { useAlbum } from "@/lib/useAlbum";
 import { useCity, useNow } from "@/state/city";
 import { set, useApp } from "@/state/store";
 import { Codes } from "./Codes";
+import { ModelButton } from "./Model";
+import { MapButton } from "./StationMap";
 import { clockAt, lateNotice, NoticeList } from "./today";
 
 export function StationStamp({ id }: { id: string }) {
@@ -27,7 +29,7 @@ export function StationStamp({ id }: { id: string }) {
 }
 
 /** Nothing runs to a station before it opens, so there is nothing to plan yet. */
-export function StationActions({ id, opens }: { id: string; opens?: string }) {
+export function StationActions({ id, opens, map }: { id: string; opens?: string; map?: boolean }) {
   const { meta, asOf } = useCity(), { push } = useRouter();
   if (!opens || (asOf && opens > asOf)) return null;
   return (
@@ -35,6 +37,9 @@ export function StationActions({ id, opens }: { id: string; opens?: string }) {
       <button className="btn primary" onClick={() => push(`/${meta.id}/plan?to=${id}`, { scroll: false })}>Go here</button>
       <button className="btn" onClick={() => push(`/${meta.id}/plan?from=${id}`, { scroll: false })}>Leave from here</button>
       <button className="btn" style={{ gridColumn: "1 / -1" }} onClick={() => set({ view: "minutes", origin: id, sheet: "peek" })}>Redraw the map in minutes from here</button>
+      {map && <MapButton station={id} />}
+      {meta.model && <ModelButton station={id}>Step inside in 3D</ModelButton>}
+      {meta.model && <p className="source" style={{ gridColumn: "1 / -1" }}>3D model by <a href={meta.model.repo} target="_blank" rel="noreferrer">{meta.model.author}</a>. Parts of many stations are estimates.</p>}
     </div>
   );
 }

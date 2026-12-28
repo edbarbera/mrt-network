@@ -183,6 +183,45 @@ summary::marker { color: var(--ink-2); font-size: .8em; }
 .caption .small { color: color-mix(in srgb, var(--ink) 82%, transparent); }
 .tip { position: absolute; z-index: 3; pointer-events: none; background: var(--ink); color: var(--paper); padding: 7px 10px; border-radius: 2px; font-weight: 600; font-size: .8125rem; transform: translate(14px, -50%); white-space: nowrap; }
 
+/* What covers the whole app: a station's map, or someone else's 3D model under a strip that says whose it is */
+.overlay { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.overlay[open] { display: flex; flex-direction: column; }
+.overlay::backdrop { background: var(--paper); }
+.overlay header { flex: none; display: flex; align-items: center; gap: 16px; padding: max(6px, env(safe-area-inset-top)) 8px 6px 16px; border-bottom: 1px solid var(--rule); }
+.overlay header p { flex: 1; min-width: 0; line-height: 1.3; }
+.overlay header a { display: inline-block; padding: 4px 0; }
+.overlay .stand { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; background: var(--wash); }
+.overlay .stand p { padding: 24px; max-width: 26rem; }
+.overlay iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Station maps */
+.plan { display: block; width: 100%; height: auto; background: var(--wash); font-weight: 550; font-stretch: 88%; text-anchor: middle; }
+.plan .water { fill: var(--sea); }
+.plan .road { fill: none; stroke: var(--paper); stroke-linecap: round; stroke-linejoin: round; }
+.plan .block { fill: color-mix(in srgb, var(--rule) 75%, var(--wash)); }
+.plan .shell { fill: color-mix(in srgb, var(--ink) 20%, var(--wash)); }
+.plan g.road { stroke: none; }
+.plan g.road text { fill: var(--ink-2); }
+.plan .place text { fill: var(--ink); }
+.plan :is(.stop, .scale) text { fill: var(--ink); stroke: var(--paper); paint-order: stroke; font-weight: 750; stroke-linejoin: round; }
+.plan .leader, .plan .scale path { fill: none; stroke: var(--ink); }
+.plan .exit rect { fill: var(--ink); }
+.plan .exit text { fill: var(--paper); font-weight: 750; }
+.plan-open { display: block; width: 100%; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; }
+.plan-open:hover { border-color: var(--ink); }
+.floors > li { display: grid; grid-template-columns: 34px 1fr; }
+.floors > li > b { font-weight: 800; font-stretch: 108%; }
+.plan-large { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 24rem; }
+.plan-view { position: relative; min-height: 0; display: flex; background: var(--wash); }
+.plan-pan { flex: 1; overflow: auto; overscroll-behavior: contain; }
+.plan-pan:focus-visible { outline-offset: -4px; }
+.plan-pan > div { max-width: none; margin: 0 auto; }
+.plan-view .seg { position: absolute; right: 16px; top: 16px; flex-direction: column; }
+.plan-view .seg button { width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+.plan-view .seg button + button { border-left: 0; border-top: 1px solid var(--rule); }
+.plan-view .seg button:disabled { color: var(--rule); cursor: default; }
+.plan-side { overflow-y: auto; padding: 24px; align-content: start; border-left: 1px solid var(--rule); }
+
 /* Phone: the sheet comes up from the bottom */
 @media (max-width: 860px) {
   .sheet-wrap { inset: auto 0 0 0; width: auto; height: var(--sheet-h, 46dvh); transition: height .32s cubic-bezier(.16,1,.3,1); }
@@ -207,6 +246,9 @@ summary::marker { color: var(--ink-2); font-size: .8em; }
   .menu { max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; }
   .sheet-wrap[data-snap="peek"] .scroll { padding-block: 0; }
   .tools .zoom { display: none; }
+  .plan-large { display: block; overflow-y: auto; }
+  .plan-pan { aspect-ratio: 1; }
+  .plan-side { border-left: 0; padding: 20px 16px 40px; overflow: visible; }
 }
 @media (min-width: 861px) { .tabs svg { display: none; } }
 @media (max-width: 400px) { .views .seg svg { display: none; } }

@@ -9,6 +9,7 @@ import { get, memory, set, useApp, type LayerKind, type Lang } from "@/state/sto
 import { Icon, Mark } from "./icons";
 import { engineRef, MapStage, sheetHeights } from "./MapStage";
 import { MapCaption } from "./MapCaption";
+import { Model } from "./Model";
 
 const VIEW_LABEL: Record<View, string> = { loop: "Loop", island: "Island", minutes: "Minutes", depth: "Depth" };
 const LANGS: Record<Lang, string> = { en: "English", zh: "中文", ms: "Melayu", ta: "தமிழ்" };
@@ -53,6 +54,7 @@ function Frame({ children }: { children: React.ReactNode }) {
         </nav>
         <main className="scroll" ref={scroll}>{children}</main>
       </Sheet>
+      <Model />
     </div>
   );
 }
