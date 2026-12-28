@@ -1,4 +1,4 @@
-Platforms and floors in src/cities/sg/ are drawn from https://github.com/satviksinha/sg-mrt.
+Some facts about stations in src/cities/sg/ come from https://github.com/satviksinha/sg-mrt.
 The facts about stations are under the licence below. Platform positions come from OpenStreetMap and are under the ODbL 1.0.
 
 MIT License
