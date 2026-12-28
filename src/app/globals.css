@@ -183,6 +183,17 @@ summary::marker { color: var(--ink-2); font-size: .8em; }
 .caption .small { color: color-mix(in srgb, var(--ink) 82%, transparent); }
 .tip { position: absolute; z-index: 3; pointer-events: none; background: var(--ink); color: var(--paper); padding: 7px 10px; border-radius: 2px; font-weight: 600; font-size: .8125rem; transform: translate(14px, -50%); white-space: nowrap; }
 
+/* Someone else's 3D model, over everything, under a strip that says whose it is */
+.model { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border: 0; background: var(--paper); color: var(--ink); }
+.model[open] { display: flex; flex-direction: column; }
+.model::backdrop { background: var(--paper); }
+.model header { flex: none; display: flex; align-items: center; gap: 16px; padding: max(6px, env(safe-area-inset-top)) 8px 6px 16px; border-bottom: 1px solid var(--rule); }
+.model header p { flex: 1; min-width: 0; line-height: 1.3; }
+.model header a { display: inline-block; padding: 4px 0; }
+.model .stand { flex: 1; min-height: 0; position: relative; display: grid; place-items: center; background: var(--wash); }
+.model .stand p { padding: 24px; max-width: 26rem; }
+.model iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
 /* Phone: the sheet comes up from the bottom */
 @media (max-width: 860px) {
   .sheet-wrap { inset: auto 0 0 0; width: auto; height: var(--sheet-h, 46dvh); transition: height .32s cubic-bezier(.16,1,.3,1); }

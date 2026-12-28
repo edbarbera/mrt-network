@@ -17,6 +17,8 @@ export type AppState = {
   /** The puzzle paints stations and takes taps for itself. */
   marks?: Marks; onPick?: (id: string) => void; hideNames?: boolean;
   you?: { lat: number; lng: number };
+  /** The 3D model is open over everything: at this station, or on the whole network when empty. */
+  model?: string;
   sheet: "peek" | "half" | "full";
   sky: "auto" | "day" | "dusk" | "night";
 };

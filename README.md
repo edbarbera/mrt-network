@@ -26,6 +26,7 @@ The map bends to the question you have, and each shape morphs into the next.
 
 - **Station pages** with name origins, sights and food, exits, next trains and last trains
 - **Trip planner** that knows the weather at the other end, finds the last departure that still makes every change, and sounds one stop before yours
+- **Step inside in 3D**: any open station, through [Satvik Sinha's model of the network](https://github.com/satviksinha/sg-mrt)
 - **Live feeds** for train disruptions, station crowding, lift outages and weather
 - **Years**: watch the network grow from 1987 to the 2040s
 - **Stamp album**: every station is a stamp, and visiting cancels it
@@ -98,6 +99,10 @@ Issues and pull requests are welcome.
 - Train timetable, disruptions, crowding and lift outages contain information from [LTA DataMall](https://datamall.lta.gov.sg), under the [Singapore Open Data Licence version 1.0](https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html)
 - Exits, Chinese station names and weather contain information from data.gov.sg, under the [Open Data Licence](https://data.gov.sg/open-data-licence)
 - Dates and Tamil names from Wikipedia, CC BY-SA
+
+The 3D model is [Singapore's MRT in 3D](https://sg-mrt-3d.vercel.app) by [Satvik Sinha](https://github.com/satviksinha), MIT.
+Alight frames the author's own site and copies none of its code or data. Mistakes in the model are best reported
+[to that project](https://github.com/satviksinha/sg-mrt/issues/new/choose).
 
 The site's [about page](https://mrt-network.vercel.app/sg/about) gives the dated attribution.
 
