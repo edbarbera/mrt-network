@@ -3,6 +3,7 @@ import { cities } from "@/cities";
 import { facts, future, lines, notices, stations, timeline } from "@/cities/content";
 import { Codes } from "@/components/Codes";
 import { MapSync } from "@/components/MapSync";
+import { ModelButton } from "@/components/Model";
 import { GoSearch } from "@/components/StationSearch";
 import { NoticeList, Opening, Service, TodayFact, WeatherNow } from "@/components/today";
 
@@ -25,6 +26,13 @@ export default async function Today({ params }: { params: Promise<{ city: string
           {ls.filter((l) => l.opened).map((l) => <li key={l.id}><Link href={`/${city}/line/${l.id.toLowerCase()}`}><Codes codes={[{ code: l.short, color: l.color }]} />{l.name}</Link></li>)}
         </ul>
       </section>
+      {meta.model && (
+        <section className="section">
+          <h2 className="h2">Walk the network in 3D</h2>
+          <p>Fly over the island, step into a station and ride a train, in a model by <a href={meta.model.home} target="_blank" rel="noreferrer">{meta.model.author}</a>. Every open station&rsquo;s page has a way in too.</p>
+          <ModelButton>Open the 3D model</ModelButton>
+        </section>
+      )}
       <TodayFact facts={facts(city)} timeline={timeline(city).map(({ date, title, body }) => ({ date, title, body }))} names={name} />
       <p className="small muted" style={{ marginTop: 28 }}>Independent project, not affiliated with LTA, SMRT or SBS Transit. <Link href={`/${city}/about`}>What is live, what is estimated, and where it comes from</Link>.</p>
     </>

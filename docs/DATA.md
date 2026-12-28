@@ -71,6 +71,13 @@ What each exit leads to, built by `scripts/build-exits.mjs`; do not edit by hand
 the ones in `stations.json`. Exits the source does not know are left out, and the site says it has no list for them. Tanah Merah is
 one: LTA's file still calls its exits A and B, the source calls them 1 and 2, and which is which is not certain.
 
+## plans/<station>.json: `Plan`
+
+The map of a station and its list of floors, built by `scripts/build-station-plans.mjs`; do not edit by hand. The type is `Plan` in
+`src/lib/types.ts`. Only open stations have one, and a station without one simply shows no map. Names are placed by the script, so
+nothing overlaps at any size. Floors that read badly once shortened are written out in `FLOORS` in the script. The platforms and
+floors come from [sg-mrt](https://github.com/satviksinha/sg-mrt) at a fixed commit; its licence is in `docs/LICENSE-sg-mrt.txt`.
+
 ## Fields added for accuracy
 
 The ones in `lines.json` and `stations.json` are set in `scripts/build-network.mjs`, so a rebuild keeps them.

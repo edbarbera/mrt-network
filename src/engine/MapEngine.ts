@@ -60,6 +60,8 @@ export class MapEngine {
   private kFit = 2; private lastWheel = 0; private rough = false;
   private fresh = new Map<string, number>(); // edge key -> time it appeared
   private reduced = false;
+  /** Set while something covers the whole map. */
+  paused = false;
   private off: (() => void)[] = [];
 
   constructor(private el: HTMLElement, baseEl: HTMLCanvasElement, topEl: HTMLCanvasElement, private n: Network, private l: Layouts, state: EngineState, private font: string, private tz: string, private on: Events) {
@@ -286,7 +288,7 @@ export class MapEngine {
   private frame = (now: number) => {
     this.raf = requestAnimationFrame(this.frame);
     const dt = Math.min(64, now - this.last); this.last = now;
-    if (document.hidden || !this.w) return;
+    if (document.hidden || this.paused || !this.w) return;
     if (this.morph < 1) {
       const raw = this.reduced ? 1 : clamp((now - this.morphStart) / MORPH_MS, 0, 1), e = inOut(raw);
       this.morph = raw;

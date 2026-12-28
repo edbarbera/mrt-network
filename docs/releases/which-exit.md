@@ -8,7 +8,7 @@ Released: not yet
 
 - **Search for where you are going, not just the station.** Type a mall, school, museum or street and Alight shows the station and the exit.
 - **Trips end at the right exit.** Plan a trip to a place and it finishes with, for example, "Leave by Exit C for Raffles Institution". The ride reminder says it again as you arrive. [Try that trip](https://mrt-network.vercel.app/sg/plan?from=orchard&to=bishan&for=Raffles+Institution).
-- **See what is outside every exit.** Station pages now list the places each exit leads to, and mark exits known to be closed.
+- **See what is outside every exit.** Station pages now list the places each exit leads to, and mark exits known to be closed. Closed exits are struck out on the station maps too.
 
 ## Good to know
 
