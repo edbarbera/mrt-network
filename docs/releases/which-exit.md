@@ -1,6 +1,6 @@
 # Know which exit to take
 
-Released: not yet
+Released: not yet ([#2](https://github.com/edbarbera/mrt-network/pull/2))
 
 ![Searching for Raffles Institution finds Bishan, Exit C](media/exit-search.png)
 
