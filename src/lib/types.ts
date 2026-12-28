@@ -15,6 +15,8 @@ export type Stop = {
   passedFrom?: string;
 };
 export type Exit = { code: string; lat: number; lng: number };
+/** What an exit leads to, nearest and best known first. `closed` says for how long in words, `until` is the last day if known. */
+export type Way = { code: string; to: string[]; closed?: string; until?: string };
 export type Station = {
   id: string; name: string; names: { zh?: string; ta?: string; ms?: string };
   lat: number; lng: number; stops: Stop[]; exits: Exit[]; depthM?: number; wiki?: string;

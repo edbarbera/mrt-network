@@ -26,6 +26,7 @@ The map bends to the question you have, and each shape morphs into the next.
 
 - **Station pages** with name origins, sights and food, exits, next trains and last trains
 - **Trip planner** that knows the weather at the other end, finds the last departure that still makes every change, and sounds one stop before yours
+- **Which exit to take**: search for a place, and the trip ends with the exit for it
 - **Station maps** for every open station: exits, platforms, the streets above and what is on each floor
 - **Step inside in 3D**: any open station, through [Satvik Sinha's model of the network](https://github.com/satviksinha/sg-mrt)
 - **Live feeds** for train disruptions, station crowding, lift outages and weather
@@ -84,6 +85,7 @@ Built with Next.js, React and TypeScript, with the map drawn by its own engine.
 | `node scripts/shot.mjs name=/sg/bishan@390x844~night` | Takes screenshots |
 | `node scripts/labels.mjs` | Counts names that touch each other, a dot or a track |
 | `node scripts/share.mjs` | Redraws the share image |
+| `node scripts/build-exits.mjs` | Fetches what each exit leads to again |
 | `node scripts/build-station-plans.mjs` | Draws the station maps again |
 | `node scripts/build-timetable.mjs` | Fetches LTA's timetable again (needs `LTA_ACCOUNT_KEY`) |
 
@@ -100,6 +102,7 @@ Issues and pull requests are welcome.
 - Track, coastline and parks © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL
 - Train timetable, disruptions, crowding and lift outages contain information from [LTA DataMall](https://datamall.lta.gov.sg), under the [Singapore Open Data Licence version 1.0](https://datamall.lta.gov.sg/content/datamall/en/SingaporeOpenDataLicence.html)
 - Exits, Chinese station names and weather contain information from data.gov.sg, under the [Open Data Licence](https://data.gov.sg/open-data-licence)
+- What each exit leads to from [sg-mrt](https://github.com/satviksinha/sg-mrt) by Satvik Sinha, [MIT](docs/LICENSE-sg-mrt.txt)
 - Dates and Tamil names from Wikipedia, CC BY-SA
 
 The 3D model is [Singapore's MRT in 3D](https://sg-mrt-3d.vercel.app) by [Satvik Sinha](https://github.com/satviksinha), MIT.

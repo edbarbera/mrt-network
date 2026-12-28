@@ -1,6 +1,6 @@
 // Keeps the last map you saw working in a tunnel. Pages: network first. Built files: cache first, they never change.
-const CACHE = "alight-2";
-self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/sg", "/sg/plan", "/sg/places", "/offline.html"])).then(() => self.skipWaiting())));
+const CACHE = "alight-3";
+self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/sg", "/sg/plan", "/sg/places", "/sg/exits", "/offline.html"])).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);

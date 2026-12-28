@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cities } from "@/cities";
-import { facts, lines, noticesAt, plan, stations, stories, timeline } from "@/cities/content";
+import { facts, lines, noticesAt, plan, stations, stories, timeline, ways } from "@/cities/content";
 import { Codes } from "@/components/Codes";
+import { ExitList } from "@/components/Exits";
 import { MapSync } from "@/components/MapSync";
 import { StationMap } from "@/components/StationMap";
 import { Places, StationActions, StationAlerts, StationNow, StationStamp, StationTrains } from "@/components/station";
@@ -48,7 +49,7 @@ export default async function StationPage({ params }: Props) {
       <StationActions id={s.id} opens={opened[0]?.opened} map={!!map} />
       <StationAlerts id={s.id} opens={opened[0]?.opened} />
       {opened.length > 0 && <StationTrains id={s.id} notices={own} opens={opened[0].opened} />}
-      {map && <StationMap station={s.id} name={s.name} plan={map} lines={inks} />}
+      {map && <StationMap station={s.id} name={s.name} plan={map} lines={inks} ways={ways(city)[s.id] ?? []} />}
       <StationNow id={s.id} opens={opened[0]?.opened} />
       {story && story.see.length > 0 && <Places title="Get off for" items={story.see} filter />}
       {story && story.eat.length > 0 && <Places title="Eat" items={story.eat} />}
@@ -67,10 +68,8 @@ export default async function StationPage({ params }: Props) {
       {s.exits.length > 0 && (
         <section className="section">
           <h2 className="h2">Exits</h2>
-          <ul className="codes" style={{ gap: 6 }}>
-            {s.exits.map((e, i) => <li key={i}><a className="pill" style={{ padding: "7px 11px", fontSize: ".8125rem", color: "var(--ink)", display: "block" }} target="_blank" rel="noreferrer" href={`https://www.google.com/maps/search/?api=1&query=${e.lat},${e.lng}`}>{e.code}<span className="sr"> on Google Maps</span></a></li>)}
-          </ul>
-          <p className="source">Opens each exit in Google Maps. Positions from LTA.</p>
+          <ExitList exits={s.exits} ways={ways(city)[s.id] ?? []} />
+          <p className="source">The letter opens the exit in Google Maps. Positions from LTA. Places from <a href="https://github.com/satviksinha/sg-mrt" target="_blank" rel="noreferrer">Satvik Sinha</a>&rsquo;s research, so follow the signs if they differ.</p>
         </section>
       )}
       {story && <details className="section"><summary className="small muted" style={{ cursor: "pointer" }}>Sources for this page</summary><ul className="small">{story.sources.map((u) => <li key={u} style={{ overflowWrap: "anywhere" }}><a href={u} target="_blank" rel="noreferrer">{u.replace(/^https?:\/\/(www\.)?/, "")}</a></li>)}</ul></details>}

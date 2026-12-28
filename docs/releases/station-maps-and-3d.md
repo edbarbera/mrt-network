@@ -1,6 +1,6 @@
 # See the station before you get there
 
-Released: not yet ([#1](https://github.com/edbarbera/mrt-network/pull/1))
+Released: 28 December 2026 ([#1](https://github.com/edbarbera/mrt-network/pull/1))
 
 ![Map of Outram Park station with its exits, platforms and floors](media/station-map.png)
 

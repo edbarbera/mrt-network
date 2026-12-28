@@ -65,6 +65,12 @@ type Milestone = { date: string; title: string; body: string; lines: string[]; s
 type Notice = { id: string; title: string; body: string; lines: string[]; stations: string[]; from: string; to: string; source: string }
 ```
 
+## exits.json: `Record<stationId, Way[]>`
+
+What each exit leads to, built by `scripts/build-exits.mjs`; do not edit by hand. The type is `Way` in `src/lib/types.ts`. Codes are
+the ones in `stations.json`. Exits the source does not know are left out, and the site says it has no list for them. Tanah Merah is
+one: LTA's file still calls its exits A and B, the source calls them 1 and 2, and which is which is not certain.
+
 ## plans/<station>.json: `Plan`
 
 The map of a station and its list of floors, built by `scripts/build-station-plans.mjs`; do not edit by hand. The type is `Plan` in

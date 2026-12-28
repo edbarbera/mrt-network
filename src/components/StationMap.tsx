@@ -1,13 +1,17 @@
 "use client";
 import { useLayoutEffect, useRef, useState } from "react";
-import type { Line, Plan } from "@/lib/types";
+import type { Line, Plan, Way } from "@/lib/types";
+import { isShut } from "@/lib/ways";
+import { useCity } from "@/state/city";
 import { useApp } from "@/state/store";
 import { Codes } from "./Codes";
 import { Icon } from "./icons";
 import { openOverlay, Overlay } from "./Overlay";
 
 type Inks = Record<string, Pick<Line, "short" | "color">>;
-type Props = { station: string; name: string; plan: Plan; lines: Inks };
+type Props = { station: string; name: string; plan: Plan; lines: Inks; ways: Way[] };
+/** Exits closed today, for as long as the lists say. */
+const useShut = (ways: Way[]) => { const { today } = useCity(); return ways.filter((w) => isShut(w, today)); };
 
 export function MapButton({ station }: { station: string }) {
   return <button className="btn" onClick={() => openOverlay({ kind: "plan", station })}>Station map</button>;
@@ -28,7 +32,7 @@ export function StationMap(p: Props) {
 
 function Large(p: Props) {
   const [zoom, setZoom] = useState(1), pan = useRef<HTMLDivElement>(null), was = useRef(1);
-  const free = p.plan.exits.filter((e) => e.stepFree).map((e) => e.code);
+  const shut = useShut(p.ways), free = p.plan.exits.filter((e) => e.stepFree && !shut.some((w) => w.code === e.code)).map((e) => e.code);
   // Zooming keeps the middle of the view where it is.
   useLayoutEffect(() => {
     const e = pan.current!, k = zoom / was.current; was.current = zoom;
@@ -47,6 +51,7 @@ function Large(p: Props) {
         <div className="plan-side stack">
           <h2 className="h2">Floors</h2>
           <Floors {...p} />
+          {shut.map((w) => <p key={w.code} className="small"><b>Exit {w.code}:</b> {w.closed![0].toLowerCase() + w.closed!.slice(1)}.</p>)}
           {free.length > 0 && <p className="small"><b>Step-free {free.length === 1 ? "exit" : "exits"}: {free.join(", ")}.</b> As marked by OpenStreetMap volunteers, who have not checked every exit. Follow the signs on the day.</p>}
           <Sources />
         </div>
@@ -69,7 +74,8 @@ function Floors({ plan, lines }: Props) {
 }
 
 const WIDE = { small: 0.6, mid: 1.1, big: 1.5 };
-function Drawing({ name, plan: p, lines }: Props) {
+function Drawing({ name, plan: p, lines, ways }: Props) {
+  const shut = useShut(ways).map((w) => w.code);
   // One unit is the height of a letter: a 38th of the map, as the script that placed the names assumed.
   const h = p.half, u = h / 19, box = 0.95 * u;
   const step = [50, 100, 200].findLast((m) => m <= h * 0.6) ?? 50;
@@ -86,7 +92,7 @@ function Drawing({ name, plan: p, lines }: Props) {
         </g>
       ))}
       {p.exits.map((e) => <path key={e.code} className="leader" d={e.bx === undefined ? "" : `M${e.x} ${e.y}L${e.bx} ${e.by}`} strokeWidth={0.15 * u} />)}
-      {p.exits.map((e) => <g key={e.code} className="exit" transform={`translate(${e.bx ?? e.x} ${e.by ?? e.y})`} fontSize={1.15 * u}><rect x={-box} y={-box} width={2 * box} height={2 * box} /><text dy=".35em">{e.code.replace("LRT ", "")}</text></g>)}
+      {p.exits.map((e) => <g key={e.code} className="exit" data-shut={shut.includes(e.code) || undefined} transform={`translate(${e.bx ?? e.x} ${e.by ?? e.y})`} fontSize={1.15 * u}><rect x={-box} y={-box} width={2 * box} height={2 * box} /><text dy=".35em">{e.code.replace("LRT ", "")}</text>{shut.includes(e.code) && <path d={`M${-box} ${box}L${box} ${-box}`} strokeWidth={0.22 * u} />}</g>)}
       <g className="scale" transform={`translate(${h - step - u} ${h - 0.8 * u})`} fontSize={0.95 * u} strokeWidth={0.35 * u}><path d={`M0 ${-0.4 * u}V0H${step}V${-0.4 * u}`} strokeWidth={0.14 * u} /><text x={step / 2} y={-0.5 * u}>{step} m</text></g>
     </svg>
   );

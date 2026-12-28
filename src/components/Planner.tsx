@@ -11,13 +11,16 @@ import type { Notice } from "@/lib/types";
 import { useCity, useNow } from "@/state/city";
 import { set, useApp } from "@/state/store";
 import { Codes } from "./Codes";
+import { Leave, useWays, wayOut } from "./Exits";
 import { Icon } from "./icons";
 import { Ride } from "./Ride";
 import { StationSearch } from "./StationSearch";
 import { clockAt, lateNotice } from "./today";
 
 export function Planner({ notices }: { notices: Notice[] }) {
-  const { network, meta, asOf } = useCity(), q = useSearchParams();
+  const { network, meta, asOf, today } = useCity(), q = useSearchParams();
+  /** The place someone searched for, when it was not the station itself. */
+  const [place, setPlace] = useState(q.get("for") ?? "");
   const [from, setFrom] = useState(q.get("from") ?? ""), [to, setTo] = useState(q.get("to") ?? "");
   const [few, setFew] = useState(false), [avoid, setAvoid] = useState<string[]>([]), [riding, setRiding] = useState(false), [near, setNear] = useState("");
   const now = useNow(meta.timezone, 15_000), live = useApp((s) => s.live);
@@ -25,9 +28,10 @@ export function Planner({ notices }: { notices: Notice[] }) {
 
   useEffect(() => {
     const u = new URL(location.href);
-    for (const [k, v] of [["from", from], ["to", to]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
+    for (const [k, v] of [["from", from], ["to", to], ["for", place]]) v ? u.searchParams.set(k, v) : u.searchParams.delete(k);
     history.replaceState(null, "", u);
-  }, [from, to]);
+  }, [from, to, place]);
+  const out = wayOut(useWays(meta.id, !!to)[to], place, today);
 
   const { quick, easy } = useMemo(() => {
     if (!network || !asOf || !from || !to) return { quick: null, easy: null };
@@ -70,24 +74,25 @@ export function Planner({ notices }: { notices: Notice[] }) {
     <>
       <div className="stack" style={{ marginTop: 16, gap: 8 }}>
         <StationSearch label="From" placeholder="From" value={name(from)} onPick={setFrom} />
-        <StationSearch label="To" placeholder="To" value={name(to)} onPick={setTo} />
+        <StationSearch label="To" placeholder="To" value={name(to)} onPick={(id, p) => { setTo(id); setPlace(p ?? ""); }} />
         <div className="codes" style={{ gap: 8 }}>
           <button className="btn sm" onClick={locate}><Icon.pin />Nearest to me</button>
-          <button className="btn sm" disabled={!from && !to} onClick={() => { setFrom(to); setTo(from); }}><Icon.swap />Swap</button>
+          <button className="btn sm" disabled={!from && !to} onClick={() => { setFrom(to); setTo(from); setPlace(""); }}><Icon.swap />Swap</button>
         </div>
         <p className="small muted" role="status">{near}</p>
       </div>
       {from && to && from === to && <p style={{ marginTop: 16 }}>You are already there.</p>}
       {shut && <p className="note" style={{ marginTop: 16 }}><b>{shut.name} is not open yet.</b> {opens ? `The first passengers board on ${opening(opens, meta.opensAt)}.` : "No opening date is set."}</p>}
       {from && to && from !== to && network && asOf && !route && !shut && <p className="note" style={{ marginTop: 16 }}>No route between these stations{avoid.length ? " with that line left out" : ""}. {avoid.length > 0 && <button className="linkish" onClick={() => setAvoid([])}>Allow every line</button>}</p>}
-      {!route && !(from && to) && <Suggestions pick={(a, b) => { setFrom(a); setTo(b); }} />}
-      {route && network && now && (riding ? <Ride route={route} onEnd={() => setRiding(false)} /> : (
+      {!route && !(from && to) && <Suggestions pick={(a, b) => { setFrom(a); setTo(b); setPlace(""); }} />}
+      {route && network && now && (riding ? <Ride route={route} out={out} onEnd={() => setRiding(false)} /> : (
         <>
           <Summary route={route} from={from} to={to} last={swapped ? late!.last : own} later={!swapped && late && own && late.last.at >= own.at + 10 ? late.last.at : undefined} swapped={swapped} extended={extended} />
           {hit && <div className="note" style={{ marginTop: 12 }}><b>{network.line.get(hit.line)!.name} has a disruption.</b> <button className="linkish" onClick={() => setAvoid([...avoid, hit.line])}>Route around it</button></div>}
           {avoid.length > 0 && <p className="small" style={{ marginTop: 8 }}>Leaving out {avoid.map((l) => network.line.get(l)!.name).join(", ")}. <button className="linkish" onClick={() => setAvoid([])}>Allow every line</button></p>}
           {differs && !swapped && <label style={{ display: "flex", gap: 10, minHeight: 44, alignItems: "center", cursor: "pointer" }}><input type="checkbox" checked={few} onChange={(e) => setFew(e.target.checked)} style={{ accentColor: "var(--mark)", width: 18, height: 18 }} />Fewer changes ({easy.changes ? easy.changes : "none"}, {Math.round(easy.minutes - quick.minutes)} min slower)</label>}
           <Legs route={route} />
+          <Leave station={to} place={place} />
           <button className="btn primary" style={{ width: "100%", marginTop: 16 }} onClick={() => setRiding(true)}>Tell me when to alight</button>
         </>
       ))}
