@@ -12,7 +12,7 @@ type Step = { station: string; line: string; at: number; alight: boolean; change
  * Counts you down to your stop. There is no signal to follow underground, so it runs on timetable
  * minutes from the moment you say the doors closed, and one tap corrects it at any station.
  */
-export function Ride({ route, onEnd }: { route: Route; onEnd: () => void }) {
+export function Ride({ route, out, onEnd }: { route: Route; /** which exit to take at the end, in words */ out?: string; onEnd: () => void }) {
   const { network } = useCity();
   const steps = useMemo<Step[]>(() => {
     const n = network!, out: Step[] = [];
@@ -69,6 +69,7 @@ export function Ride({ route, onEnd }: { route: Route; onEnd: () => void }) {
         {done ? `You should be at ${name(steps[here].station)}` : stops === 1 ? `Alight next: ${name(target.station)}` : `${stops} stops to ${name(target.station)}`}
       </h2>
       {!done && <p className="num">Next station {name(next.station)}, in about {Math.max(0, Math.ceil(next.at - min))} min.{target.change && ` Then change to the ${network!.line.get(target.change)!.name}.`}</p>}
+      {out && (done || (stops === 1 && !target.change)) && <p className="note"><b>{out}.</b></p>}
       {!awake && !done && <p className="note small">This browser may let the screen sleep, which stops the reminder. Keep it awake.</p>}
       <ol className="rows">
         {steps.map((s, i) => (

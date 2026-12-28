@@ -147,6 +147,11 @@ summary::marker { color: var(--ink-2); font-size: .8em; }
 .tt-calls li { display: flex; padding: 3px 0; break-inside: avoid; }
 .tt-calls li > .num { flex: none; width: 44px; }
 
+/* Exits: the letter as it is on the sign, then what is outside */
+.exit-row { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.exit-code { min-width: 44px; min-height: 44px; padding: 0 8px; display: grid; place-items: center; background: var(--ink); color: var(--paper); border-radius: 2px; font-weight: 750; font-stretch: 88%; text-decoration: none; }
+.exit-row > div { align-self: center; }
+
 /* Search */
 .search { position: relative; }
 .search input, .field { width: 100%; min-height: 48px; padding: 0 14px 0 42px; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--paper); font-weight: 550; font-size: 1rem; }
