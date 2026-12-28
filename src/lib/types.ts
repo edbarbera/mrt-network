@@ -39,6 +39,16 @@ export type Notice = {
   hours?: "later" | "usual";
 };
 export type Fact = { text: string; stations?: string[]; lines?: string[]; source: string };
+/** A station and the streets around it. Metres from the middle of the map, east and south positive; strings are SVG paths. */
+export type Plan = {
+  half: number; roads: { big: string; mid: string; small: string }; buildings: string; shell: string; water: string;
+  tracks: Record<string, string>; platforms: { x: number; y: number; turn: number; long: number; wide: number; lines: string[] }[];
+  /** Drawn at bx, by when the true spot is too crowded. `stepFree` only where OpenStreetMap says. */
+  exits: { code: string; x: number; y: number; bx?: number; by?: number; stepFree?: boolean }[];
+  labels: { kind: "stop" | "road" | "place"; text: string[]; x: number; y: number; turn?: number; line?: string }[];
+  /** Top to bottom. A line's id inside the words is shown as its code. */
+  floors: { level: string; has: string[] }[];
+};
 export type Land = { outline: LngLat[][]; water: LngLat[][]; green: { name: string; ring: LngLat[] }[] };
 
 /** Live readings, normalised across cities. `state` is always shown to the reader. */

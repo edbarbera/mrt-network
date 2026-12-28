@@ -26,6 +26,7 @@ The map bends to the question you have, and each shape morphs into the next.
 
 - **Station pages** with name origins, sights and food, exits, next trains and last trains
 - **Trip planner** that knows the weather at the other end, finds the last departure that still makes every change, and sounds one stop before yours
+- **Station maps** for every open station: exits, platforms, the streets above and what is on each floor
 - **Step inside in 3D**: any open station, through [Satvik Sinha's model of the network](https://github.com/satviksinha/sg-mrt)
 - **Live feeds** for train disruptions, station crowding, lift outages and weather
 - **Years**: watch the network grow from 1987 to the 2040s
@@ -83,6 +84,7 @@ Built with Next.js, React and TypeScript, with the map drawn by its own engine.
 | `node scripts/shot.mjs name=/sg/bishan@390x844~night` | Takes screenshots |
 | `node scripts/labels.mjs` | Counts names that touch each other, a dot or a track |
 | `node scripts/share.mjs` | Redraws the share image |
+| `node scripts/build-station-plans.mjs` | Draws the station maps again |
 | `node scripts/build-timetable.mjs` | Fetches LTA's timetable again (needs `LTA_ACCOUNT_KEY`) |
 
 ## Add your city
@@ -101,7 +103,8 @@ Issues and pull requests are welcome.
 - Dates and Tamil names from Wikipedia, CC BY-SA
 
 The 3D model is [Singapore's MRT in 3D](https://sg-mrt-3d.vercel.app) by [Satvik Sinha](https://github.com/satviksinha), MIT.
-Alight frames the author's own site and copies none of its code or data. Mistakes in the model are best reported
+Alight frames the author's own site. The station maps also use that project's research on platforms and floors
+([licence](docs/LICENSE-sg-mrt.txt)). Mistakes in either are best reported
 [to that project](https://github.com/satviksinha/sg-mrt/issues/new/choose).
 
 The site's [about page](https://mrt-network.vercel.app/sg/about) gives the dated attribution.
